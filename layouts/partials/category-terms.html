@@ -1,0 +1,20 @@
+{{- $taxonomy := site.Taxonomies.categories -}}
+{{- $order := site.Params.categoriesOrder | default (slice) -}}
+{{- $pages := slice -}}
+{{- $known := slice -}}
+
+{{- range $order -}}
+  {{- $name := . -}}
+  {{- with site.GetPage (printf "/categories/%s" $name) -}}
+    {{- $pages = $pages | append . -}}
+    {{- $known = $known | append .Title -}}
+  {{- end -}}
+{{- end -}}
+
+{{- range $taxonomy -}}
+  {{- if not (in $known .Page.Title) -}}
+    {{- $pages = $pages | append .Page -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return $pages -}}

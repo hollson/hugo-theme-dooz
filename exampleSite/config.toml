@@ -89,6 +89,15 @@ enableEmoji = true                         # 支持 :emoji: 简写
   sidebarTags = ["categories", "archives"]
   sidebarArchives = ["categories", "tags"]
 
+  # 分类排序：按此顺序展示；未列出的分类自动追加到末尾
+  categoriesOrder = [
+    "人工智能",
+    "主题示例",
+    "写作指南",
+    "软件工程",
+    "旅行随笔",
+  ]
+
   # 文章目录显示层级：支持 "H1"~"H6" 或 1~6；
   # 如 ["H2","H3"] 只显示二、三级标题；只写 ["H3"] 会自动带上其上级。
   tocLevels = ["H2","H3"]

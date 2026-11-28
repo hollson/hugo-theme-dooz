@@ -2,11 +2,11 @@
     <div class="card-content">
         <h2 class="title is-6">{{i18n "categories"}}</h2>
         <ul class="widget-list">
-            {{ range .Site.Taxonomies.categories }}
+            {{ range partial "category-terms.html" . }}
             <li class="widget-list-item">
-                <a class="widget-list-link" href="{{ "categories" | relURL }}/{{ .Page.Title | urlize }}">
-                    <span class="widget-list-label">{{ .Page.Title }}</span>
-                    <span class="widget-list-count">{{ i18n "postCountShort" .Count }}</span>
+                <a class="widget-list-link" href="{{ .RelPermalink }}">
+                    <span class="widget-list-label">{{ .Title }}</span>
+                    <span class="widget-list-count">{{ i18n "postCountShort" (len .Pages) }}</span>
                 </a>
             </li>
             {{ end }}

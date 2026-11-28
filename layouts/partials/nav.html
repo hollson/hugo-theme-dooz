@@ -29,12 +29,12 @@
                 </div>
             </div>
             <a class="navbar-item{{ if .IsHome }} is-current{{ end }}" href='{{ "" | relURL }}'{{ if .IsHome }} aria-current="page"{{ end }}>{{i18n "home"}}</a>
-            {{ with .Site.Taxonomies.categories }}
+            {{ with partial "category-terms.html" . }}
             <div class="navbar-item has-dropdown is-hoverable">
                 <span class="navbar-link{{ if $isCategoriesPage }} is-current{{ end }}" tabindex="0" role="button" aria-haspopup="true">{{ i18n "categories" }}</span>
                 <div class="navbar-dropdown is-boxed">
-                    {{ range .ByCount }}
-                    <a class="navbar-item" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>
+                    {{ range . }}
+                    <a class="navbar-item" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
                     {{ end }}
                 </div>
             </div>
