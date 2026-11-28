@@ -10,11 +10,11 @@
 {{- else if and (eq $page.Kind "taxonomy") (eq $page.Type "tags") -}}
     {{- $widgets = $site.Params.sidebarTags | default (slice "categories" "archives") -}}
 {{- else if and (eq $page.Kind "taxonomy") (eq $page.Type "archives") -}}
-    {{- $widgets = $site.Params.sidebarArchives | default (slice "categories" "tags") -}}
+    {{- $widgets = $site.Params.sidebarArchives | default (slice "archives" "categories" "tags") -}}
 {{- else if and (eq $page.Kind "term") (eq $page.Type "tags") -}}
     {{- $widgets = $site.Params.sidebarTermTags | default (slice "recent" "tags") -}}
 {{- else if and (eq $page.Kind "term") (eq $page.Type "archives") -}}
-    {{- $widgets = $site.Params.sidebarTermArchives | default (slice "recent" "categories" "tags") -}}
+    {{- $widgets = $site.Params.sidebarTermArchives | default (slice "archives" "recent" "categories" "tags") -}}
 {{- else if eq $page.Kind "term" -}}
     {{- $widgets = $site.Params.sidebarTermCategories | default (slice "recent" "categories") -}}
 {{- else -}}
