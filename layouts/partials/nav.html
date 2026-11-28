@@ -29,6 +29,10 @@
                 </div>
             </div>
             <a class="navbar-item{{ if .IsHome }} is-current{{ end }}" href='{{ "" | relURL }}'{{ if .IsHome }} aria-current="page"{{ end }}>{{i18n "home"}}</a>
+            {{ range .Site.Params.navLinks }}
+            {{ $url := .url | relURL }}
+            <a class="navbar-item{{ if hasPrefix $currentRel $url }} is-current{{ end }}" href="{{ $url }}"{{ if hasPrefix $currentRel $url }} aria-current="page"{{ end }}>{{ .name }}</a>
+            {{ end }}
             {{ with partial "category-terms.html" . }}
             <div class="navbar-item has-dropdown is-hoverable">
                 <span class="navbar-link{{ if $isCategoriesPage }} is-current{{ end }}" tabindex="0" role="button" aria-haspopup="true">{{ i18n "categories" }}</span>
