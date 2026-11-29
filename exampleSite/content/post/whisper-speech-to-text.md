@@ -9,7 +9,7 @@ enable_toc: true
 enable_toc_content: false
 pinned: true
 featured: true
-hero_image: "/post/whisper-speech-to-text-cover.webp"
+hero_image: "/assets/blog2.jpg"
 cover_image: "/post/whisper-speech-to-text-cover.webp"
 categories:
 - 人工智能
@@ -18,7 +18,6 @@ tags:
 archives:
 - 2026
 ---
-
 
 ![用 Whisper 把语音消息转成文字](/post/whisper-speech-to-text-cover.webp)
 

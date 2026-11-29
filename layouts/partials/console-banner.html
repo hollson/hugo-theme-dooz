@@ -1,0 +1,59 @@
+{{- /*
+  控制台横幅（console banner）
+    1. 有样式环境：单行描边徽标 + 两行说明，%c 只用在徽标行
+    2. 无样式环境：纯 ASCII 文本框兜底，零 Unicode、零 emoji
+  内容固定英文；构建时间由模板 now 在每次构建时求值，不进资源缓存。
+*/ -}}
+{{- $repo := .Site.Params.repo | default "https://github.com/hollson/hugo-theme-dooz" -}}
+{{- $built := now.Format "2006-01-02 15:04" -}}
+<script>
+(function () {
+    'use strict';
+    var c = window.console;
+    if (!c || !c.log) return;
+
+    var repo = {{ $repo | jsonify | safeJS }};
+    var built = {{ $built | jsonify | safeJS }};
+
+    var badge = 'WELCOME TO DOOZ';
+    var summary = 'A clean Hugo theme for programmers & writers';
+    var buildLine = 'Built at ' + built;
+
+    var styled = false;
+    try {
+        styled = typeof CSS !== 'undefined' && !!CSS.supports &&
+            CSS.supports('background', 'linear-gradient(90deg, #000, #fff)');
+    } catch (e) {
+        styled = false;
+    }
+
+    if (styled) {
+        c.log('%c' + badge,
+            'padding:4px 16px;border:1px solid rgba(47,158,126,0.4);border-radius:999px;' +
+            'background:rgba(47,158,126,0.07);color:#2f9e7e;font-weight:600;' +
+            'font-size:12px;letter-spacing:1.6px;');
+
+        c.log('%c' + summary + '   %c' + repo,
+            'color:#8b9b98;font-size:12px;',
+            'color:#2f9e7e;font-size:12px;');
+
+        c.log('%c' + buildLine, 'color:#b6c2be;font-size:11px;');
+        return;
+    }
+
+    var width = 50;
+    var bar = '+';
+    for (var i = 0; i < width; i++) { bar += '-'; }
+    bar += '+';
+
+    function row(text) {
+        var pad = width - 1 - text.length;
+        if (pad < 0) { pad = 0; }
+        var spaces = '';
+        for (var j = 0; j < pad; j++) { spaces += ' '; }
+        return '| ' + text + spaces + '|';
+    }
+
+    c.log('\n' + [bar, row(badge.trim()), bar, summary, repo, buildLine, ''].join('\n'));
+}());
+</script>

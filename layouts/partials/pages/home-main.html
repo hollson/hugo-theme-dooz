@@ -5,7 +5,9 @@
 <div class="tile is-child box home-post-list">
     <div class="content">
         {{ partial "widget-notice" . }}
-        <h3>{{ i18n "welcome" }}</h3>
+        {{ $welcome := i18n "welcome" }}
+        {{ with .Site.Params.welcome }}{{ $welcome = . }}{{ end }}
+        <h3>{{ $welcome }}</h3>
         <hr>
         {{ range $paginator.Pages }}
         {{ $cover := .Params.cover_image }}

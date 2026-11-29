@@ -7,18 +7,6 @@
 (function () {
     'use strict';
 
-const repo = 'https://github.com/hollson/hugo-theme-dooz';
-console.log(
-    '%c Dooz %c A clean Hugo theme for programmers & writers',
-    'background:#2f9e7e;color:#fff;padding:2px 6px;border-radius:2px;font-weight:bold;',
-    'color:#8b9b98;'
-);
-console.log(
-    '%cBuilt with %c' + repo,
-    'color:#8b9b98;',
-    'color:#e8750a;'
-);
-
 // 零依赖实现：外链新窗口打开、微信弹窗开关
 document.addEventListener('DOMContentLoaded', () => {
     const comments = document.getElementById('comments');
@@ -485,7 +473,7 @@ document.addEventListener('DOMContentLoaded', () => {
         init();
     }
 
-    // 文章列表摘要：超过两行时，按实际字符宽度截断，并在省略号后留出约 5 个汉字空白
+    // 文章列表摘要：超过两行时，按实际字符宽度截断，并在省略号后留出约 1 个汉字空白
     var summarySource = new WeakMap();
 
     function measureSummaryText(container, text) {
@@ -551,8 +539,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // 6em = 省略号约 1em + 其后预留的 5em 空白
-            var limitRight = clone.getBoundingClientRect().left + width - fontSize * 6;
+            // 2em = 省略号约 1em + 其后预留的 1em 空白
+            var limitRight = clone.getBoundingClientRect().left + width - fontSize * 2;
             var chars = Array.from(fullText);
             var low = 0;
             var high = chars.length;
