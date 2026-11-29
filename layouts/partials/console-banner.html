@@ -2,10 +2,10 @@
   控制台横幅（console banner）
     1. 有样式环境：单行描边徽标 + 两行说明，%c 只用在徽标行
     2. 无样式环境：纯 ASCII 文本框兜底，零 Unicode、零 emoji
-  内容固定英文；构建时间由模板 now 在每次构建时求值，不进资源缓存。
+  内容固定英文；构建时间以 UTC 时间戳写入，由浏览器按访问者时区渲染。
 */ -}}
 {{- $repo := .Site.Params.repo | default "https://github.com/hollson/hugo-theme-dooz" -}}
-{{- $built := now.Format "2006-01-02 15:04" -}}
+{{- $built := now.UTC.Format "2006-01-02T15:04:05Z" -}}
 <script>
 (function () {
     'use strict';
@@ -13,11 +13,28 @@
     if (!c || !c.log) return;
 
     var repo = {{ $repo | jsonify | safeJS }};
-    var built = {{ $built | jsonify | safeJS }};
+    var builtISO = {{ $built | jsonify | safeJS }};
 
     var badge = 'WELCOME TO DOOZ';
     var summary = 'A clean Hugo theme for programmers & writers';
-    var buildLine = 'Built at ' + built;
+
+    function pad2(n) {
+        return (n < 10 ? '0' : '') + n;
+    }
+
+    // 构建时间是 UTC 时间戳，这里换算成访问者的本地时间
+    function localStamp(date, fallback) {
+        if (!date || isNaN(date.getTime())) { return fallback; }
+        var stamp = date.getFullYear() + '-' + pad2(date.getMonth() + 1) + '-' +
+            pad2(date.getDate()) + ' ' + pad2(date.getHours()) + ':' + pad2(date.getMinutes());
+        var offset = -date.getTimezoneOffset();
+        if (!offset) { return stamp + ' (UTC)'; }
+        var abs = Math.abs(offset);
+        return stamp + ' (UTC' + (offset < 0 ? '-' : '+') + Math.floor(abs / 60) +
+            (abs % 60 ? ':' + pad2(abs % 60) : '') + ')';
+    }
+
+    var buildLine = 'Built at ' + localStamp(new Date(builtISO), builtISO);
 
     var styled = false;
     try {
