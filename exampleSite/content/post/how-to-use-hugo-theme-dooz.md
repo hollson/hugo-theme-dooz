@@ -5,7 +5,7 @@ slug: "how-to-use-hugo-theme-dooz"
 date: 2026-11-23T00:30:00+08:00
 description: "Dooz 是一个好看又好用的 Hugo 博客主题：自带站内搜索、文章目录、代码块工具条、分类归档和响应式布局。本文带你从安装、配置到写作发布，搭建一个拿得出手的个人博客。"
 keywords: "Dooz, Hugo 主题, 博客主题, Hugo, 博客搭建"
-cover_image: "/post/dooz_theme.png"
+cover_image: "/assets/dooz_theme.png"
 draft: false
 hide_toc: false
 enable_toc: true
