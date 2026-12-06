@@ -1,4 +1,4 @@
-{{ $posts := .Pages.ByDate.Reverse }}
+{{ $posts := partial "sorted-pages.html" .Pages }}
 {{ $paginator := .Paginate $posts }}
 <div class="tile is-child box">
     <div class="content">
