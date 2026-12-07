@@ -17,24 +17,20 @@ Initial release of Dooz, a Hugo theme focused on reading and writing.
 
 ---
 
-# 更新日志
-
-这里记录 Dooz 的重要变更。
-
+# Changelog
+This documents important changes to Dooz.
 ## [0.1.1] - 2026-12-07
 ### Added
 - `demosite` field in `theme.toml` pointing to https://mafool.com
 
+<br/>
 
 ## [0.1.0] - 2026-11-28
-
-Dooz 首个正式版本，一款专注阅读与写作的 Hugo 主题。
-
-### 新增
-
-- 响应式博客布局、可自定义主题色，以及十种 Markdown 正文样式，支持按文章或全站设置。
-- 内置搜索、文章目录、评论和远程公告。
-- 支持文章摘要、标签、分类、封面图、置顶与自定义排序。
-- 代码块支持语言识别、一键复制和长代码折叠。
-- 提供中英文文档、示例站点和文章模板，便于快速上手。
-- 采用 MIT 开源协议。
+The first official release of Dooz, a Hugo theme focused on reading and writing.
+### Added
+- Responsive blog layout, customizable accent color, and ten Markdown body styles, configurable per post or site-wide.
+- Built-in search, table of contents for posts, comments and remote announcements.
+- Support for post excerpts, tags, categories, cover images, pinning and custom sorting.
+- Code blocks with language detection, one-click copy and collapsible long code.
+- English and Chinese documentation, demo site and post templates for quick start.
+- Released under the MIT open-source license.
