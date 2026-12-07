@@ -21,6 +21,11 @@ Initial release of Dooz, a Hugo theme focused on reading and writing.
 
 这里记录 Dooz 的重要变更。
 
+## [0.1.1] - 2026-12-07
+### Added
+- `demosite` field in `theme.toml` pointing to https://mafool.com
+
+
 ## [0.1.0] - 2026-11-28
 
 Dooz 首个正式版本，一款专注阅读与写作的 Hugo 主题。
