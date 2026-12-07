@@ -3,6 +3,7 @@ license = "MIT"
 licenselink = "https://github.com/hollson/hugo-theme-dooz/blob/master/LICENSE"
 description = "A clean Hugo blog theme focused on reading and writing, with ten article typography styles, built-in search, table of contents and comments."
 homepage = "https://github.com/hollson/hugo-theme-dooz"
+demosite = "https://mafool.com"
 tags = ["blog", "tech", "search", "code", "responsive", "markdown"]
 features = ["blog", "personal", "minimal", "search", "responsive", "multilingual"]
 
