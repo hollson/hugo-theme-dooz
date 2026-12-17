@@ -1,9 +1,24 @@
+{{- $heroImage := .Site.Params.hero -}}
+{{- $themeKey := .Site.Params.themeName | default "default" -}}
+{{- with .Site.Params.heroByTheme -}}
+    {{- if isset . $themeKey -}}{{- $heroImage = index . $themeKey -}}{{- end -}}
+{{- end -}}
 {{- $themeSlim := false -}}
 {{- if isset .Site.Params "themeslim" -}}{{- $themeSlim = .Site.Params.themeSlim -}}{{- end -}}
+{{ if not $themeSlim }}
+{{- with .Site.Params.heroByTheme }}
+<style>
+    /* 运行时切换配色时按 heroByTheme 取图；!important 用于压过 #hero 上的内联变量 */
+    {{- range $key, $img := . }}
+    :root[data-color-theme="{{ $key }}"] #hero.hero-gradient{--hero-image:url('{{ $img | relURL }}')!important}
+    {{- end }}
+</style>
+{{- end }}
+{{ end }}
 <header id="header" class="site-header header-home">
     {{ partial "nav" . }}
     {{ if not $themeSlim }}
-    <section id="hero" class="hero is-info is-medium hero-gradient site-hero" style="--hero-image: url('{{ .Site.Params.Hero | relURL }}');">
+    <section id="hero" class="hero is-info is-medium hero-gradient site-hero" style="--hero-image: url('{{ $heroImage | relURL }}');">
         <div class="container has-text-centered">
             <h1 id="hero_title" class="title" style="font-size: 58px;">{{ .Site.Title }}</h1>
             <h2 id="hero_subtitle" class="subtitle">
