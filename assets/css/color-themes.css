@@ -63,22 +63,28 @@
         --c-accent-warm: #d97706;
     }
 
-    /* 灯芯 */
-    :root[data-color-theme="amber"] {
-        --site-header-bg: #78350f;
-        --site-header-bg-image: none;
-        --site-footer-bg: #451a03;
-        --site-footer-bg-image: none;
-        --site-nav-text: #fffbeb;
-        --site-nav-hover: #fcd34d;
-        --site-footer-text: #fffbf2;
+    /* 三角洲（战术夜色：墨绿底 + 荧光绿信号色 + 战术橙） */
+    :root[data-color-theme="delta"] {
+        --site-header-bg: #1c2b23;
+        --site-header-bg-image:
+            linear-gradient(180deg, rgba(198, 240, 106, 0.10) 0%, rgba(198, 240, 106, 0) 52%),
+            repeating-linear-gradient(90deg, rgba(198, 240, 106, 0.05) 0 1px, transparent 1px 48px),
+            linear-gradient(180deg, #20332a 0%, #17241d 100%);
+        --site-footer-bg: #101a15;
+        --site-footer-bg-image:
+            linear-gradient(180deg, rgba(198, 240, 106, 0.07) 0%, rgba(198, 240, 106, 0) 60%),
+            repeating-linear-gradient(90deg, rgba(198, 240, 106, 0.045) 0 1px, transparent 1px 48px),
+            linear-gradient(180deg, #14211a 0%, #0c1511 100%);
+        --site-nav-text: #e9f2dc;
+        --site-nav-hover: #c6f06a;
+        --site-footer-text: #eef4e6;
         --site-footer-link: #ffffff;
-        --site-footer-muted: #f7ead4;
+        --site-footer-muted: #bccdb2;
         --site-footer-strong: #ffffff;
-        --site-footer-hover: #fcd34d;
-        --c-accent: #b45309;
-        --c-accent-strong: #92400e;
-        --c-accent-warm: #d97706;
+        --site-footer-hover: #c6f06a;
+        --c-accent: #3f6b2c;
+        --c-accent-strong: #335823;
+        --c-accent-warm: #e2711d;
     }
 
     /* 樱雾（灰调玫瑰，压过饱和的甜粉） */

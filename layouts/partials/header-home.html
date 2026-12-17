@@ -19,6 +19,7 @@
     {{ partial "nav" . }}
     {{ if not $themeSlim }}
     <section id="hero" class="hero is-info is-medium hero-gradient site-hero" style="--hero-image: url('{{ $heroImage | relURL }}');">
+        {{ partial "hud-hero" . }}
         <div class="container has-text-centered">
             <h1 id="hero_title" class="title" style="font-size: 58px;">{{ .Site.Title }}</h1>
             <h2 id="hero_subtitle" class="subtitle">

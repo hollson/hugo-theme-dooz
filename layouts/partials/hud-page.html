@@ -1,0 +1,96 @@
+{{- /* 三角洲配色的页面级 HUD：左右竖向刻度 + 右下角雷达 + 左下角罗盘刻度弧 + 枪械水印。
+   只在 delta 下显示，fixed 覆盖层、pointer-events:none，不拦截交互。 */ -}}
+<div class="page-hud" aria-hidden="true" focusable="false">
+    <span class="page-hud-rail is-left"></span>
+    <span class="page-hud-rail is-right"></span>
+    <span class="page-hud-radar"></span>
+    <span class="page-hud-compass"></span>
+    <span class="page-hud-gun" style="--gun-image: url('{{ "assets/delta-gun.webp" | relURL }}')"></span>
+</div>
+<script>
+    /* 枪口跟随靶心：以枪托为圆心指向光标方位，只允许落在左半平面
+       （第 2、3 象限，共 180°）。rAF 合并 pointermove，只改 transform。 */
+    (function () {
+        var gun = document.querySelector('.page-hud-gun');
+        var hud = document.querySelector('.page-hud');
+        if (!gun || !hud) return;
+        var root = document.documentElement;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+        var DEAD = 90;        // 光标离枪托太近时不动，避免角度乱跳
+        var current = 0;      // 当前角度，-90 ~ 90
+        var target = 0;
+        var raf = null;
+
+        function enabled() {
+            return root.getAttribute('data-color-theme') === 'delta'
+                && !reduce.matches && fine.matches && window.innerWidth > 1279;
+        }
+
+        /* 旋转圆心在视口中的坐标：直接用 computed transform-origin（px），
+           和 CSS 里的百分比保持同一处来源，不会两边算出不同的点；
+           垂直方向有 translate:0 -50%，要补回半个高度 */
+        function pivot() {
+            var box = hud.getBoundingClientRect();
+            var h = gun.offsetHeight;
+            var parts = window.getComputedStyle(gun).transformOrigin.split(' ');
+            var ox = parseFloat(parts[0]) || 0;
+            var oy = parseFloat(parts[1]) || 0;
+            return {
+                x: box.left + gun.offsetLeft + ox,
+                y: box.top + gun.offsetTop - h * 0.5 + oy
+            };
+        }
+
+        function step() {
+            var d = target - current;
+            if (d > 180) d -= 360;
+            if (d < -180) d += 360;
+            if (Math.abs(d) < 0.2) {
+                current = target;
+                gun.style.setProperty('--aim', current.toFixed(2) + 'deg');
+                raf = null;
+                return;
+            }
+            current += d * 0.18;
+            gun.style.setProperty('--aim', current.toFixed(2) + 'deg');
+            raf = window.requestAnimationFrame(step);
+        }
+
+        function kick() {
+            if (!raf) raf = window.requestAnimationFrame(step);
+        }
+
+        function relax() {
+            target = 0;
+            kick();
+        }
+
+        function onMove(e) {
+            if (!enabled()) { relax(); return; }
+            var o = pivot();
+            var dx = e.clientX - o.x, dy = e.clientY - o.y;
+            if (Math.sqrt(dx * dx + dy * dy) < DEAD) return;
+            var deg = Math.atan2(dy, dx) * 180 / Math.PI;
+            if (deg < 0) deg += 360;
+            /* 光标跑到右半平面时，贴到最近的边界（下 90° / 上 270°） */
+            if (deg < 90) deg = 90;
+            else if (deg > 270) deg = 270;
+            target = deg - 180;   // → -90 ~ 90
+            kick();
+        }
+
+        window.addEventListener('pointermove', onMove, { passive: true });
+        window.addEventListener('resize', function () {
+            if (!enabled()) { current = 0; gun.style.setProperty('--aim', '0deg'); }
+        }, { passive: true });
+        document.addEventListener('mouseleave', relax);
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden) {
+                target = 0; current = 0;
+                gun.style.setProperty('--aim', '0deg');
+            }
+        });
+        if (!enabled()) gun.style.setProperty('--aim', '0deg');
+    })();
+</script>

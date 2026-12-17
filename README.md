@@ -133,7 +133,7 @@ Styles by use case:
 
 ```toml
 [params]
-  themeName = "navy"   # default / amber / navy / purple / terracotta
+  themeName = "navy"   # default / delta / navy / purple / terracotta / rose
 ```
 
 **Site details**: title, author, avatar, slogan, footer and social accounts are set in `config.toml`, each field annotated. Search, table of contents, comments and the remote announcement are preconfigured; comments start working once your own repository details are filled in.

@@ -42,16 +42,14 @@
                         {{ range $g := . }}
                         <div class="nav-catmenu-group{{ if not $g.children }} is-leaf{{ end }}">
                             <a class="nav-catmenu-title" href="{{ $g.url }}"><span class="nav-catmenu-name">{{ $g.title }}</span><span class="nav-catmenu-num">{{ $g.count }}</span></a>
+                            {{ with $g.children }}
                             <div class="nav-catmenu-subs">
-                                {{ with $g.children }}
                                 <div class="nav-catmenu-subs-head"><span>{{ $g.title }}</span><span>{{ len . }} 个分类</span></div>
                                 {{ range . }}
                                 <a class="nav-catmenu-sub" href="{{ .url }}"><span class="nav-catmenu-name">{{ .title }}</span><span class="nav-catmenu-num">{{ .count }}</span></a>
                                 {{ end }}
-                                {{ else }}
-                                <span class="nav-catmenu-empty">暂无子分类</span>
-                                {{ end }}
                             </div>
+                            {{ end }}
                         </div>
                         {{ end }}
                     </div>

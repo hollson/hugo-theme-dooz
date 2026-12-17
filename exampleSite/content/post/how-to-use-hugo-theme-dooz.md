@@ -211,7 +211,7 @@ sidebarArticle = ["toc", "related", "recommended"]
 
 分类排序由 `categoriesOrder` 控制；未列出的分类会自动追加到末尾。
 
-主题色可以在 `themeName` 里换：`default`、`purple`、`navy`、`terracotta`、`amber`。想隐藏首页 Hero、只保留导航，把 `themeSlim` 设为 `true`。
+主题色可以在 `themeName` 里换：`default`、`purple`、`navy`、`terracotta`、`delta`、`rose`。想隐藏首页 Hero、只保留导航，把 `themeSlim` 设为 `true`。
 
 <br/>
 

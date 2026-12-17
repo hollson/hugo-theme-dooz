@@ -133,7 +133,7 @@ mdTheme: "dev-linear"
 
 ```toml
 [params]
-  themeName = "navy"   # default / amber / navy / purple / terracotta
+  themeName = "navy"   # default / delta / navy / purple / terracotta / rose
 ```
 
 **站点信息**：标题、作者、头像、标语、页脚与社交账号均在 `config.toml` 中，每项附有中文注释。搜索、目录、评论与远程公告默认已配置，评论填入自己的仓库信息后即可启用。

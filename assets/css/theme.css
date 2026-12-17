@@ -389,8 +389,10 @@ a {
 }
 
 /* 展开二级时，左栏右侧改成直角，与右栏拼成一整块 */
-.nav-catmenu-panel:has(.nav-catmenu-group:hover) .nav-catmenu-l1,
-.nav-catmenu-panel:has(.nav-catmenu-group:focus-within) .nav-catmenu-l1 {
+/* 只有被悬浮/聚焦的那项确实带二级面板时，左栏才切直角；
+   没有子分类的一级保持圆角，不出现孤立的直角边 */
+.nav-catmenu-panel:has(.nav-catmenu-group:hover > .nav-catmenu-subs) .nav-catmenu-l1,
+.nav-catmenu-panel:has(.nav-catmenu-group:focus-within > .nav-catmenu-subs) .nav-catmenu-l1 {
     border-right-color: transparent;
     border-radius: 10px 0 0 10px;
 }
@@ -501,13 +503,6 @@ a {
     display: none;
 }
 
-.nav-catmenu-empty {
-    display: block;
-    padding: 4px 6px;
-    color: var(--c-meta, #6b747b);
-    font-size: 0.8rem;
-}
-
 /* 移动端：手风琴——点分类展开一级，点一级展开二级 */
 @media screen and (max-width: 1023px) {
     /* 分类默认收起，点击后展开 */
@@ -553,8 +548,8 @@ a {
         min-width: 0;
     }
 
-    .nav-catmenu-panel:has(.nav-catmenu-group:hover) .nav-catmenu-l1,
-    .nav-catmenu-panel:has(.nav-catmenu-group:focus-within) .nav-catmenu-l1 {
+    .nav-catmenu-panel:has(.nav-catmenu-group:hover > .nav-catmenu-subs) .nav-catmenu-l1,
+    .nav-catmenu-panel:has(.nav-catmenu-group:focus-within > .nav-catmenu-subs) .nav-catmenu-l1 {
         border-right-color: transparent;
         border-radius: 0;
     }
@@ -4202,4 +4197,411 @@ article.post-list-item:hover {
 :root[data-color-theme="rose"] ::selection {
     background: #f7dde6;
     color: #7d2c47;
+}
+
+/* ============================================================
+ * 三角洲（delta）：战术夜色装饰
+ * 只在 data-color-theme="delta" 下生效，不改其它配色的观感。
+ * ============================================================ */
+
+/* 页面底色铺一层战术网格：正文与卡片仍是白底，网格只在页边留白露出 */
+:root[data-color-theme="delta"] body,
+:root[data-color-theme="delta"] body.has-background-light {
+    background-image:
+        linear-gradient(180deg, rgba(28, 43, 35, 0.07) 0%, rgba(28, 43, 35, 0) 440px),
+        repeating-linear-gradient(0deg, rgba(31, 46, 37, 0.05) 0 1px, transparent 1px 44px),
+        repeating-linear-gradient(90deg, rgba(31, 46, 37, 0.05) 0 1px, transparent 1px 44px);
+    background-attachment: fixed;
+}
+
+/* 页头压一条信号绿：像装备上的识别条 */
+:root[data-color-theme="delta"] .site-header {
+    border-top: 3px solid #c6f06a;
+}
+
+/* Hero 图叠一层极淡扫描线与顶部信号光，做出战术屏的质感；
+   底部渐隐仍交给 .hero-gradient 原有的 mask，不外扩 */
+:root[data-color-theme="delta"] .hero-gradient::after {
+    background-image:
+        repeating-linear-gradient(0deg, rgba(10, 18, 13, 0.16) 0 1px, transparent 1px 4px),
+        radial-gradient(120% 90% at 50% 0%, rgba(198, 240, 106, 0.12), transparent 60%),
+        var(--hero-image, none);
+}
+
+/* 选中文字用信号绿 */
+:root[data-color-theme="delta"] ::selection {
+    background: #dcf6ae;
+    color: #1f2d1a;
+}
+
+:root[data-color-theme="delta"] input,
+:root[data-color-theme="delta"] textarea {
+    caret-color: #3f6b2c;
+}
+
+/* ============================================================
+ * 三角洲（delta）：战术 HUD 装饰层
+ * Hero 内的四角括号/刻度/准星/雷达/扫描带，以及页面级 rail 与罗盘。
+ * 全部 pointer-events:none，只在 delta 配色下出现。
+ * ============================================================ */
+
+.hero-hud,
+.page-hud {
+    display: none;
+}
+
+:root[data-color-theme="delta"] .hero-hud {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    color: rgba(198, 240, 106, 0.62);
+}
+
+/* 四角括号：框住 Hero 区域（上沿避开导航），像取景框 */
+.hero-hud-corner {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border: 0 solid currentColor;
+    opacity: 0.75;
+}
+
+.hero-hud-corner.is-tl {
+    top: 78px;
+    left: 14px;
+    border-width: 2px 0 0 2px;
+}
+
+.hero-hud-corner.is-tr {
+    top: 78px;
+    right: 14px;
+    border-width: 2px 2px 0 0;
+}
+
+.hero-hud-corner.is-bl {
+    bottom: 14px;
+    left: 14px;
+    border-width: 0 0 2px 2px;
+}
+
+.hero-hud-corner.is-br {
+    bottom: 14px;
+    right: 14px;
+    border-width: 0 2px 2px 0;
+}
+
+/* 上/下刻度尺 */
+.hero-hud-ticks {
+    position: absolute;
+    left: 60px;
+    right: 60px;
+    height: 8px;
+    opacity: 0.5;
+    background-image:
+        repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 24px);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.hero-hud-ticks.is-top {
+    top: 74px;
+}
+
+.hero-hud-ticks.is-bottom {
+    bottom: 30px;
+    height: 6px;
+    background-image: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 12px);
+}
+
+/* 准星：圆环 + 十字 + 四向短刻 */
+.hero-hud-reticle {
+    position: absolute;
+    top: 31%;
+    right: 11%;
+    width: 132px;
+    height: 132px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    opacity: 0.55;
+}
+
+.hero-hud-reticle::before,
+.hero-hud-reticle::after {
+    content: "";
+    position: absolute;
+    background: currentColor;
+}
+
+.hero-hud-reticle::before {
+    top: 50%;
+    left: -16px;
+    right: -16px;
+    height: 1px;
+    transform: translateY(-0.5px);
+}
+
+.hero-hud-reticle::after {
+    left: 50%;
+    top: -16px;
+    bottom: -16px;
+    width: 1px;
+    transform: translateX(-0.5px);
+}
+
+/* 目标标记：菱形 + 中心点 + 呼吸 */
+.hero-hud-marker {
+    position: absolute;
+    top: 28%;
+    left: 7%;
+    width: 30px;
+    height: 30px;
+    border: 1px solid currentColor;
+    transform: rotate(45deg);
+    opacity: 0.6;
+    animation: hudMarkerPulse 3.4s ease-in-out infinite;
+}
+
+.hero-hud-marker::after {
+    content: "";
+    position: absolute;
+    inset: 11px;
+    background: currentColor;
+}
+
+@keyframes hudMarkerPulse {
+    0%, 100% { opacity: 0.3; transform: rotate(45deg) scale(0.92); }
+    50% { opacity: 0.7; transform: rotate(45deg) scale(1.06); }
+}
+
+/* 雷达：虚线圈 + 旋转扫描扇 */
+.hero-hud-radar {
+    position: absolute;
+    left: 6%;
+    bottom: 12%;
+    width: 168px;
+    height: 168px;
+    border: 1px dashed currentColor;
+    border-radius: 50%;
+    opacity: 0.45;
+    overflow: hidden;
+}
+
+.hero-hud-radar::before {
+    content: "";
+    position: absolute;
+    inset: 26px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    opacity: 0.6;
+}
+
+.hero-hud-radar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from 0deg,
+        rgba(198, 240, 106, 0.42) 0deg,
+        rgba(198, 240, 106, 0.12) 26deg,
+        transparent 60deg,
+        transparent 360deg);
+    animation: hudRadarSpin 4.2s linear infinite;
+}
+
+@keyframes hudRadarSpin {
+    to { transform: rotate(360deg); }
+}
+
+
+
+/* 扫描光带：在 hero 内上下缓慢扫过 */
+.hero-hud-scan {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 74px;
+    height: 170px;
+    background: linear-gradient(180deg,
+        rgba(198, 240, 106, 0) 0%,
+        rgba(198, 240, 106, 0.14) 46%,
+        rgba(198, 240, 106, 0.2) 52%,
+        rgba(198, 240, 106, 0.12) 60%,
+        rgba(198, 240, 106, 0) 100%);
+    opacity: 0.7;
+    animation: hudSweep 9s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+@keyframes hudSweep {
+    from { transform: translateY(0); }
+    to { transform: translateY(240px); }
+}
+
+/* ---------- 页面级 HUD ---------- */
+
+:root[data-color-theme="delta"] .page-hud {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    overflow: hidden;
+    pointer-events: none;
+    color: rgba(198, 240, 106, 0.5);
+}
+
+/* 左右竖刻度：像装备侧面的标尺 */
+.page-hud-rail {
+    position: absolute;
+    top: 130px;
+    bottom: 110px;
+    width: 9px;
+    opacity: 0.35;
+    background-image:
+        repeating-linear-gradient(180deg, currentColor 0 1px, transparent 1px 32px),
+        repeating-linear-gradient(180deg, currentColor 0 1px, transparent 1px 160px);
+    background-size: 5px 100%, 9px 100%;
+    background-repeat: no-repeat;
+    background-position: left top, left top;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+}
+
+.page-hud-rail.is-left {
+    left: 16px;
+}
+
+.page-hud-rail.is-right {
+    right: 16px;
+    background-position: right top, right top;
+}
+
+/* 左下角雷达残影：只留一个角，避免占满视野 */
+.page-hud-radar {
+    position: absolute;
+    left: -96px;
+    bottom: 46px;
+    width: 210px;
+    height: 210px;
+    border: 1px dashed currentColor;
+    border-radius: 50%;
+    opacity: 0.28;
+    overflow: hidden;
+}
+
+.page-hud-radar::before {
+    content: "";
+    position: absolute;
+    inset: 34px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    opacity: 0.55;
+}
+
+.page-hud-radar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from 90deg,
+        rgba(198, 240, 106, 0.3) 0deg,
+        rgba(198, 240, 106, 0.08) 24deg,
+        transparent 54deg,
+        transparent 360deg);
+    animation: hudRadarSpin 6.5s linear infinite;
+}
+
+/* 底部罗盘刻度：一条横向标尺 + 中心指针 */
+.page-hud-compass {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    width: min(520px, 46vw);
+    height: 16px;
+    transform: translateX(-50%);
+    opacity: 0.4;
+    background-image:
+        repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 16px),
+        repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 80px);
+    background-size: 100% 7px, 100% 13px;
+    background-repeat: no-repeat;
+    background-position: center bottom, center bottom;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+.page-hud-compass::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    width: 9px;
+    height: 9px;
+    margin-left: -4.5px;
+    border: 1px solid currentColor;
+    transform: rotate(45deg);
+}
+
+/* 枪械水印：固定浮在页面上层（右下角）；pointer-events 由 .page-hud 统一关掉，
+   不影响选中文字、点击链接。黑色剪影叠在浅色正文上是很淡的一层灰 */
+.page-hud-gun {
+    position: absolute;
+    right: 4%;
+    top: 50%;
+    /* 垂直居中用独立的 translate，不参与 transform 的旋转变换链 */
+    translate: 0 -50%;
+    width: clamp(440px, 50vw, 760px);
+    aspect-ratio: 2.5 / 1;
+    background: var(--gun-image, none) center / contain no-repeat;
+    pointer-events: none;
+    opacity: 0.1;
+    /* 初始 0°（枪口水平朝左），跟随光标在 -90°~90° 之间摆动（值由 partial 里的脚本写入） */
+    transform: rotate(var(--aim, 0deg));
+    /* 圆心放在枪托、且对齐枪管轴线（图中约 37.5%），
+       这样旋转时枪口始终落在圆心到光标的射线上 */
+    transform-origin: 80% 37.5%;
+    will-change: transform;
+}
+
+@media screen and (max-width: 1279px) {
+    :root[data-color-theme="delta"] .hero-hud-radar,
+    :root[data-color-theme="delta"] .page-hud-gun,
+    :root[data-color-theme="delta"] .page-hud-rail,
+    :root[data-color-theme="delta"] .page-hud-compass {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-hud-marker,
+    .hero-hud-radar::after,
+    .hero-hud-scan,
+    .page-hud-radar::after {
+        animation: none;
+    }
+}
+
+/* ---------- 三角洲：靶心光标 ----------
+   28×28（Safari 上限 32 以内），热点 14 14 落在正中。
+   默认全站绿靶心；输入框用文本光标；可点元素换成红靶心。 */
+:root[data-color-theme="delta"] body {
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210.4%22%20stroke%3D%22rgba%2810%2C20%2C13%2C0.9%29%22%20stroke-width%3D%224.4%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210.4%22%20stroke%3D%22%23c6f06a%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M16%201.4v5.8M16%2024.8v5.8M1.4%2016h5.8M24.8%2016h5.8%22%20stroke%3D%22rgba%2810%2C20%2C13%2C0.9%29%22%20stroke-width%3D%223.8%22%2F%3E%3Cpath%20d%3D%22M16%201.4v5.8M16%2024.8v5.8M1.4%2016h5.8M24.8%2016h5.8%22%20stroke%3D%22%23c6f06a%22%20stroke-width%3D%221.8%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222.4%22%20fill%3D%22%230d1710%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%221.3%22%20fill%3D%22%23c6f06a%22%2F%3E%3C%2Fsvg%3E") 14 14, default;
+}
+
+/* 只有真的能输入的地方才用文本光标，其余保持靶心 */
+:root[data-color-theme="delta"] input,
+:root[data-color-theme="delta"] textarea,
+:root[data-color-theme="delta"] select,
+:root[data-color-theme="delta"] [contenteditable="true"] {
+    cursor: text;
+}
+
+:root[data-color-theme="delta"] a,
+:root[data-color-theme="delta"] button,
+:root[data-color-theme="delta"] summary,
+:root[data-color-theme="delta"] label[for],
+:root[data-color-theme="delta"] [role="button"],
+:root[data-color-theme="delta"] .navbar-item,
+:root[data-color-theme="delta"] .demo-theme-trigger {
+    /* 可点区域换成红色靶心，像扣扳机前的锁定 */
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210.4%22%20stroke%3D%22rgba%2828%2C6%2C6%2C0.92%29%22%20stroke-width%3D%224.4%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210.4%22%20stroke%3D%22%23ff3b30%22%20stroke-width%3D%222.2%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%224.6%22%20stroke%3D%22%23ff3b30%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M16%201.2v6M16%2024.8v6M1.2%2016h6M24.8%2016h6%22%20stroke%3D%22rgba%2828%2C6%2C6%2C0.92%29%22%20stroke-width%3D%223.8%22%2F%3E%3Cpath%20d%3D%22M16%201.2v6M16%2024.8v6M1.2%2016h6M24.8%2016h6%22%20stroke%3D%22%23ff3b30%22%20stroke-width%3D%221.8%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222.6%22%20fill%3D%22%231c0606%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%221.5%22%20fill%3D%22%23ff3b30%22%2F%3E%3C%2Fsvg%3E") 14 14, pointer;
 }
