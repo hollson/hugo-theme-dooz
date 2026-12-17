@@ -1061,15 +1061,6 @@ body {
         display: none;
     }
 
-    .footer-col li {
-        margin-bottom: 0.35rem;
-    }
-
-    .footer-col a {
-        display: inline-block;
-        padding: 0.15rem 0;
-    }
-
     .footer-bottom,
     .footer-bottom.has-credit {
         display: flex;
@@ -1101,6 +1092,46 @@ body {
 @media (max-width: 767px) {
     .footer {
         padding: 2.1rem 0 1.2rem;
+    }
+
+    /* 移动端：页脚链接沿用 footer-social 的间距与字号，一行最多三个 */
+    .footer-col ul {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: 1.3rem;
+        row-gap: 0.35rem;
+        justify-items: center;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-size: 0.92rem;
+    }
+
+    .footer-col li {
+        margin-bottom: 0;
+        min-width: 0;
+        line-height: 1.5;
+        text-align: center;
+    }
+
+    .footer-col a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        max-width: 100%;
+        padding: 0;
+        font-size: 0.92rem;
+        color: var(--site-footer-text, #f4f8f6);
+        overflow-wrap: anywhere;
+    }
+
+    /* 键盘聚焦与悬停同款：青绿文字 + 下划线，不用浏览器默认描边 */
+    .footer-col a:focus-visible {
+        color: var(--site-footer-hover, #7dd3c7);
+        border-bottom-color: currentColor;
+        outline: 2px solid var(--site-footer-hover, #7dd3c7);
+        outline-offset: 2px;
+        border-radius: 2px;
     }
 
     .footer-tagline {
