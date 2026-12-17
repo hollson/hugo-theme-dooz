@@ -1,0 +1,282 @@
+{{/* 示例站覆盖：导航里的「主题」下拉，仅用于演示 themeName 与 themeSlim，不参与主题基础样式 */}}
+{{- $presets := slice
+    (dict "key" "default" "name" "墨青")
+    (dict "key" "purple" "name" "紫檀")
+    (dict "key" "navy" "name" "夜蓝")
+    (dict "key" "terracotta" "name" "赤陶")
+    (dict "key" "amber" "name" "琥珀")
+-}}
+<script>
+    (function () {
+        var root = document.documentElement;
+        try {
+            var theme = localStorage.getItem('dooz-demo-theme');
+            if (theme) root.setAttribute('data-color-theme', theme);
+            if (localStorage.getItem('dooz-demo-slim') === '1') root.classList.add('demo-slim');
+        } catch (e) { }
+    })();
+</script>
+<div class="navbar-item demo-theme-menu" data-default-theme="{{ .Site.Params.themeName | default "default" }}">
+    <button type="button" class="demo-theme-trigger" aria-haspopup="true" aria-expanded="false">主题</button>
+    <div class="demo-theme-panel" role="menu" hidden>
+        <p class="demo-theme-title">配色 · themeName</p>
+        {{ range $presets }}
+        <button type="button" class="demo-theme-option" role="menuitemradio" data-theme="{{ .key }}">
+            <span class="demo-theme-dot demo-theme-dot--{{ .key }}"></span>
+            <span class="demo-theme-name">{{ .name }}</span>
+            <code class="demo-theme-key">{{ .key }}</code>
+        </button>
+        {{ end }}
+        <hr class="demo-theme-divider" />
+        <p class="demo-theme-title">显示 · themeSlim</p>
+        <button type="button" class="demo-theme-option" role="menuitemcheckbox" data-slim="1">
+            <span class="demo-theme-name">精简模式</span>
+            <span class="demo-theme-state" data-slim-state>关闭</span>
+        </button>
+        <button type="button" class="demo-theme-option" data-reset="1">
+            <span class="demo-theme-name">恢复默认</span>
+        </button>
+    </div>
+</div>
+<style>
+    .demo-theme-menu {
+        position: relative;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+    }
+
+    .demo-theme-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--site-nav-text, #ffffff);
+        font: inherit;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        cursor: pointer;
+        transition: color 0.18s ease;
+    }
+
+    /* 与导航「分类」同款箭头：0.625em 方块、1px 底/左边、旋转 -45deg */
+    .demo-theme-trigger::after {
+        content: "";
+        flex: none;
+        width: 0.625em;
+        height: 0.625em;
+        margin-bottom: 0.2em;
+        border-color: currentColor;
+        border-style: solid;
+        border-width: 0 0 1px 1px;
+        transform: rotate(-45deg);
+        transition: transform 0.16s ease;
+    }
+
+    .demo-theme-trigger:hover,
+    .demo-theme-trigger[aria-expanded="true"] {
+        color: var(--site-nav-hover, #7dd3c7);
+    }
+
+    .demo-theme-trigger[aria-expanded="true"]::after {
+        transform: rotate(135deg);
+    }
+
+    .demo-theme-panel {
+        position: absolute;
+        top: calc(100% + 0.55rem);
+        right: 0;
+        z-index: 40;
+        width: 15rem;
+        padding: 0.5rem 0;
+        border-radius: 10px;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        background: #ffffff;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+        text-align: left;
+    }
+
+    .demo-theme-panel[hidden] {
+        display: none;
+    }
+
+    .demo-theme-title {
+        margin: 0.15rem 0 0.35rem;
+        padding: 0 0.9rem;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        color: #9aa6a3;
+    }
+
+    .demo-theme-option {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        width: 100%;
+        padding: 0.42rem 0.9rem;
+        border: 0;
+        background: none;
+        color: #26312d;
+        font: inherit;
+        font-size: 0.88rem;
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .demo-theme-option:hover,
+    .demo-theme-option:focus-visible {
+        background: #f3f6f5;
+        color: #d97706;
+        outline: none;
+    }
+
+    .demo-theme-option.is-current .demo-theme-name {
+        font-weight: 600;
+    }
+
+    .demo-theme-option.is-current .demo-theme-name::after {
+        content: " ·";
+        color: #d97706;
+    }
+
+    .demo-theme-dot {
+        flex: none;
+        width: 0.68rem;
+        height: 0.68rem;
+        border-radius: 50%;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .demo-theme-dot--default { background: #16211f; }
+    .demo-theme-dot--purple { background: #560a76; }
+    .demo-theme-dot--navy { background: #1e3a5f; }
+    .demo-theme-dot--terracotta { background: #7c2d12; }
+    .demo-theme-dot--amber { background: #78350f; }
+
+    .demo-theme-name {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .demo-theme-key,
+    .demo-theme-state {
+        flex: none;
+        font-size: 0.72rem;
+        color: #9aa6a3;
+    }
+
+    .demo-theme-divider {
+        margin: 0.45rem 0;
+        border: 0;
+        border-top: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    /* themeSlim 的运行时演示：隐藏首屏 Hero，并把为 Hero 做的负边距一起撤掉 */
+    html.demo-slim #hero {
+        display: none;
+    }
+
+    html.demo-slim body:has(#hero) > .container.page-container {
+        position: static;
+        z-index: auto;
+        margin-top: 1.625rem;
+    }
+
+    html.demo-slim .site-header:has(#hero)::after {
+        display: none;
+    }
+
+    /* 移动端抽屉：面板改为就地展开，不再浮层 */
+    @media screen and (max-width: 1023px) {
+        .demo-theme-menu {
+            display: block;
+            width: 100%;
+        }
+
+        .demo-theme-trigger {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+        }
+
+        .demo-theme-panel {
+            position: static;
+            width: auto;
+            margin: 0.35rem 0.75rem 0.5rem;
+            box-shadow: none;
+        }
+    }
+</style>
+<script>
+    (function () {
+        var menu = document.querySelector('.demo-theme-menu');
+        if (!menu) return;
+        var root = document.documentElement;
+        var trigger = menu.querySelector('.demo-theme-trigger');
+        var panel = menu.querySelector('.demo-theme-panel');
+        var defaultTheme = menu.getAttribute('data-default-theme') || 'default';
+
+        function isSlim() {
+            return root.classList.contains('demo-slim');
+        }
+
+        function paint() {
+            var theme = root.getAttribute('data-color-theme') || 'default';
+            Array.prototype.forEach.call(menu.querySelectorAll('[data-theme]'), function (btn) {
+                btn.classList.toggle('is-current', btn.getAttribute('data-theme') === theme);
+            });
+            var state = menu.querySelector('[data-slim-state]');
+            if (state) state.textContent = isSlim() ? '开启' : '关闭';
+        }
+
+        function setOpen(open) {
+            panel.hidden = !open;
+            trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
+        trigger.addEventListener('click', function (e) {
+            e.stopPropagation();
+            setOpen(panel.hidden);
+        });
+
+        panel.addEventListener('click', function (e) {
+            var btn = e.target.closest('.demo-theme-option');
+            if (!btn) return;
+            if (btn.hasAttribute('data-theme')) {
+                var theme = btn.getAttribute('data-theme');
+                root.setAttribute('data-color-theme', theme);
+                try { localStorage.setItem('dooz-demo-theme', theme); } catch (err) { }
+            } else if (btn.hasAttribute('data-slim')) {
+                root.classList.toggle('demo-slim');
+                try { localStorage.setItem('dooz-demo-slim', isSlim() ? '1' : '0'); } catch (err) { }
+            } else if (btn.hasAttribute('data-reset')) {
+                root.setAttribute('data-color-theme', defaultTheme);
+                root.classList.remove('demo-slim');
+                try {
+                    localStorage.removeItem('dooz-demo-theme');
+                    localStorage.removeItem('dooz-demo-slim');
+                } catch (err) { }
+            }
+            paint();
+            // 选完就收，不把面板留在页面上挡内容
+            setOpen(false);
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!menu.contains(e.target)) setOpen(false);
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') setOpen(false);
+        });
+
+        paint();
+    })();
+</script>

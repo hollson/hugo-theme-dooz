@@ -328,6 +328,460 @@ a {
 }
 
 
+/* ============================================================
+ * 分类下拉：一级 + 二级两级结构（结构见 nav 中的 .nav-catmenu）
+ * 左栏一级高度固定，右栏二级高度自由且不小于一级，两块紧贴成一体
+ * ============================================================ */
+.nav-catmenu .nav-catmenu-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: auto;
+    width: min(343px, calc(100vw - 32px));
+    max-height: none;
+    padding: 0;
+    margin-top: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+    filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.06)) drop-shadow(0 14px 30px rgba(15, 23, 42, 0.14));
+    animation: navCatIn 0.14s ease-out;
+}
+
+@keyframes navCatIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 压过主题 #nav .navbar-dropdown 的 max-height / overflow / 内边距 */
+.site-header #nav .nav-catmenu .nav-catmenu-panel {
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.nav-catmenu:hover .nav-catmenu-panel,
+.nav-catmenu:focus-within .nav-catmenu-panel {
+    display: block;
+}
+
+/* 左栏：一级 */
+.nav-catmenu-l1 {
+    display: flex;
+    flex-direction: column;
+    width: 156px;
+    padding: 8px 0;
+    border: 1px solid rgba(15, 23, 42, 0.07);
+    border-radius: 10px;
+    background: var(--c-surface, #fff);
+    transition: border-radius 0.12s ease;
+}
+
+/* 展开二级时，左栏右侧改成直角，与右栏拼成一整块 */
+.nav-catmenu-panel:has(.nav-catmenu-group:hover) .nav-catmenu-l1,
+.nav-catmenu-panel:has(.nav-catmenu-group:focus-within) .nav-catmenu-l1 {
+    border-right-color: transparent;
+    border-radius: 10px 0 0 10px;
+}
+
+.nav-catmenu-title {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 6px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    color: var(--c-ink, #222226);
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.35;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.nav-catmenu-group:hover > .nav-catmenu-title,
+.nav-catmenu-group:focus-within > .nav-catmenu-title {
+    background: rgba(15, 23, 42, 0.05);
+    color: var(--c-accent-warm, #d97706);
+    text-decoration: none;
+}
+
+/* 右栏：二级 */
+.nav-catmenu-subs {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 156px;
+    width: 187px;
+    min-height: 100%;
+    padding: 8px 10px 10px 14px;
+    border: 1px solid rgba(15, 23, 42, 0.07);
+    border-radius: 0 10px 10px 0;
+    background: var(--c-surface, #fff);
+}
+
+/* 默认不展开：悬停或聚焦某个一级时才展开对应二级 */
+.nav-catmenu-group:hover > .nav-catmenu-subs,
+.nav-catmenu-group:focus-within > .nav-catmenu-subs {
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-catmenu-subs-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 2px 7px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    color: var(--c-meta, #6b747b);
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+}
+
+.nav-catmenu-subs-head > span:first-child {
+    color: var(--c-ink-soft, #59636b);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.nav-catmenu-sub {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    color: var(--c-ink-soft, #6b747b);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.45;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.nav-catmenu-sub:hover,
+.nav-catmenu-sub:focus {
+    background: rgba(15, 23, 42, 0.05);
+    color: var(--c-accent-warm, #d97706);
+    text-decoration: none;
+}
+
+.nav-catmenu-name {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.nav-catmenu-num {
+    flex: none;
+    color: var(--c-meta, #6b747b);
+    font-size: 0.68rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.nav-catmenu-title .nav-catmenu-num {
+    font-size: 0.7rem;
+}
+
+.nav-catmenu-allcats {
+    display: none;
+}
+
+.nav-catmenu-empty {
+    display: block;
+    padding: 4px 6px;
+    color: var(--c-meta, #6b747b);
+    font-size: 0.8rem;
+}
+
+/* 移动端：手风琴——点分类展开一级，点一级展开二级 */
+@media screen and (max-width: 1023px) {
+    /* 分类默认收起，点击后展开 */
+    .site-header #nav .nav-catmenu .nav-catmenu-panel {
+        display: none;
+    }
+
+    /* 移动端只认点击态，去掉 hover 常驻（无 JS 时点“分类”直接进分类页） */
+    .site-header #nav .nav-catmenu:hover .nav-catmenu-panel {
+        display: none;
+    }
+
+    .site-header #nav .nav-catmenu.is-open .nav-catmenu-panel,
+    .site-header #nav .nav-catmenu.is-open:hover .nav-catmenu-panel {
+        display: block;
+    }
+
+    .site-header #nav .nav-catmenu .nav-catmenu-panel {
+        position: static;
+        width: auto;
+        padding: 0 0 4px 0.85rem;
+        margin: 0 0 0 0.75rem;
+        border: 0;
+        border-left: 1px dashed rgba(127, 127, 127, 0.4);
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        filter: none;
+        animation: none;
+    }
+
+    /* 一级：一行一个竖排 */
+    .nav-catmenu-l1 {
+        display: block;
+        width: auto;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+    }
+
+    .nav-catmenu-group {
+        min-width: 0;
+    }
+
+    .nav-catmenu-panel:has(.nav-catmenu-group:hover) .nav-catmenu-l1,
+    .nav-catmenu-panel:has(.nav-catmenu-group:focus-within) .nav-catmenu-l1 {
+        border-right-color: transparent;
+        border-radius: 0;
+    }
+
+    .nav-catmenu-title {
+        justify-content: center;
+        gap: 0;
+        margin: 0;
+        padding: 0.55rem 0.6rem;
+        border-radius: 6px;
+        color: var(--site-nav-text, #ffffff);
+        font-size: 0.95rem;
+        font-weight: 400;
+        line-height: 1.4;
+    }
+
+    /* 一级也写成紧凑的「名称(n)」 */
+    .nav-catmenu-title .nav-catmenu-num::before {
+        content: "(";
+    }
+
+    .nav-catmenu-title .nav-catmenu-num::after {
+        content: ")";
+    }
+
+    .nav-catmenu-title .nav-catmenu-num {
+        margin-left: 0;
+    }
+
+    /* 一级右侧展开箭头 */
+    .nav-catmenu-title::after {
+        content: "";
+        flex: none;
+        width: 5px;
+        height: 5px;
+        margin-left: 5px;
+        border-right: 1.2px solid currentColor;
+        border-bottom: 1.2px solid currentColor;
+        transform: rotate(45deg) translateY(-2px);
+        opacity: 0.55;
+        transition: transform 0.16s ease;
+    }
+
+    .nav-catmenu-group.is-leaf > .nav-catmenu-title::after {
+        display: none;
+    }
+
+    .nav-catmenu-group.is-open > .nav-catmenu-title::after {
+        transform: rotate(-135deg) translateY(-1px);
+    }
+
+    .nav-catmenu-group:hover > .nav-catmenu-title,
+    .nav-catmenu-group:focus-within > .nav-catmenu-title {
+        background: transparent;
+        color: var(--site-nav-text, #ffffff);
+    }
+
+    .nav-catmenu-group.is-open > .nav-catmenu-title {
+        background: rgba(127, 127, 127, 0.12);
+    }
+
+    .nav-catmenu-title .nav-catmenu-name {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .nav-catmenu-group.is-open > .nav-catmenu-title .nav-catmenu-name {
+        white-space: normal;
+    }
+
+    .nav-catmenu-title .nav-catmenu-num {
+        color: var(--site-nav-text, #ffffff);
+        opacity: 0.5;
+        font-size: 0.72rem;
+    }
+
+    /* 二级在移动端平铺，靠点击展开，不受 hover 影响 */
+    .nav-catmenu-subs,
+    .nav-catmenu-group:hover > .nav-catmenu-subs,
+    .nav-catmenu-group:focus-within > .nav-catmenu-subs {
+        display: none;
+    }
+
+    /* 二级：同样多列平铺，按宽度自适应 */
+    .nav-catmenu-group.is-open > .nav-catmenu-subs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2px 6px;
+        position: static;
+        width: auto;
+        min-height: 0;
+        padding: 2px 0 4px 0.15rem;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+    }
+
+    .nav-catmenu-subs-head {
+        display: none;
+    }
+
+    .nav-catmenu-sub {
+        justify-content: flex-start;
+        gap: 0;
+        padding: 0.4rem 0.5rem;
+        color: var(--site-nav-text, #ffffff);
+        font-size: 0.86rem;
+        font-weight: 400;
+        min-width: 0;
+    }
+
+    /* 简化成「名称（12）」 */
+    .nav-catmenu-sub .nav-catmenu-num::before {
+        content: "(";
+    }
+
+    .nav-catmenu-sub .nav-catmenu-num::after {
+        content: ")";
+    }
+
+    .nav-catmenu-sub .nav-catmenu-num {
+        color: var(--site-nav-text, #ffffff);
+        opacity: 0.45;
+        font-size: 0.72rem;
+        margin-left: 0;
+    }
+
+    .nav-catmenu-sub:hover,
+    .nav-catmenu-sub:focus {
+        background: rgba(127, 127, 127, 0.14);
+        color: var(--site-nav-text, #ffffff);
+    }
+
+    .nav-catmenu-allcats {
+        display: block;
+        padding: 0.5rem 0.6rem;
+        color: var(--site-nav-text, #ffffff);
+        font-size: 0.82rem;
+        opacity: 0.7;
+        text-decoration: none;
+    }
+
+    .nav-catmenu-allcats:hover,
+    .nav-catmenu-allcats:focus {
+        opacity: 1;
+        text-decoration: underline;
+    }
+
+}
+
+/* ============================================================
+ * 移动端抽屉导航：在深色页头上是透明的，Bulma 默认的 #fafafa
+ * 悬停/聚焦底会让白字糊没，这里统一换成浅色胶囊
+ * ============================================================ */
+@media screen and (max-width: 1023px) {
+    .site-header #nav-menu a {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .site-header #nav-menu .navbar-item,
+    .site-header #nav-menu .navbar-link {
+        border-radius: 6px;
+    }
+
+    /* 抽屉里“分类”的文字位置要和普通导航项一致：收起 Bulma 为箭头预留的
+       2.5em 右内边距，箭头改用绝对定位贴到右侧，不参与撑盒 */
+    .site-header #nav-menu .has-dropdown > .navbar-link {
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        line-height: 1.5;
+    }
+
+    .site-header #nav-menu .has-dropdown > .navbar-link::after {
+        right: 0.7rem;
+        border-color: currentColor;
+        border-width: 0 0 1.5px 1.5px;
+        opacity: 0.7;
+    }
+
+    /* 桌面那套 hover 会给文字上移 1px 并加下划线，抽屉里点击后
+       悬停态会粘住，看起来就跟其它项错行，这里压掉 */
+    .site-header #nav .navbar-end > .has-dropdown > .navbar-link:hover,
+    .site-header #nav .navbar-end > .has-dropdown > .navbar-link:focus,
+    .site-header #nav .navbar-end > .has-dropdown > .navbar-link:focus-visible {
+        transform: none;
+        text-decoration-color: transparent;
+    }
+
+    /* Bulma 会给 :focus / :focus-within 刷 #fafafa，这里保持透明 */
+    .site-header #nav-menu .navbar-item:focus,
+    .site-header #nav-menu .navbar-item:focus-within,
+    .site-header #nav-menu .navbar-link:focus,
+    .site-header #nav-menu .navbar-link:focus-within {
+        background-color: transparent;
+        color: var(--site-nav-text, #ffffff) !important;
+    }
+
+    .site-header #nav-menu .navbar-item:hover,
+    .site-header #nav-menu .navbar-item:focus-visible,
+    .site-header #nav-menu .navbar-item.is-active,
+    .site-header #nav-menu .navbar-end > a.navbar-item:hover,
+    .site-header #nav-menu .navbar-end > a.navbar-item:focus-visible,
+    .site-header #nav-menu .has-dropdown > .navbar-link:hover,
+    .site-header #nav-menu .has-dropdown > .navbar-link:focus-visible {
+        background-color: rgba(255, 255, 255, 0.14);
+        color: var(--site-nav-text, #ffffff) !important;
+        text-decoration-color: transparent;
+        transform: none;
+    }
+
+    .site-header #nav-menu .navbar-item:focus-visible,
+    .site-header #nav-menu .navbar-link:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.55);
+        outline-offset: -2px;
+    }
+
+    /* 下拉包裹层只负责定位，任何状态都不要底色 */
+    .site-header #nav-menu .navbar-item.has-dropdown,
+    .site-header #nav-menu .navbar-item.has-dropdown:hover,
+    .site-header #nav-menu .navbar-item.has-dropdown:focus,
+    .site-header #nav-menu .navbar-item.has-dropdown:focus-within {
+        background-color: transparent;
+    }
+}
+
 /* 标签胶囊 */
 .bar_tag {
     transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
@@ -2314,21 +2768,46 @@ body:not(.page-404) > .container > .section {
     padding-left: 0.9rem;
 }
 
-.toc-tree .toc-sublist::before {
-    content: "";
-    position: absolute;
-    top: 0.12rem;
-    bottom: 0.42rem;
-    left: 0;
-    border-left: 1px dashed rgba(15, 118, 110, 0.26);
-}
-
+/* 竖线由每项自绘：首项起于圆点、末项止于圆点，首尾不悬空 */
 .toc-tree .toc-sublist > .toc-item::before {
     content: "";
     position: absolute;
-    top: 0.84em;
     left: -0.9rem;
-    width: 0.56rem;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        rgba(15, 118, 110, 0.26) 0 2px,
+        transparent 2px 5px
+    );
+}
+
+.toc-tree .toc-sublist > .toc-item:first-child::before {
+    top: calc(0.84em - 0.06rem);
+}
+
+.toc-tree .toc-sublist > .toc-item:last-child::before {
+    top: 0;
+    bottom: auto;
+    height: calc(0.84em - 0.06rem);
+}
+
+.toc-tree .toc-sublist > .toc-item:only-child::before {
+    display: none;
+}
+
+/* 横枝挂在链接上，位置与长度沿用原值 */
+.toc-tree .toc-sublist > .toc-item > .toc-link {
+    position: relative;
+}
+
+.toc-tree .toc-sublist > .toc-item > .toc-link::before {
+    content: "";
+    position: absolute;
+    top: calc(0.84em - 0.06rem);
+    left: -0.89rem;
+    width: 0.55rem;
     border-top: 1px dashed rgba(15, 118, 110, 0.26);
 }
 
@@ -3245,6 +3724,123 @@ article.post-list-item:hover {
     white-space: nowrap;
 }
 
+/* ------------------------------------------------------------
+ * 侧边栏分类：一级可折叠，二级用树状虚线
+ * ---------------------------------------------------------- */
+.widget-category .widget-list > .widget-list-item > .widget-list-link,
+.widget-cat-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin: 0 -6px;
+    padding: 0.32rem 6px;
+    border-radius: 6px;
+    transition: background-color 0.16s ease;
+}
+
+.widget-category .widget-list > .widget-list-item > .widget-list-link:hover,
+.widget-cat-summary:hover {
+    background: rgba(127, 127, 127, 0.08);
+}
+
+.widget-cat-details > summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.widget-cat-details > summary::-webkit-details-marker {
+    display: none;
+}
+
+#sidebar .widget-cat-summary:hover .widget-list-label {
+    color: var(--c-accent-warm, #d97706) !important;
+}
+
+/* 树状虚线：一级、二级各自成树，竖线在首尾横枝处收口 */
+.widget-category .widget-list,
+.widget-category .widget-sublist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.widget-category .widget-list {
+    margin: 2px 0 8px;
+    padding-left: 14px;
+}
+
+.widget-category .widget-sublist {
+    margin: 2px 0 6px;
+    padding-left: 14px;
+}
+
+.widget-category .widget-list > .widget-list-item {
+    --tree-top: 1rem;
+    position: relative;
+}
+
+.widget-category .widget-sublist > .widget-list-item {
+    --tree-top: 0.85rem;
+    position: relative;
+}
+
+/* 横枝 */
+.widget-category .widget-list > .widget-list-item::before,
+.widget-category .widget-sublist > .widget-list-item::before {
+    content: "";
+    position: absolute;
+    top: var(--tree-top);
+    left: -14px;
+    width: 11px;
+    border-top: 1px dashed rgba(107, 116, 123, 0.55);
+}
+
+/* 竖线：每项自绘，首项从横枝起、末项到横枝止，整体闭合 */
+.widget-category .widget-list > .widget-list-item::after,
+.widget-category .widget-sublist > .widget-list-item::after {
+    content: "";
+    position: absolute;
+    left: -14px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        rgba(107, 116, 123, 0.55) 0 2px,
+        transparent 2px 5px
+    );
+}
+
+.widget-category .widget-list > .widget-list-item:only-child::after,
+.widget-category .widget-sublist > .widget-list-item:only-child::after {
+    display: none;
+}
+
+.widget-category .widget-list > .widget-list-item:first-child::after,
+.widget-category .widget-sublist > .widget-list-item:first-child::after {
+    top: var(--tree-top);
+}
+
+.widget-category .widget-list > .widget-list-item:last-child::after,
+.widget-category .widget-sublist > .widget-list-item:last-child::after {
+    top: 0;
+    bottom: auto;
+    height: var(--tree-top);
+}
+
+/* 二级不做顶部收口：从子列表顶端接着父级的线往下走 */
+.widget-category .widget-sublist > .widget-list-item:first-child::after {
+    top: 0;
+}
+
+.widget-category .widget-sublist > .widget-list-item:only-child::after {
+    display: block;
+    top: 0;
+    bottom: auto;
+    height: var(--tree-top);
+}
+
 /* 侧栏辅助信息统一：条目、日期、篇数与标签使用浅色小字号；
  * 模块标题、博主姓名和头像不纳入该规则。 */
 #sidebar .widget-featured .media-content .content > a,
@@ -3311,4 +3907,68 @@ article.post-list-item:hover {
 #sidebar .widget-archives .widget-list-link,
 #sidebar .widget-archives .widget-list-label {
     font-size: 1em !important;
+}
+
+/* 侧栏统一字号：模块标题 / 条目 / 数字三级，各模块一致，仅分类二级进一步降一级 */
+#sidebar .widget-featured .title.is-6,
+#sidebar .widget-recent .title.is-6,
+#sidebar .widget-related .title.is-6,
+#sidebar .widget-recommended .title.is-6,
+#sidebar .widget-category .title.is-6,
+#sidebar .widget-archives .title.is-6,
+#sidebar .widget-tags .title.is-6,
+#sidebar .toc-widget .title.is-6 {
+    font-size: 1rem !important;
+    font-weight: 600;
+}
+
+/* 条目（文章题目、分类一级、归档）：统一 0.86rem、正文色 */
+#sidebar .widget-featured .media-content .content > a,
+#sidebar .widget-recent .media-content .content > a,
+#sidebar .widget-related .media-content .content > a,
+#sidebar .widget-recommended .media-content .content > a,
+#sidebar .widget-category .widget-list > .widget-list-item > .widget-list-link .widget-list-label,
+#sidebar .widget-category .widget-cat-summary .widget-list-label,
+#sidebar .widget-archives .widget-list-link .widget-list-label {
+    color: var(--c-ink, #222226) !important;
+    font-size: 0.9rem !important;
+    font-weight: 400;
+}
+
+/* 数字与辅助信息：统一 0.7rem、辅助灰 */
+#sidebar .widget-category .widget-list > .widget-list-item > .widget-list-link .widget-list-count,
+#sidebar .widget-category .widget-cat-summary .widget-list-count,
+#sidebar .widget-archives .widget-list-link .widget-list-count {
+    color: var(--c-ink-soft, #59636b) !important;
+    font-size: 0.72rem !important;
+    opacity: 1;
+}
+
+/* 分类二级：子条目，比一级再小一号、更淡 */
+#sidebar .widget-category .widget-sublist .widget-list-label {
+    color: var(--c-ink, #222226) !important;
+    font-size: 0.84rem !important;
+    font-weight: 400;
+}
+
+#sidebar .widget-category .widget-sublist .widget-list-count {
+    color: var(--c-ink-soft, #59636b) !important;
+    font-size: 0.68rem !important;
+    opacity: 1;
+}
+
+.widget-category .widget-sublist .widget-list-link {
+    padding: 0.14rem 0;
+    transition: color 0.16s ease;
+}
+
+.widget-category .widget-sublist .widget-list-item:hover .widget-list-link {
+    opacity: 1;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-catmenu .nav-catmenu-panel {
+        animation: none;
+    }
 }

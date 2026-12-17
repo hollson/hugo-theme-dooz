@@ -1,0 +1,68 @@
+{{- /*
+  分类树：一级 = 分类根目录（默认 content/post）下的一级目录，二级 = 其直属子目录。
+  三级及以下几层的文章计入所属二级（RegularPagesRecursive），不单独成项。
+  排序：categoriesOrder 中列出的在前，其余按文章数倒序。
+  根目录没有子目录时（如示例站），退回按 categories 分类法输出平铺一级。
+  返回：slice of dict{title, url, count, children[]{title, url, count}}
+*/ -}}
+{{- $rootPath := site.Params.categoriesRoot | default "post" -}}
+{{- $root := site.GetPage (printf "/%s" $rootPath) -}}
+{{- $order := site.Params.categoriesOrder | default (slice) -}}
+{{- $items := slice -}}
+
+{{- with $root -}}
+  {{- range $sec := .Sections -}}
+    {{- $name := $sec.LinkTitle | default $sec.Title -}}
+    {{- $rank := 900 -}}
+    {{- range $i, $n := $order -}}
+      {{- if eq $n $name -}}{{- $rank = $i -}}{{- end -}}
+    {{- end -}}
+
+    {{- $children := slice -}}
+    {{- range $sub := $sec.Sections -}}
+      {{- $children = $children | append (dict
+            "title" ($sub.LinkTitle | default $sub.Title)
+            "url"   $sub.RelPermalink
+            "count" (len $sub.RegularPagesRecursive)) -}}
+      {{- if hugo.IsServer -}}
+        {{- range $deep := $sub.Sections -}}
+          {{- with $deep.File -}}
+            {{- warnf "三级目录 %s 已归入二级「%s」，不再单独成项" $deep.RelPermalink $sub.Title -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $children = sort $children "count" "desc" -}}
+
+    {{- $count := len $sec.RegularPagesRecursive -}}
+    {{- $items = $items | append (dict
+          "key"      (printf "%03d|%06d" $rank (sub 999999 $count))
+          "title"    $name
+          "url"      $sec.RelPermalink
+          "count"    $count
+          "children" $children) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* 无目录结构时退回分类法，保证主题在任意站点都有分类下拉 */ -}}
+{{- if not $items -}}
+  {{- range $term := site.Taxonomies.categories -}}
+    {{- $name := $term.Page.LinkTitle | default $term.Page.Title -}}
+    {{- $rank := 900 -}}
+    {{- range $i, $n := $order -}}
+      {{- if eq $n $name -}}{{- $rank = $i -}}{{- end -}}
+    {{- end -}}
+    {{- $items = $items | append (dict
+          "key"      (printf "%03d|%06d" $rank (sub 999999 (len $term.Pages)))
+          "title"    $name
+          "url"      $term.Page.RelPermalink
+          "count"    (len $term.Pages)
+          "children" (slice)) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $sorted := slice -}}
+{{- range sort $items "key" -}}
+  {{- $sorted = $sorted | append . -}}
+{{- end -}}
+{{- return $sorted -}}

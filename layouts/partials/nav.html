@@ -33,13 +33,28 @@
             {{ $url := .url | relURL }}
             <a class="navbar-item{{ if hasPrefix $currentRel $url }} is-current{{ end }}" href="{{ $url }}"{{ if hasPrefix $currentRel $url }} aria-current="page"{{ end }}>{{ .name }}</a>
             {{ end }}
-            {{ with partial "category-terms.html" . }}
-            <div class="navbar-item has-dropdown is-hoverable">
-                <span class="navbar-link{{ if $isCategoriesPage }} is-current{{ end }}" tabindex="0" role="button" aria-haspopup="true">{{ i18n "categories" }}</span>
-                <div class="navbar-dropdown is-boxed">
-                    {{ range . }}
-                    <a class="navbar-item" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
-                    {{ end }}
+            {{ with partial "section-tree.html" . }}
+            <div class="navbar-item has-dropdown is-hoverable nav-catmenu">
+                <a class="navbar-link{{ if $isCategoriesPage }} is-current{{ end }}" href='{{ "categories/" | relURL }}' tabindex="0" role="button" aria-haspopup="true">{{ i18n "categories" }}</a>
+                <div class="navbar-dropdown is-boxed nav-catmenu-panel">
+                    <div class="nav-catmenu-l1">
+                        {{ range $g := . }}
+                        <div class="nav-catmenu-group{{ if not $g.children }} is-leaf{{ end }}">
+                            <a class="nav-catmenu-title" href="{{ $g.url }}"><span class="nav-catmenu-name">{{ $g.title }}</span><span class="nav-catmenu-num">{{ $g.count }}</span></a>
+                            <div class="nav-catmenu-subs">
+                                {{ with $g.children }}
+                                <div class="nav-catmenu-subs-head"><span>{{ $g.title }}</span><span>{{ len . }} 个分类</span></div>
+                                {{ range . }}
+                                <a class="nav-catmenu-sub" href="{{ .url }}"><span class="nav-catmenu-name">{{ .title }}</span><span class="nav-catmenu-num">{{ .count }}</span></a>
+                                {{ end }}
+                                {{ else }}
+                                <span class="nav-catmenu-empty">暂无子分类</span>
+                                {{ end }}
+                            </div>
+                        </div>
+                        {{ end }}
+                    </div>
+                    <a class="nav-catmenu-allcats" href='{{ "categories/" | relURL }}'>全部分类 →</a>
                 </div>
             </div>
             {{ end }}
@@ -57,3 +72,37 @@
         </div>
     </div>
 </nav>
+
+<script>
+(function () {
+    var root = document.querySelector('.site-header #nav .nav-catmenu');
+    if (!root) return;
+    var link = root.querySelector(':scope > .navbar-link');
+    var panel = root.querySelector('.nav-catmenu-panel');
+    var groups = Array.prototype.slice.call(root.querySelectorAll('.nav-catmenu-group'));
+    if (!link || !panel) return;
+
+    function isMobile() {
+        return window.matchMedia('(max-width: 1023px)').matches;
+    }
+
+    link.addEventListener('click', function (e) {
+        if (!isMobile()) return;
+        e.preventDefault();
+        root.classList.toggle('is-open');
+    });
+
+    groups.forEach(function (group) {
+        var title = group.querySelector('.nav-catmenu-title');
+        if (!title) return;
+        title.addEventListener('click', function (e) {
+            if (!isMobile()) return;
+            if (group.classList.contains('is-leaf')) return;
+            e.preventDefault();
+            var wasOpen = group.classList.contains('is-open');
+            groups.forEach(function (g) { g.classList.remove('is-open'); });
+            if (!wasOpen) group.classList.add('is-open');
+        });
+    });
+})();
+</script>

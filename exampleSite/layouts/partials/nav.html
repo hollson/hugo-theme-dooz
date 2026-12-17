@@ -1,0 +1,110 @@
+{{/* 示例站覆盖：与主题 nav 保持一致，仅多一个“主题”下拉用于演示，正式站点不受影响 */}}
+<nav id="nav" class="navbar is-transparent container has-text-white site-nav">
+    {{ $currentRel := .RelPermalink }}
+    {{ $tagsURL := "tags/" | relURL }}
+    {{ $archivesURL := "archives/" | relURL }}
+    {{ $aboutURL := "about/" | relURL }}
+    {{ $isCategoriesPage := or (eq .Type "categories") (hasPrefix $currentRel ("categories/" | relURL)) }}
+    <div class="navbar-brand">
+        <div class="navbar-item">
+            <a id="nav_logo" class="dooz-logo" href="{{ .Site.BaseURL | relLangURL }}" aria-label="{{ .Site.Params.logoText | default .Site.Title }}">{{ with .Site.Params.logo }}<img src="{{ . | relURL }}" alt="{{ $.Site.Params.logoText | default $.Site.Title }}">{{ else }}{{ $.Site.Params.logoText | default $.Site.Title }}{{ end }}</a>
+        </div>
+
+        <!--for mobile-->
+        <div class="navbar-burger burger" data-target="nav-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <div id="nav-menu" class="navbar-menu has-text-dark">
+        <div class="navbar-end">
+            <div class="navbar-item nav-search">
+                <div class="search" data-index='{{ "index.json" | relURL }}'
+                    data-no-results='{{ i18n "forSearchEmpty" }}'
+                    data-min-length='{{ i18n "forSearchMinLength" }}'>
+                    <input class="nav-search-input" id="search-input" type="text"
+                        placeholder='{{i18n "forSearch"}}' autocomplete="off" aria-label='{{i18n "forSearch"}}'>
+                    <div class="search-results" id="search-results" role="listbox"></div>
+                </div>
+            </div>
+            <a class="navbar-item{{ if .IsHome }} is-current{{ end }}" href='{{ "" | relURL }}'{{ if .IsHome }} aria-current="page"{{ end }}>{{i18n "home"}}</a>
+            {{ range .Site.Params.navLinks }}
+            {{ $url := .url | relURL }}
+            <a class="navbar-item{{ if hasPrefix $currentRel $url }} is-current{{ end }}" href="{{ $url }}"{{ if hasPrefix $currentRel $url }} aria-current="page"{{ end }}>{{ .name }}</a>
+            {{ end }}
+            {{ with partial "section-tree.html" . }}
+            <div class="navbar-item has-dropdown is-hoverable nav-catmenu">
+                <a class="navbar-link{{ if $isCategoriesPage }} is-current{{ end }}" href='{{ "categories/" | relURL }}' tabindex="0" role="button" aria-haspopup="true">{{ i18n "categories" }}</a>
+                <div class="navbar-dropdown is-boxed nav-catmenu-panel">
+                    <div class="nav-catmenu-l1">
+                        {{ range $g := . }}
+                        <div class="nav-catmenu-group{{ if not $g.children }} is-leaf{{ end }}">
+                            <a class="nav-catmenu-title" href="{{ $g.url }}"><span class="nav-catmenu-name">{{ $g.title }}</span><span class="nav-catmenu-num">{{ $g.count }}</span></a>
+                            <div class="nav-catmenu-subs">
+                                {{ with $g.children }}
+                                <div class="nav-catmenu-subs-head"><span>{{ $g.title }}</span><span>{{ len . }} 个分类</span></div>
+                                {{ range . }}
+                                <a class="nav-catmenu-sub" href="{{ .url }}"><span class="nav-catmenu-name">{{ .title }}</span><span class="nav-catmenu-num">{{ .count }}</span></a>
+                                {{ end }}
+                                {{ else }}
+                                <span class="nav-catmenu-empty">暂无子分类</span>
+                                {{ end }}
+                            </div>
+                        </div>
+                        {{ end }}
+                    </div>
+                    <a class="nav-catmenu-allcats" href='{{ "categories/" | relURL }}'>全部分类 →</a>
+                </div>
+            </div>
+            {{ end }}
+            <a class="navbar-item{{ if hasPrefix $currentRel $tagsURL }} is-current{{ end }}" href='{{ "tags/" | relURL }}'{{ if hasPrefix $currentRel $tagsURL }} aria-current="page"{{ end }}>{{i18n "tags"}}</a>
+            <a class="navbar-item{{ if hasPrefix $currentRel $archivesURL }} is-current{{ end }}" href='{{ "archives" | relURL }}'{{ if hasPrefix $currentRel $archivesURL }} aria-current="page"{{ end }}>{{i18n "archives"}} </a>
+            <a class="navbar-item{{ if hasPrefix $currentRel $aboutURL }} is-current{{ end }}" href='{{ "about" | relURL }}'{{ if hasPrefix $currentRel $aboutURL }} aria-current="page"{{ end }}>{{i18n "about"}}</a>
+            {{ partial "theme-switcher" . }}
+            {{ with .Site.Params.repo }}
+            <span class="navbar-item">
+                <a class="button is-primary is-inverted" href="{{ . }}">
+                    <span class="icon">{{ partial "icon" (dict "name" "github" "size" 18) }}</span>
+                    <span>{{ i18n "theme" }}</span>
+                </a>
+            </span>
+            {{ end }}
+        </div>
+    </div>
+</nav>
+
+<script>
+(function () {
+    var root = document.querySelector('.site-header #nav .nav-catmenu');
+    if (!root) return;
+    var link = root.querySelector(':scope > .navbar-link');
+    var panel = root.querySelector('.nav-catmenu-panel');
+    var groups = Array.prototype.slice.call(root.querySelectorAll('.nav-catmenu-group'));
+    if (!link || !panel) return;
+
+    function isMobile() {
+        return window.matchMedia('(max-width: 1023px)').matches;
+    }
+
+    link.addEventListener('click', function (e) {
+        if (!isMobile()) return;
+        e.preventDefault();
+        root.classList.toggle('is-open');
+    });
+
+    groups.forEach(function (group) {
+        var title = group.querySelector('.nav-catmenu-title');
+        if (!title) return;
+        title.addEventListener('click', function (e) {
+            if (!isMobile()) return;
+            if (group.classList.contains('is-leaf')) return;
+            e.preventDefault();
+            var wasOpen = group.classList.contains('is-open');
+            groups.forEach(function (g) { g.classList.remove('is-open'); });
+            if (!wasOpen) group.classList.add('is-open');
+        });
+    });
+})();
+</script>
