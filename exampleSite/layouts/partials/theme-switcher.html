@@ -1,11 +1,11 @@
 {{/* 示例站覆盖：导航里的「主题」下拉，仅用于演示 themeName 与 themeSlim，不参与主题基础样式 */}}
 {{- $presets := slice
-    (dict "key" "default" "name" "松烟")
-    (dict "key" "purple" "name" "檀几")
-    (dict "key" "navy" "name" "夜航")
-    (dict "key" "terracotta" "name" "陶丘")
-    (dict "key" "delta" "name" "三角洲")
-    (dict "key" "rose" "name" "樱雾")
+    (dict "key" "default" "name" (i18n "presetDefault"))
+    (dict "key" "purple" "name" (i18n "presetPurple"))
+    (dict "key" "navy" "name" (i18n "presetNavy"))
+    (dict "key" "terracotta" "name" (i18n "presetTerracotta"))
+    (dict "key" "delta" "name" (i18n "presetDelta"))
+    (dict "key" "rose" "name" (i18n "presetRose"))
 -}}
 <script>
     (function () {
@@ -18,9 +18,9 @@
     })();
 </script>
 <div class="navbar-item demo-theme-menu" data-default-theme="{{ .Site.Params.themeName | default "default" }}">
-    <button type="button" class="demo-theme-trigger" aria-haspopup="true" aria-expanded="false">主题</button>
+    <button type="button" class="demo-theme-trigger" aria-haspopup="true" aria-expanded="false">{{ i18n "theme" }}</button>
     <div class="demo-theme-panel" role="menu" hidden>
-        <p class="demo-theme-title">配色 · themeName</p>
+        <p class="demo-theme-title">{{ i18n "demoPalette" }}</p>
         {{ range $presets }}
         <button type="button" class="demo-theme-option" role="menuitemradio" data-theme="{{ .key }}">
             <span class="demo-theme-dot demo-theme-dot--{{ .key }}"></span>
@@ -29,13 +29,13 @@
         </button>
         {{ end }}
         <hr class="demo-theme-divider" />
-        <p class="demo-theme-title">显示 · themeSlim</p>
+        <p class="demo-theme-title">{{ i18n "demoDisplay" }}</p>
         <button type="button" class="demo-theme-option" role="menuitemcheckbox" data-slim="1">
-            <span class="demo-theme-name">精简模式</span>
-            <span class="demo-theme-state" data-slim-state>关闭</span>
+            <span class="demo-theme-name">{{ i18n "demoSlim" }}</span>
+            <span class="demo-theme-state" data-slim-state data-label-on='{{ i18n "demoStateOn" }}' data-label-off='{{ i18n "demoStateOff" }}'>{{ i18n "demoStateOff" }}</span>
         </button>
         <button type="button" class="demo-theme-option" data-reset="1">
-            <span class="demo-theme-name">恢复默认</span>
+            <span class="demo-theme-name">{{ i18n "demoReset" }}</span>
         </button>
     </div>
 </div>
@@ -235,7 +235,7 @@
                 btn.classList.toggle('is-current', btn.getAttribute('data-theme') === theme);
             });
             var state = menu.querySelector('[data-slim-state]');
-            if (state) state.textContent = isSlim() ? '开启' : '关闭';
+            if (state) state.textContent = isSlim() ? state.getAttribute('data-on') : state.getAttribute('data-off');
         }
 
         function setOpen(open) {

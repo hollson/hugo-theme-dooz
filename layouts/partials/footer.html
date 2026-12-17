@@ -15,11 +15,11 @@
 {{- else -}}
 {{- /* 未配置 footerGroups 时显示无关的演示文字，提示用户自行配置 */ -}}
 {{- $groups = slice
-    (dict "title" "分组一" "items" (slice
+    (dict "title" (i18n "footerGroupDemo1") "items" (slice
         (dict "name" "link1" "url" "#")
         (dict "name" "link2" "url" "#")
         (dict "name" "link3" "url" "#")))
-    (dict "title" "分组二" "items" (slice
+    (dict "title" (i18n "footerGroupDemo2") "items" (slice
         (dict "name" "link4" "url" "#")
         (dict "name" "link5" "url" "#")
         (dict "name" "link6" "url" "#")))

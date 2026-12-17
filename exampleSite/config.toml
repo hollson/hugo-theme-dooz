@@ -14,7 +14,7 @@ baseURL = "https://example.com/"           # 站点根地址，必须以协议�
 title = "Dooz·乐园"                         # 站点标题，显示在浏览器标签和 hero 区
 theme = "hugo-theme-dooz"                  # 使用的主题目录名（themes/ 下）
 locale = "zh-CN"                           # 语言/地区代码(zh-CN / en-US) ，用于日期、数字等
-defaultContentLanguage = "en"              # 默认内容语言（zh/en），用于 i18n 多语言
+defaultContentLanguage = "zh"              # 默认内容语言（zh/en），用于 i18n 多语言
 hasCJKLanguage = true                      # 中日韩语言：影响摘要字数统计等
 enableEmoji = true                         # 支持 :emoji: 简写
 

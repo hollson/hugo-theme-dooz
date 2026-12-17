@@ -194,3 +194,83 @@ other="You've reached a wasteland of no knowledge :("
 
 [comments]
 other="Comments"
+
+# 分类下拉
+[allCategories]
+other = "All categories →"
+
+# 公告条
+[closeAnnouncement]
+other = "Close announcement"
+
+# 页脚未配置 footerGroups 时的演示分组
+[footerGroupDemo1]
+other = "Group 1"
+
+[footerGroupDemo2]
+other = "Group 2"
+
+# 示例站的「主题」切换面板
+[demoPalette]
+other = "Palette · themeName"
+
+[demoDisplay]
+other = "Display · themeSlim"
+
+[demoSlim]
+other = "Slim mode"
+
+[demoStateOn]
+other = "Enabled"
+
+[demoStateOff]
+other = "Off"
+
+[demoReset]
+other = "Reset"
+
+[presetDefault]
+other = "Pine Smoke"
+
+[presetPurple]
+other = "Sandalwood"
+
+[presetNavy]
+other = "Night Voyage"
+
+[presetTerracotta]
+other = "Clay Hill"
+
+[presetDelta]
+other = "Delta"
+
+[presetRose]
+other = "Cherry Mist"
+
+[giscusPreview]
+other = "Giscus comment preview"
+
+[giscusCommentCount]
+one = "{{.Count}} comment"
+other = "{{.Count}} comments"
+
+[giscusLogin]
+other = "Sign in with GitHub"
+
+[giscusPlaceholder]
+other = "Sign in to leave a comment…"
+
+[giscusMarkdown]
+other = "Markdown supported"
+
+[giscusDemoUser]
+other = "Sample user"
+
+[giscusJustNow]
+other = "just now"
+
+[giscusDemoComment]
+other = "This is a sample comment that previews how the comment area looks."
+
+[giscusPreviewHint]
+other = "Preview only: configure Giscus to load real comments."

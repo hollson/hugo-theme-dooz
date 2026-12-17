@@ -44,7 +44,7 @@
                             <a class="nav-catmenu-title" href="{{ $g.url }}"><span class="nav-catmenu-name">{{ $g.title }}</span><span class="nav-catmenu-num">{{ $g.count }}</span></a>
                             {{ with $g.children }}
                             <div class="nav-catmenu-subs">
-                                <div class="nav-catmenu-subs-head"><span>{{ $g.title }}</span><span>{{ len . }} 个分类</span></div>
+                                <div class="nav-catmenu-subs-head"><span>{{ $g.title }}</span><span>{{ i18n "categoryCount" (dict "Count" (len .)) }}</span></div>
                                 {{ range . }}
                                 <a class="nav-catmenu-sub" href="{{ .url }}"><span class="nav-catmenu-name">{{ .title }}</span><span class="nav-catmenu-num">{{ .count }}</span></a>
                                 {{ end }}
@@ -53,7 +53,7 @@
                         </div>
                         {{ end }}
                     </div>
-                    <a class="nav-catmenu-allcats" href='{{ "categories/" | relURL }}'>全部分类 →</a>
+                    <a class="nav-catmenu-allcats" href='{{ "categories/" | relURL }}'>{{ i18n "allCategories" }}</a>
                 </div>
             </div>
             {{ end }}

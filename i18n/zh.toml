@@ -189,3 +189,82 @@ other="您来到了没有知识的荒原 :("
 
 [comments]
 other="评论"
+
+# 分类下拉
+[allCategories]
+other = "全部分类 →"
+
+# 公告条
+[closeAnnouncement]
+other = "关闭公告"
+
+# 页脚未配置 footerGroups 时的演示分组
+[footerGroupDemo1]
+other = "分组一"
+
+[footerGroupDemo2]
+other = "分组二"
+
+# 示例站的「主题」切换面板
+[demoPalette]
+other = "配色 · themeName"
+
+[demoDisplay]
+other = "显示 · themeSlim"
+
+[demoSlim]
+other = "精简模式"
+
+[demoStateOn]
+other = "开启"
+
+[demoStateOff]
+other = "关闭"
+
+[demoReset]
+other = "恢复默认"
+
+[presetDefault]
+other = "松烟"
+
+[presetPurple]
+other = "檀几"
+
+[presetNavy]
+other = "夜航"
+
+[presetTerracotta]
+other = "陶丘"
+
+[presetDelta]
+other = "三角洲"
+
+[presetRose]
+other = "樱雾"
+
+[giscusPreview]
+other = "Giscus 评论预览"
+
+[giscusCommentCount]
+other = "{{.Count}} 条评论"
+
+[giscusLogin]
+other = "使用 GitHub 登录"
+
+[giscusPlaceholder]
+other = "登录后参与评论…"
+
+[giscusMarkdown]
+other = "支持 Markdown"
+
+[giscusDemoUser]
+other = "示例用户"
+
+[giscusJustNow]
+other = "刚刚"
+
+[giscusDemoComment]
+other = "这是一条示例评论，用来预览评论区的排版效果。"
+
+[giscusPreviewHint]
+other = "预览效果：填写 Giscus 配置后显示真实评论。"
