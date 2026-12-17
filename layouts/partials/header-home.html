@@ -1,4 +1,6 @@
 {{- $heroImage := .Site.Params.hero -}}
+{{- /* hero 标题与站点标题解耦：heroTitle 留空时回退 Site.Title；副标题固定用 slogan */ -}}
+{{- $heroTitle := .Site.Params.heroTitle | default .Site.Title -}}
 {{- $themeKey := .Site.Params.themeName | default "default" -}}
 {{- with .Site.Params.heroByTheme -}}
     {{- if isset . $themeKey -}}{{- $heroImage = index . $themeKey -}}{{- end -}}
@@ -21,9 +23,9 @@
     <section id="hero" class="hero is-info is-medium hero-gradient site-hero" style="--hero-image: url('{{ $heroImage | relURL }}');">
         {{ partial "hud-hero" . }}
         <div class="container has-text-centered">
-            <h1 id="hero_title" class="title" style="font-size: 58px;">{{ .Site.Title }}</h1>
+            <h1 id="hero_title" class="title" style="font-size: 58px;">{{ $heroTitle }}</h1>
             <h2 id="hero_subtitle" class="subtitle">
-                {{.Site.Params.Slogan}}
+                {{ .Site.Params.slogan }}
             </h2>
         </div>
     </section>
