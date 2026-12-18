@@ -26,7 +26,9 @@
         <div class="navbar-end">
             <div class="navbar-item nav-search">
                 <div class="search" data-index='{{ "index.json" | relURL }}'
+                    data-index-alt='{{ "search.json" | relURL }}'
                     data-no-results='{{ i18n "forSearchEmpty" }}'
+                    data-index-error='{{ i18n "forSearchIndexError" }}'
                     data-min-length='{{ i18n "forSearchMinLength" }}'>
                     <input class="nav-search-input" id="search-input" type="text"
                         placeholder='{{i18n "forSearch"}}' autocomplete="off" aria-label='{{i18n "forSearch"}}'>

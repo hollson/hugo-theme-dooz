@@ -1,11 +1,1 @@
-{{- $pages := where site.RegularPages "Section" "post" -}}
-[
-{{- range $i, $p := $pages }}
-{{- if $i }},{{ end }}
-{{- dict
-    "title" $p.LinkTitle
-    "url" $p.RelPermalink
-    "content" ($p.Plain | replaceRE "\\s+" " " | truncate 6000)
-  | jsonify -}}
-{{- end }}
-]
+{{- partial "search-index.json" . -}}

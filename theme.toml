@@ -8,5 +8,5 @@ tags = ["blog", "tech", "search", "code", "responsive", "markdown"]
 features = ["blog", "personal", "minimal", "search", "responsive", "multilingual"]
 
 [author]
-  name = "Dooz Contributors"
-  homepage = "https://github.com/hollson/hugo-theme-dooz"
+  name = "Hollson"
+  homepage = "https://github.com/hollson"

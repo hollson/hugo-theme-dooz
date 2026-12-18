@@ -8,7 +8,10 @@
     if (!root || !input || !box) return;
 
     var indexUrl = root.getAttribute('data-index') || '/index.json';
+    var indexAlt = root.getAttribute('data-index-alt') || '';
+    var indexError = root.getAttribute('data-index-error') || '';
     var pages = null;
+    var failed = false;
     var loading = false;
     var pendingQuery = '';
 
@@ -45,11 +48,24 @@
             (end < content.length ? '…' : '');
     }
 
+    /* 索引优先读站点生成的 index.json；站点未开启 JSON 输出时退回主题自带的 search.json */
+    function fetchIndex(url) {
+        return fetch(url).then(function (r) {
+            if (!r.ok) throw new Error('index ' + r.status);
+            return r.json();
+        });
+    }
+
     function load() {
-        if (pages || loading) return;
+        if (pages || loading || failed) return;
         loading = true;
-        fetch(indexUrl)
-            .then(function (r) { return r.json(); })
+        var urls = [indexUrl];
+        if (indexAlt && indexAlt !== indexUrl) urls.push(indexAlt);
+        var chain = Promise.reject();
+        urls.forEach(function (url) {
+            chain = chain.catch(function () { return fetchIndex(url); });
+        });
+        chain
             .then(function (data) {
                 pages = data || [];
                 loading = false;
@@ -59,7 +75,15 @@
                     render(q);
                 }
             })
-            .catch(function () { loading = false; });
+            .catch(function () {
+                loading = false;
+                failed = true;
+                if (pendingQuery) {
+                    var q = pendingQuery;
+                    pendingQuery = '';
+                    render(q);
+                }
+            });
     }
 
     function close() {
@@ -68,6 +92,11 @@
     }
 
     function render(q) {
+        if (failed) {
+            box.innerHTML = '<div class="search-empty">' + esc(indexError) + '</div>';
+            box.classList.add('is-open');
+            return;
+        }
         if (!pages) return;
         var ql = q.toLowerCase();
         var hits = [];
@@ -170,7 +199,7 @@
         pendingQuery = q;
         load();
         timer = setTimeout(function () {
-            if (pages) {
+            if (pages || failed) {
                 pendingQuery = '';
                 render(q);
             }

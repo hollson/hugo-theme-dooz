@@ -5,6 +5,9 @@
 {{ end }}
 
 {{ define "main" }}
+{{- if not (.OutputFormats.Get "json") -}}
+{{- (resources.FromString "search.json" (partial "search-index.json" .)).Publish -}}
+{{- end -}}
 {{ partial "layout/page-columns.html" (dict
     "page" .
     "mainPartial" "pages/home-main.html"

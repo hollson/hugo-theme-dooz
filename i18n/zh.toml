@@ -81,6 +81,9 @@ other = "没有匹配的文章"
 [forSearchMinLength]
 other = "再输入 1 个字符开始搜索"
 
+[forSearchIndexError]
+other = "未找到搜索索引，请在站点配置中加入 [outputs] home = [\"HTML\", \"RSS\", \"JSON\"]"
+
 [home]
 other = "首页"
 

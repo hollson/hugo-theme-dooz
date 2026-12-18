@@ -82,6 +82,9 @@ other = "No matching articles"
 [forSearchMinLength]
 other = "Type 1 more character to search"
 
+[forSearchIndexError]
+other = "Search index not found. Add [outputs] home = [\"HTML\", \"RSS\", \"JSON\"] to your site config."
+
 [home]
 other = "Home"
 
