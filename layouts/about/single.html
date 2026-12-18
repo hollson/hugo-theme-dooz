@@ -4,21 +4,32 @@
 
 {{ define "headex" }}
 <style>
-    .content img,
-    .content p {
+    .content img {
         display: block;
         max-width: 50%;
         height: auto;
+        margin: 1.2em auto 1.5em;
+    }
+
+    .content p {
+        display: block;
+        max-width: 34em;
+        margin: 1.2em auto 1.5em;
         text-align: center;
-        margin: 1.2em auto 1.5em auto;
     }
 
     .content li,
     .content h2 {
         display: block;
         height: auto;
-        margin: 1.0em auto 1.0em auto;
-        max-width: 85%;
+        max-width: 100%;
+        margin: 1em auto;
+    }
+
+    @media screen and (max-width: 767px) {
+        .content img {
+            max-width: 100%;
+        }
     }
 </style>
 {{end}}
