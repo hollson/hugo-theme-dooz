@@ -688,14 +688,14 @@ a {
         }
     }
 
-    /* 整站没有二级时，右栏给一句提示而不是空白 */
-    .nav-catmenu-panel:not(.has-subs) .nav-catmenu-l2::after {
-        content: attr(data-empty);
-        display: block;
-        padding: 1.4rem 0.9rem;
-        color: var(--site-nav-text, #ffffff);
-        opacity: 0.45;
-        font-size: 0.78rem;
+    .nav-catmenu-panel:not(.has-subs) .nav-catmenu-l2 {
+        display: none;
+    }
+
+    .nav-catmenu-panel:not(.has-subs) .nav-catmenu-l1 {
+        flex: 1 1 auto;
+        width: auto;
+        border-right: 0;
     }
 
     /* 一级：竖排整行 */
@@ -5621,20 +5621,18 @@ article.post-list-item:hover {
     }
 
     .footer-credit {
-        display: inline;
-        margin: 0;
-        font-size: 0.7rem;
-        text-align: center;
+        display: none;
     }
+}
 
-    .footer-credit p {
-        display: inline;
-        margin: 0;
-    }
+/* 侧栏分类：高度 + 淡入过渡（长度由脚本测量，动画结束回 auto） */
+.widget-cat-details > .widget-sublist {
+    overflow: hidden;
+    transition: height 0.24s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.2s ease;
+}
 
-    .footer-credit::before {
-        content: "·";
-        margin: 0 0.4rem;
-        color: rgba(255, 255, 255, 0.32);
+@media (prefers-reduced-motion: reduce) {
+    .widget-cat-details > .widget-sublist {
+        transition: none;
     }
 }

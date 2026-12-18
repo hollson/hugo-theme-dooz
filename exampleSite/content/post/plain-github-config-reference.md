@@ -71,7 +71,7 @@ themes/hugo-theme-dooz/
 | `pinned` | bool | 置顶，优先于权重 |
 | `libraries` | array | 按需加载 `mermaid`、`katex` |
 
-![主题截图](/post/dooz_theme.png)
+![主题截图](/assets/dooz_theme.png)
 
 ## 常见问题
 

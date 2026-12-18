@@ -4,9 +4,10 @@
         <ul class="widget-list">
             {{ range partial "section-tree.html" . }}
             {{ $g := . }}
+            {{ $isCurrent := hasPrefix $.RelPermalink $g.url }}
             <li class="widget-list-item">
                 {{ with $g.children }}
-                <details class="widget-cat-details">
+                <details class="widget-cat-details"{{ if $isCurrent }} open{{ end }}>
                     <summary class="widget-cat-summary">
                         <span class="widget-list-label">{{ $g.title }}</span>
                         <span class="widget-list-count">{{ i18n "postCountShort" $g.count }}</span>
@@ -34,3 +35,112 @@
     </div>
 </div>
 <br />
+<script>
+/* 侧栏分类：手风琴 + 高度过渡（同时在动画的就是被顶走的，不再“硬推”） */
+(function () {
+    var host = document.currentScript ? document.currentScript.parentElement : null;
+    var box = host ? host.querySelector('.widget-category') : null;
+    if (!box) return;
+
+    var details = box.querySelectorAll('details.widget-cat-details');
+    if (details.length < 2) return;
+
+    var DURATION = 240;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var tokens = new WeakMap();
+
+    function body(d) {
+        return d.querySelector('.widget-sublist');
+    }
+
+    function measure(el) {
+        var prev = el.style.height;
+        el.style.height = 'auto';
+        var h = el.offsetHeight;
+        el.style.height = prev;
+        return h;
+    }
+
+    function afterTransition(el, fn) {
+        var token = (tokens.get(el) || 0) + 1;
+        tokens.set(el, token);
+        var done = false;
+        function finish() {
+            if (done || tokens.get(el) !== token) return;
+            done = true;
+            el.removeEventListener('transitionend', onEnd);
+            clearTimeout(timer);
+            fn();
+        }
+        function onEnd(e) {
+            if (e.target === el && e.propertyName === 'height') finish();
+        }
+        el.addEventListener('transitionend', onEnd);
+        var timer = setTimeout(finish, DURATION + 120);
+    }
+
+    function setOpen(d, open) {
+        var ul = body(d);
+        if (!ul) { d.open = open; return; }
+
+        if (reduce) {
+            d.open = open;
+            ul.style.height = '';
+            ul.style.opacity = '';
+            return;
+        }
+
+        if (open) {
+            if (d.open) return;
+            var target = measure(ul);
+            d.open = true;
+            ul.style.height = '0px';
+            ul.style.opacity = '0';
+            void ul.offsetHeight; /* 先把 0 提交成一帧的起点，否则 0→目标会被合并、没有过渡 */
+            ul.style.height = target + 'px';
+            ul.style.opacity = '1';
+            afterTransition(ul, function () {
+                ul.style.height = 'auto';
+                ul.style.opacity = '';
+            });
+        } else {
+            if (!d.open) return;
+            var start = measure(ul);
+            ul.style.height = start + 'px';
+            ul.style.opacity = '1';
+            void ul.offsetHeight;
+            ul.style.height = '0px';
+            ul.style.opacity = '0';
+            afterTransition(ul, function () {
+                d.open = false;
+                ul.style.height = '';
+                ul.style.opacity = '';
+            });
+        }
+    }
+
+    function expand(d) {
+        Array.prototype.forEach.call(details, function (o) {
+            if (o !== d && o.open) setOpen(o, false);
+        });
+        setOpen(d, true);
+        /* 动画开始后再校正视口，避免展开瞬间就跳 */
+        setTimeout(function () {
+            var r = d.getBoundingClientRect();
+            if (r.bottom > window.innerHeight || r.top < 0) {
+                d.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            }
+        }, 260);
+    }
+
+    Array.prototype.forEach.call(details, function (d) {
+        var s = d.querySelector('summary');
+        if (!s) return;
+        s.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (d.open) setOpen(d, false);
+            else expand(d);
+        });
+    });
+})();
+</script>

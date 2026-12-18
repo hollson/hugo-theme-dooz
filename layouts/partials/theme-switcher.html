@@ -43,47 +43,84 @@
 <style>
     .demo-theme-menu {
         position: relative;
+        padding-right: 0;
         z-index: 60;
         display: flex;
         align-items: center;
     }
 
     .demo-theme-trigger {
+        position: relative;
         display: inline-flex;
         align-items: center;
-        gap: 0.4rem;
-        padding: 0;
+        padding: 0 2.5em 0 0;
         border: 0;
         background: none;
         color: var(--site-nav-text, #ffffff);
         font: inherit;
-        font-size: 0.95rem;
+        font-size: 1rem;
         line-height: 1.5;
         cursor: pointer;
-        transition: color 0.18s ease;
+        text-decoration: underline;
+        text-decoration-color: transparent;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.42em;
+        transition: transform 0.2s ease, color 0.2s ease, text-decoration-color 0.2s ease;
     }
 
-    /* 与导航「分类」同款箭头：0.625em 方块、1px 底/左边、旋转 -45deg */
     .demo-theme-trigger::after {
         content: "";
-        flex: none;
+        position: absolute;
+        top: 50%;
+        right: 1.125em;
         width: 0.625em;
         height: 0.625em;
-        margin-bottom: 0.2em;
+        margin-top: -0.375em;
         border-color: currentColor;
         border-style: solid;
         border-width: 0 0 1px 1px;
+        border-radius: 2px;
         transform: rotate(-45deg);
-        transition: transform 0.16s ease;
+        transform-origin: center;
     }
 
-    .demo-theme-trigger:hover,
-    .demo-theme-trigger[aria-expanded="true"] {
-        color: var(--site-nav-hover, #7dd3c7);
+    .demo-theme-menu:hover .demo-theme-trigger,
+    .demo-theme-trigger:focus-visible {
+        color: var(--site-nav-text, #ffffff);
+        text-decoration-color: #ffffff;
+        transform: translateY(-1px);
     }
 
-    .demo-theme-trigger[aria-expanded="true"]::after {
-        transform: rotate(135deg);
+    @media screen and (min-width: 1024px) {
+        .demo-theme-panel {
+            box-shadow: 0 0 0 1px rgba(34, 34, 38, 0.04), 0 1px 2px rgba(16, 24, 32, 0.05),
+                0 16px 30px -22px rgba(16, 24, 32, 0.3);
+        }
+
+        .demo-theme-panel:not([hidden]) {
+            animation: demoPanelIn 0.16s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        @keyframes demoPanelIn {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .demo-theme-panel:not([hidden])::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: -0.55rem;
+            height: 0.55rem;
+        }
+
     }
 
     .demo-theme-panel {
@@ -97,6 +134,7 @@
         border: 1px solid rgba(15, 23, 42, 0.08);
         background: #ffffff;
         box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+        isolation: isolate;
         text-align: left;
     }
 
@@ -145,13 +183,35 @@
         outline: none;
     }
 
+    .demo-theme-option[data-theme="default"] { --tint: #16211f; --tint-bg: rgba(22, 33, 31, 0.055); }
+    .demo-theme-option[data-theme="purple"] { --tint: #560a76; --tint-bg: rgba(86, 10, 118, 0.07); }
+    .demo-theme-option[data-theme="navy"] { --tint: #1e3a5f; --tint-bg: rgba(30, 58, 95, 0.07); }
+    .demo-theme-option[data-theme="terracotta"] { --tint: #7c2d12; --tint-bg: rgba(124, 45, 18, 0.07); }
+    .demo-theme-option[data-theme="delta"] { --tint: #46693a; --tint-bg: rgba(70, 105, 58, 0.075); }
+    .demo-theme-option[data-theme="rose"] { --tint: #a8496a; --tint-bg: rgba(168, 73, 106, 0.075); }
+
+    .demo-theme-option.is-current {
+        background: var(--tint-bg, rgba(217, 119, 6, 0.07));
+    }
+
     .demo-theme-option.is-current .demo-theme-name {
+        color: var(--tint, #26312d);
         font-weight: 600;
     }
 
     .demo-theme-option.is-current .demo-theme-name::after {
-        content: " ·";
-        color: #d97706;
+        content: "";
+        display: inline-block;
+        width: 0.88rem;
+        height: 0.88rem;
+        margin-left: 0.4rem;
+        vertical-align: -0.11rem;
+        border-radius: 50%;
+        background-color: var(--tint, #d97706);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.4 6.2 4.9 8.7 9.6 3.6' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-position: center;
+        background-size: 0.56rem 0.56rem;
+        background-repeat: no-repeat;
     }
 
     .demo-theme-dot {
@@ -219,11 +279,18 @@
             align-items: center;
             justify-content: space-between;
             width: 100%;
-            padding: 0.5rem 0.75rem;
+            padding: 0.5rem 1.9rem 0.5rem 0.75rem;
+            text-decoration: none;
+            transform: none;
         }
 
-        /* 抽屉里点「主题」弹模态，箭头朝右；打开时不再跟着转 */
+        .demo-theme-trigger:hover,
+        .demo-theme-trigger:focus-visible {
+            transform: none;
+        }
+
         .demo-theme-trigger::after {
+            right: 0.7rem;
             margin-bottom: 0;
             transform: rotate(-135deg);
         }
@@ -277,7 +344,7 @@
 
         /* 玻璃上的选中项：一层很淡的暖色渐变，像被点亮 */
         .demo-theme-panel.is-modal .demo-theme-option.is-current {
-            background: linear-gradient(90deg, rgba(217, 119, 6, 0.13), rgba(217, 119, 6, 0.02));
+            background: linear-gradient(90deg, var(--tint-bg, rgba(217, 119, 6, 0.13)), transparent 82%);
         }
 
         .demo-theme-panel.is-modal .demo-theme-close {
@@ -400,7 +467,9 @@
             var theme = root.getAttribute('data-color-theme') || 'default';
             /* 弹层会把面板搬到 body，这里按整页查，别只查 menu 内部 */
             Array.prototype.forEach.call(document.querySelectorAll('.demo-theme-option[data-theme]'), function (btn) {
-                btn.classList.toggle('is-current', btn.getAttribute('data-theme') === theme);
+                var on = btn.getAttribute('data-theme') === theme;
+                btn.classList.toggle('is-current', on);
+                btn.setAttribute('aria-checked', on ? 'true' : 'false');
             });
             var cur = document.querySelector('[data-theme-current]');
             var curName = document.querySelector('.demo-theme-option.is-current .demo-theme-name');
@@ -472,7 +541,35 @@
                 else openModal();
                 return;
             }
+            openedByHover = false;
             setOpen(panel.hidden);
+        });
+
+        var hoverTimer = null;
+        var openedByHover = false;
+
+        function canHover() {
+            return !isMobileView() && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        }
+
+        menu.addEventListener('mouseenter', function () {
+            if (!canHover()) return;
+            clearTimeout(hoverTimer);
+            if (panel.hidden) {
+                setOpen(true);
+                openedByHover = true;
+            }
+        });
+
+        menu.addEventListener('mouseleave', function () {
+            if (!canHover() || !openedByHover) return;
+            clearTimeout(hoverTimer);
+            hoverTimer = setTimeout(function () {
+                if (!menu.matches(':hover')) {
+                    setOpen(false);
+                    openedByHover = false;
+                }
+            }, 160);
         });
 
         panel.addEventListener('click', function (e) {

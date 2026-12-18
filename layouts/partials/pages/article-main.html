@@ -11,7 +11,25 @@
             {{ .Content }}
         </div>
         {{- else -}}
-        {{ .Content }}
+        <div class="md-body" data-md-fallback="dev-linear">
+            {{ .Content }}
+        </div>
+        <script>
+            (function () {
+                var mq = window.matchMedia('(max-width: 767px)');
+                function sync() {
+                    var list = document.querySelectorAll('.md-body[data-md-fallback]');
+                    for (var i = 0; i < list.length; i++) {
+                        var el = list[i];
+                        if (mq.matches) el.setAttribute('data-md-theme', el.getAttribute('data-md-fallback'));
+                        else el.removeAttribute('data-md-theme');
+                    }
+                }
+                sync();
+                if (mq.addEventListener) mq.addEventListener('change', sync);
+                else if (mq.addListener) mq.addListener(sync);
+            })();
+        </script>
         {{- end -}}
 
         <!-- 文章底部扩展：站点可覆盖 partials/article-footer.html -->

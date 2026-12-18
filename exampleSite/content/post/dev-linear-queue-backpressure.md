@@ -12,6 +12,7 @@ author: "Hollson"
 categories:
 - 主题示例
 mdTheme: "dev-linear"
+mdThemeNumbering: false
 series: "主题示例"
 libraries: ["mermaid"]
 archives:
