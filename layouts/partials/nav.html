@@ -18,6 +18,11 @@
     </div>
 
     <div id="nav-menu" class="navbar-menu has-text-dark">
+        {{/* 移动端抽屉顶部：小 logo + 关闭按钮，桌面隐藏 */}}
+        <div class="nav-drawer-head">
+            <a class="nav-drawer-logo" href="{{ "" | relURL }}" aria-label="{{ .Site.Params.logoText | default .Site.Title }}">{{ with .Site.Params.logo }}<img src="{{ . | relURL }}" alt="{{ $.Site.Params.logoText | default $.Site.Title }}">{{ else }}{{ .Site.Params.logoText | default .Site.Title }}{{ end }}</a>
+            <button type="button" class="nav-drawer-close" aria-label="{{ i18n "close" | default "关闭" }}"><span></span><span></span></button>
+        </div>
         <div class="navbar-end">
             <div class="navbar-item nav-search">
                 <div class="search" data-index='{{ "index.json" | relURL }}'
@@ -68,7 +73,7 @@
             <span class="navbar-item">
                 <a class="button is-primary is-inverted" href="{{ . }}">
                     <span class="icon">{{ partial "icon" (dict "name" "github" "size" 18) }}</span>
-                    <span>{{ i18n "theme" }}</span>
+                    <span>{{ $.Site.Params.repoLabel | default "GitHub" }}</span>
                 </a>
             </span>
             {{ end }}
@@ -210,6 +215,14 @@
     });
 
     if (scrim) scrim.addEventListener('click', function () { setOpen(false); });
+
+    var closeBtn = menu.querySelector('.nav-drawer-close');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            setOpen(false);
+        });
+    }
 
     /* 点了真正的跳转项就关抽屉；“分类”一级标题是拦截过默认行为的，不算 */
     menu.addEventListener('click', function (e) {

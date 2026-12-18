@@ -544,7 +544,8 @@ a {
         padding: 0;
         border: 1px solid rgba(255, 255, 255, 0.14);
         border-radius: 10px;
-        background: linear-gradient(90deg, rgba(0, 0, 0, 0.16) 44%, rgba(255, 255, 255, 0.06) 44%);
+        /* 用白色淡底分栏，别在深色抽屉上再叠黑，越叠越闷 */
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 44%, rgba(255, 255, 255, 0.045) 44%);
         box-shadow: none;
         filter: none;
         animation: none;
@@ -556,7 +557,7 @@ a {
 
     /* 站点没有二级（如示例站是扁平分类）时不摆空右列，整块交给一级 */
     .site-header #nav .nav-catmenu .nav-catmenu-panel:not(.has-subs) {
-        background: rgba(0, 0, 0, 0.16);
+        background: rgba(255, 255, 255, 0.07);
     }
 
     .site-header #nav .nav-catmenu .nav-catmenu-panel:not(.has-subs) .nav-catmenu-l2 {
@@ -824,6 +825,11 @@ a {
     display: none;
 }
 
+/* 抽屉顶部的 logo 行：仅移动端出现 */
+.nav-drawer-head {
+    display: none;
+}
+
 @media screen and (max-width: 1023px) {
     .site-header #nav-menu {
         display: block;
@@ -840,7 +846,7 @@ a {
         text-align: left;
         background-color: var(--site-header-bg, #16211f);
         background-image: var(--site-header-bg-image, linear-gradient(180deg, #182422 0%, #141e1c 100%));
-        box-shadow: 14px 0 40px rgba(0, 0, 0, 0.35);
+        box-shadow: 14px 0 32px rgba(0, 0, 0, 0.26);
         overflow-x: hidden;
         overflow-y: auto;
         overscroll-behavior: contain;
@@ -860,12 +866,18 @@ a {
         overflow: hidden;
     }
 
+    /* 抽屉处在 .site-header > .navbar 的层叠上下文里（z-index:12），
+       会被 z-index:25 的遮罩压住而整体发灰；打开时把导航层抬到遮罩之上 */
+    body.nav-open .site-header > .navbar {
+        z-index: 40;
+    }
+
     .nav-scrim {
         display: block;
         position: fixed;
         inset: 0;
         z-index: 25;
-        background: rgba(8, 12, 10, 0.5);
+        background: rgba(8, 12, 10, 0.34);
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.2s ease;
@@ -876,10 +888,91 @@ a {
         pointer-events: auto;
     }
 
-    /* 抽屉里所有条目左对齐堆叠 */
+    /* 抽屉顶部 logo 行：把内容从顶边推开一点，同时给一个显式的关闭入口 */
+    .site-header #nav-menu .nav-drawer-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin: 0 0 0.65rem;
+        padding: 0.1rem 0.75rem 0.7rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .site-header #nav-menu .nav-drawer-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-width: 0;
+        color: #ffffff !important;
+        font-size: 1.02rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .site-header #nav-menu .nav-drawer-logo img {
+        height: 26px;
+        width: auto;
+        border-radius: 6px;
+    }
+
+    .site-header #nav-menu .nav-drawer-close {
+        position: relative;
+        flex: none;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.08);
+        cursor: pointer;
+        transition: background-color 0.16s ease;
+    }
+
+    .site-header #nav-menu .nav-drawer-close:hover,
+    .site-header #nav-menu .nav-drawer-close:focus-visible {
+        background: rgba(255, 255, 255, 0.18);
+    }
+
+    .site-header #nav-menu .nav-drawer-close span {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 14px;
+        height: 1.5px;
+        margin: -0.75px 0 0 -7px;
+        background: #ffffff;
+        border-radius: 1px;
+    }
+
+    .site-header #nav-menu .nav-drawer-close span:first-child {
+        transform: rotate(45deg);
+    }
+
+    .site-header #nav-menu .nav-drawer-close span:last-child {
+        transform: rotate(-45deg);
+    }
+
+    /* 抽屉里所有条目左对齐堆叠；整列撑满高度，末尾的仓库入口贴底 */
+    .site-header #nav-menu {
+        display: flex;
+        flex-direction: column;
+    }
+
     .site-header #nav-menu > .navbar-end {
-        display: block;
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
         width: 100%;
+    }
+
+    .site-header #nav-menu > .navbar-end > span.navbar-item:last-child {
+        margin-top: auto;
+        padding-top: 1rem;
     }
 
     .site-header #nav-menu .navbar-item,
@@ -894,6 +987,29 @@ a {
         width: 100%;
         padding: 0.55rem 0.75rem;
         font-size: 0.95rem;
+    }
+
+    /* 深底抽屉：文字统一提到接近纯白（Bulma 的 has-text-dark 会压成 #363636） */
+    .site-header #nav-menu {
+        color: #ffffff !important;
+    }
+
+    .site-header #nav-menu > .navbar-end > .navbar-item,
+    .site-header #nav-menu > .navbar-end > .navbar-link,
+    .site-header #nav-menu .nav-catmenu > .navbar-link,
+    .site-header #nav-menu .nav-catmenu-title,
+    .site-header #nav-menu .nav-catmenu-sub,
+    .site-header #nav-menu .demo-theme-trigger {
+        color: #ffffff !important;
+    }
+
+    /* 计数、键名这类次要信息，比正文稍淡但仍然清楚 */
+    .site-header #nav-menu .nav-catmenu-num,
+    .site-header #nav-menu .demo-theme-key,
+    .site-header #nav-menu .demo-theme-state,
+    .site-header #nav-menu .nav-catmenu-subs-head {
+        color: rgba(255, 255, 255, 0.72) !important;
+        opacity: 1;
     }
 }
 
@@ -1331,16 +1447,16 @@ body {
         width: min(86vw, 340px);
     }
 
-    /* 毛玻璃遮罩：盖住正文，导航条整体抬到遮罩之上保持清晰 */
-    body.search-open .site-header {
-        z-index: 12;
+    /* 毛玻璃遮罩：盖住正文（含首屏 hero 与 HUD 装饰层），只把导航条抬到遮罩之上 */
+    body.search-open .site-header > .navbar {
+        z-index: 30;
     }
 
     body.search-open::before {
         content: "";
         position: fixed;
         inset: 0;
-        z-index: 11;
+        z-index: 25;
         background: rgba(12, 20, 16, 0.38);
         -webkit-backdrop-filter: blur(6px);
         backdrop-filter: blur(6px);
@@ -2065,7 +2181,7 @@ body {
 
 @media (max-width: 560px) {
     .tag-page {
-        padding: 1.2rem 0 3rem;
+        padding: 1.2rem 0.9rem 3rem;
     }
 
     .tag-cards {
@@ -2238,7 +2354,7 @@ body {
 @media (max-width: 560px) {
     .archive-page {
         max-width: none;
-        padding: 1.2rem 0 3rem;
+        padding: 1.2rem 0.9rem 3rem;
     }
 
     .archive-timeline {
