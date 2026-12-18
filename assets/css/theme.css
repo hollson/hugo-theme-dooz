@@ -441,6 +441,12 @@ a {
     flex-direction: column;
 }
 
+/* 二级面板比一级高时（下方没有一级可以拼），左下角单独收成圆角，
+   避免底部出现一个突兀的直角 */
+.nav-catmenu-group.subs-taller > .nav-catmenu-subs {
+    border-bottom-left-radius: 10px;
+}
+
 .nav-catmenu-subs-head {
     display: flex;
     align-items: baseline;
@@ -469,7 +475,7 @@ a {
     border-radius: 6px;
     color: var(--c-ink-soft, #6b747b);
     font-size: 0.82rem;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.45;
     transition: background-color 0.14s ease, color 0.14s ease;
 }
@@ -4549,7 +4555,8 @@ article.post-list-item:hover {
     top: 50%;
     /* 垂直居中用独立的 translate，不参与 transform 的旋转变换链 */
     translate: 0 -50%;
-    width: clamp(440px, 50vw, 760px);
+    /* 约原尺寸的 2/3：440/760/50vw 按比例缩小 */
+    width: clamp(293px, 33.3vw, 507px);
     aspect-ratio: 2.5 / 1;
     background: var(--gun-image, none) center / contain no-repeat;
     pointer-events: none;

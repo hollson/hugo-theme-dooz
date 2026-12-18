@@ -85,6 +85,14 @@
         return window.matchMedia('(max-width: 1023px)').matches;
     }
 
+    /* 二级面板比一级高时给它加 subs-taller，让底部左下角单独收圆角（样式见 theme.css） */
+    function syncSubsHeight(group) {
+        var subs = group.querySelector(':scope > .nav-catmenu-subs');
+        var l1 = root.querySelector('.nav-catmenu-l1');
+        if (!subs || !l1) return;
+        group.classList.toggle('subs-taller', subs.offsetHeight > l1.offsetHeight + 1);
+    }
+
     link.addEventListener('click', function (e) {
         if (!isMobile()) return;
         e.preventDefault();
@@ -102,6 +110,20 @@
             groups.forEach(function (g) { g.classList.remove('is-open'); });
             if (!wasOpen) group.classList.add('is-open');
         });
+    });
+
+    /* 悬停 / 聚焦到某个一级时量一次高度，决定二级底部要不要圆角 */
+    groups.forEach(function (group) {
+        ['mouseenter', 'focusin'].forEach(function (ev) {
+            group.addEventListener(ev, function () {
+                if (isMobile()) return;
+                syncSubsHeight(group);
+            });
+        });
+    });
+
+    window.addEventListener('resize', function () {
+        if (isMobile()) groups.forEach(function (g) { g.classList.remove('subs-taller'); });
     });
 })();
 </script>
