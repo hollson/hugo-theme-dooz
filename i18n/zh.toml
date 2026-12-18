@@ -16,6 +16,12 @@ other = "展开或收起"
 [close]
 other = "关闭"
 
+[back]
+other = "返回"
+
+[noSubCategories]
+other = "暂无子分类"
+
 [tabLink]
 other = "选项卡"
 

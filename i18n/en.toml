@@ -17,6 +17,12 @@ other = "Expand or collapse"
 [close]
 other = "Close"
 
+[back]
+other = "Back"
+
+[noSubCategories]
+other = "No subcategories"
+
 [tabLink]
 other = "Tab"
 

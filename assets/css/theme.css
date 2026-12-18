@@ -363,6 +363,8 @@ a {
 
 /* 压过主题 #nav .navbar-dropdown 的 max-height / overflow / 内边距 */
 .site-header #nav .nav-catmenu .nav-catmenu-panel {
+    /* 面板里先放「移动端顶栏」再放两栏 body，桌面顶栏隐藏，纵向排布不影响两栏 */
+    flex-direction: column;
     max-height: none;
     overflow: visible;
     padding: 0;
@@ -372,10 +374,29 @@ a {
     box-shadow: none;
 }
 
+/* 移动端分类层的顶栏与双栏容器：桌面不显示顶栏、body 直接横排 */
+.nav-catmenu-mhead {
+    display: none;
+}
+
+.nav-catmenu-body {
+    display: flex;
+    align-items: stretch;
+    min-height: 0;
+}
+
 /* Bulma 的 .navbar-item.is-hoverable:hover .navbar-dropdown{display:block} 特异性更高，
    会把面板压成 block，一级/二级就上下堆叠。这里用 ID 前缀提权，确保左右两栏 */
 .site-header #nav .nav-catmenu:hover .nav-catmenu-panel,
 .site-header #nav .nav-catmenu:focus-within .nav-catmenu-panel {
+    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+}
+
+/* 触屏/平板没有 hover：点“分类”也能展开面板（移动端另有 is-open 规则） */
+.site-header #nav .nav-catmenu.is-open .nav-catmenu-panel {
     display: flex;
     opacity: 1;
     pointer-events: auto;
@@ -472,10 +493,17 @@ a {
     letter-spacing: 0.03em;
 }
 
-.nav-catmenu-subs-head > span:first-child {
+.nav-catmenu-subs-head > :first-child {
     color: var(--c-ink-soft, #59636b);
     font-weight: 600;
     letter-spacing: 0.02em;
+    text-decoration: none;
+}
+
+.nav-catmenu-subs-head > :first-child:hover,
+.nav-catmenu-subs-head > :first-child:focus {
+    color: var(--c-accent-warm, #d97706);
+    text-decoration: underline;
 }
 
 .nav-catmenu-sub {
@@ -521,100 +549,177 @@ a {
     display: none;
 }
 
-/* 移动端：手风琴——点分类展开一级，点一级展开二级 */
+/* 移动端：抽屉分层。导航层点「分类」→ 抽屉加宽成左右双栏（左一级 / 右二级） */
 @media screen and (max-width: 1023px) {
-    /* 分类默认收起，点击后展开 */
-    .site-header #nav .nav-catmenu .nav-catmenu-panel {
+    /* 面板默认收起，且只认点击态（移动端没有 hover 预览） */
+    .site-header #nav .nav-catmenu .nav-catmenu-panel,
+    .site-header #nav .nav-catmenu:hover .nav-catmenu-panel {
         display: none;
     }
 
-    /* 移动端只认点击态，去掉 hover 常驻（无 JS 时点“分类”直接进分类页） */
-    .site-header #nav .nav-catmenu:hover .nav-catmenu-panel {
+    /* 进「分类」层：抽屉加宽（宽屏封顶 420px，避免平板/横屏拉太宽），
+       导航菜单让位，面板铺满整块抽屉 */
+    .site-header #nav-menu.is-cat {
+        width: min(92vw, 420px);
+    }
+
+    .site-header #nav-menu.is-cat .nav-drawer-head,
+    .site-header #nav-menu.is-cat .navbar-end > *:not(.nav-catmenu),
+    .site-header #nav-menu.is-cat .nav-catmenu > .navbar-link {
         display: none;
+    }
+
+    .site-header #nav .nav-catmenu {
+        position: static;
     }
 
     .site-header #nav .nav-catmenu.is-open .nav-catmenu-panel,
     .site-header #nav .nav-catmenu.is-open:hover .nav-catmenu-panel {
         display: flex;
-    }
-
-    /* 展开后是「左一级 / 右二级」的联动面板（电商式）：
-       固定高度、整块可滚动，左列点谁右列就换谁 */
-    .site-header #nav .nav-catmenu .nav-catmenu-panel {
-        position: relative;
+        flex-direction: column;
+        position: absolute;
+        inset: 0;
         width: auto;
-        height: 56vh;
-        max-height: 420px;
-        margin: 0.35rem 0 0.25rem;
+        height: auto;
+        max-height: none;
+        margin: 0;
         padding: 0;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        border-radius: 10px;
-        /* 用白色淡底分栏，别在深色抽屉上再叠黑，越叠越闷 */
-        background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 44%, rgba(255, 255, 255, 0.045) 44%);
+        border: 0;
+        border-radius: 0;
+        background-color: var(--site-header-bg, #16211f);
+        background-image: var(--site-header-bg-image, linear-gradient(180deg, #182422 0%, #141e1c 100%));
         box-shadow: none;
         filter: none;
         animation: none;
-        overflow-x: hidden;
+        overflow: hidden;
+    }
+
+    /* 分类层顶栏：‹ 返回 + 标题 + ✕ 关闭抽屉 */
+    .nav-catmenu-mhead {
+        flex: 0 0 54px;
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0 0.35rem 0 0.2rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .nav-catmenu-mhead button {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--site-nav-text, #ffffff);
+        opacity: 0.8;
+        width: 38px;
+        height: 38px;
+        border-radius: 9px;
+        display: grid;
+        place-items: center;
+        font-size: 1.05rem;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    /* 返回 / 关闭都用同一套 SVG 图标（20px、2px 描边），视觉大小一致 */
+    .nav-catmenu-mhead .icon-svg {
+        display: block;
+        width: 20px;
+        height: 20px;
+    }
+
+    .nav-catmenu-mhead button:active {
+        background: rgba(255, 255, 255, 0.1);
+        opacity: 1;
+    }
+
+    .nav-catmenu-mtitle {
+        color: var(--site-nav-text, #ffffff);
+        font-size: 0.92rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+    }
+
+    .nav-catmenu-mclose {
+        margin-left: auto;
+    }
+
+    /* 双栏：左一级固定 106px，右二级自适应，各自滚动 */
+    .nav-catmenu-body {
+        flex: 1;
+        display: flex;
+        min-height: 0;
+    }
+
+    .nav-catmenu-l1,
+    .nav-catmenu-panel.has-subs .nav-catmenu-l1 {
+        flex: 0 0 156px;
+        width: 156px;
+        padding: 0.25rem 0 0.6rem;
+        border: 0;
+        border-right: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 0;
+        background: rgba(0, 0, 0, 0.16);
         overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
         overscroll-behavior: contain;
     }
 
-    /* 站点没有二级（如示例站是扁平分类）时不摆空右列，整块交给一级 */
-    .site-header #nav .nav-catmenu .nav-catmenu-panel:not(.has-subs) {
-        background: rgba(255, 255, 255, 0.07);
-    }
-
-    .site-header #nav .nav-catmenu .nav-catmenu-panel:not(.has-subs) .nav-catmenu-l2 {
-        display: none;
-    }
-
-    .site-header #nav .nav-catmenu .nav-catmenu-panel:not(.has-subs) .nav-catmenu-l1 {
-        width: 100%;
-    }
-
-    /* 左列：一级，44% 宽，和背景渐变分界对齐 */
-    .nav-catmenu-l1 {
-        display: flex;
-        flex-direction: column;
-        flex: none;
-        width: 44%;
-        padding: 0.25rem 0;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-    }
-
-    /* 右列容器：占剩下的 56% */
     .nav-catmenu-l2,
     .nav-catmenu-panel.has-subs .nav-catmenu-l2 {
-        position: relative;
-        flex: 1 1 auto;
+        display: block;
+        flex: 1;
+        min-width: 0;
         width: auto;
+        padding-bottom: 0.75rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
     }
 
-    .nav-catmenu-panel.has-subs .nav-catmenu-l1 {
-        border-right-color: transparent;
-        border-radius: 0;
+    /* 抽屉被封顶到 420 后（平板/横屏），左栏跟着放宽，避免右侧大片空白 */
+    @media screen and (min-width: 600px) {
+        .nav-catmenu-l1,
+        .nav-catmenu-panel.has-subs .nav-catmenu-l1 {
+            flex-basis: 172px;
+            width: 172px;
+        }
     }
 
+    /* 整站没有二级时，右栏给一句提示而不是空白 */
+    .nav-catmenu-panel:not(.has-subs) .nav-catmenu-l2::after {
+        content: attr(data-empty);
+        display: block;
+        padding: 1.4rem 0.9rem;
+        color: var(--site-nav-text, #ffffff);
+        opacity: 0.45;
+        font-size: 0.78rem;
+    }
+
+    /* 一级：竖排整行 */
     .nav-catmenu-group {
         min-width: 0;
     }
 
     .nav-catmenu-title {
+        position: relative;
         justify-content: space-between;
-        gap: 4px;
+        gap: 0.35rem;
         margin: 0;
-        padding: 0.6rem 0.5rem 0.6rem 0.65rem;
+        padding: 0.8rem 0.5rem 0.8rem 0.75rem;
         border-radius: 0;
+        /* 与右栏二级同一套字号与颜色，只用字重区分选中 */
         color: var(--site-nav-text, #ffffff);
-        font-size: 0.88rem;
+        font-size: 0.86rem;
         font-weight: 400;
         line-height: 1.35;
     }
 
-    /* 一级也写成紧凑的「名称(n)」 */
+    /* 一级也写成紧凑的「名称(n)」，数字与二级同一档 */
+    .nav-catmenu-title .nav-catmenu-num {
+        margin-left: 0;
+        color: var(--site-nav-text, #ffffff);
+        opacity: 0.45;
+        font-size: 0.7rem;
+    }
+
     .nav-catmenu-title .nav-catmenu-num::before {
         content: "(";
     }
@@ -623,95 +728,106 @@ a {
         content: ")";
     }
 
-    .nav-catmenu-title .nav-catmenu-num {
-        margin-left: 0;
-    }
-
-    /* 一级右侧展开箭头 */
-    .nav-catmenu-title::after {
-        content: "";
-        flex: none;
-        width: 5px;
-        height: 5px;
-        margin-left: 5px;
-        border-right: 1.2px solid currentColor;
-        border-bottom: 1.2px solid currentColor;
-        transform: rotate(45deg) translateY(-2px);
-        opacity: 0.55;
-        transition: transform 0.16s ease;
-    }
-
-    .nav-catmenu-group.is-leaf > .nav-catmenu-title::after {
-        display: none;
-    }
-
-    .nav-catmenu-group.is-open > .nav-catmenu-title::after {
-        transform: rotate(-135deg) translateY(-1px);
-    }
-
     .nav-catmenu-group:hover > .nav-catmenu-title,
     .nav-catmenu-group:focus-within > .nav-catmenu-title {
         background: transparent;
         color: var(--site-nav-text, #ffffff);
     }
 
+    /* 选中：左侧细色条 + 加粗 + 向右淡出底 */
     .nav-catmenu-group.is-open > .nav-catmenu-title {
-        background: rgba(127, 127, 127, 0.12);
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+        color: #ffffff;
+        font-weight: 600;
     }
 
-    .nav-catmenu-title .nav-catmenu-name {
-        min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+    .nav-catmenu-group.is-open > .nav-catmenu-title::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.42rem;
+        bottom: 0.42rem;
+        width: 3px;
+        border-radius: 0 2px 2px 0;
+        background: var(--c-accent-warm, #d97706);
     }
 
-    .nav-catmenu-title .nav-catmenu-num {
-        color: var(--site-nav-text, #ffffff);
-        opacity: 0.5;
-        font-size: 0.72rem;
+    .nav-catmenu-group.is-open > .nav-catmenu-title .nav-catmenu-num {
+        opacity: 0.62;
     }
 
-    /* 二级在移动端靠点击一级联动展开，不受 hover 影响 */
+    /* 二级：回到普通流，右栏一列，只有当前组显示 */
     .nav-catmenu-subs,
     .nav-catmenu-group:hover > .nav-catmenu-subs,
     .nav-catmenu-subs.subs-taller {
+        position: static;
         display: none;
-        border-radius: 0;
-        background: transparent;
-    }
-
-    /* 右列：铺满右列容器，长内容随面板一起滚动 */
-    .nav-catmenu-subs.is-active {
-        display: block;
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
         width: auto;
-        min-height: 100%;
-        padding: 0.35rem 0.35rem 0.6rem 0.55rem;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
         border: 0;
         border-radius: 0;
         background: transparent;
     }
 
-    .nav-catmenu-subs-head {
-        display: none;
+    .nav-catmenu-subs.is-active {
+        display: flex;
+        flex-direction: column;
     }
 
+    /* 右栏组头：分类名 + 进入箭头，右侧是本组数量 */
+    .nav-catmenu-subs-head {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+        padding: 0.95rem 0.85rem 0.6rem;
+        margin: 0;
+        border-bottom: 0;
+        color: var(--site-nav-text, #ffffff);
+        opacity: 0.72;
+        font-size: 0.78rem;
+    }
+
+    .nav-catmenu-subs-head > :first-child {
+        color: var(--site-nav-text, #ffffff);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .nav-catmenu-subs-head > :first-child::after {
+        content: "›";
+        margin-left: 0.25rem;
+        opacity: 0.6;
+        font-weight: 400;
+    }
+
+    .nav-catmenu-subs-head > span {
+        margin-left: auto;
+        font-size: 0.7rem;
+        opacity: 0.8;
+    }
+
+    /* 二级条目：「名称 …… (12)」，行间细分割线 */
     .nav-catmenu-sub {
-        justify-content: flex-start;
-        gap: 0;
-        padding: 0.5rem 0.55rem;
-        border-radius: 6px;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.78rem 0.85rem;
+        border-radius: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         color: var(--site-nav-text, #ffffff);
         font-size: 0.86rem;
         font-weight: 400;
         min-width: 0;
     }
 
-    /* 简化成「名称（12）」 */
+    .nav-catmenu-sub .nav-catmenu-num {
+        margin-left: auto;
+        color: var(--site-nav-text, #ffffff);
+        opacity: 0.45;
+        font-size: 0.7rem;
+    }
+
     .nav-catmenu-sub .nav-catmenu-num::before {
         content: "(";
     }
@@ -720,31 +836,20 @@ a {
         content: ")";
     }
 
-    .nav-catmenu-sub .nav-catmenu-num {
-        color: var(--site-nav-text, #ffffff);
-        opacity: 0.45;
-        font-size: 0.72rem;
-        margin-left: 0;
-    }
-
     .nav-catmenu-sub:hover,
     .nav-catmenu-sub:focus {
-        background: rgba(127, 127, 127, 0.14);
+        background: rgba(255, 255, 255, 0.06);
         color: var(--site-nav-text, #ffffff);
     }
 
-    /* “全部分类”入口在联动面板里会挤占右列宽度，移动端直接不显示
-       （点“分类”本身就能进分类页） */
+    /* 组里最后一条不再画分割线（下面没有内容了） */
+    .nav-catmenu-subs .nav-catmenu-sub:last-child {
+        border-bottom: 0;
+    }
+
     .nav-catmenu-allcats {
         display: none;
     }
-
-    .nav-catmenu-allcats:hover,
-    .nav-catmenu-allcats:focus {
-        opacity: 1;
-        text-decoration: underline;
-    }
-
 }
 
 /* ============================================================

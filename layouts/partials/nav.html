@@ -42,24 +42,32 @@
             <div class="navbar-item has-dropdown is-hoverable nav-catmenu">
                 <a class="navbar-link{{ if $isCategoriesPage }} is-current{{ end }}" href='{{ "categories/" | relURL }}' tabindex="0" role="button" aria-haspopup="true">{{ i18n "categories" }}</a>
                 <div class="navbar-dropdown is-boxed nav-catmenu-panel">
-                    <div class="nav-catmenu-l1">
-                        {{ range $i, $g := . }}
-                        <div class="nav-catmenu-group{{ if not $g.children }} is-leaf{{ end }}" data-index="{{ $i }}">
-                            <a class="nav-catmenu-title" href="{{ $g.url }}"><span class="nav-catmenu-name">{{ $g.title }}</span><span class="nav-catmenu-num">{{ $g.count }}</span></a>
-                        </div>
-                        {{ end }}
+                    {{/* 移动端「分类」层顶栏：返回导航 + 标题 + 关闭（桌面隐藏） */}}
+                    <div class="nav-catmenu-mhead">
+                        <button type="button" class="nav-catmenu-back" aria-label="{{ i18n "back" | default "返回" }}">{{ partial "icon" (dict "name" "chevron-left" "size" 20) }}</button>
+                        <span class="nav-catmenu-mtitle">{{ i18n "categories" }}</span>
+                        <button type="button" class="nav-catmenu-mclose" aria-label="{{ i18n "close" | default "关闭" }}">{{ partial "icon" (dict "name" "close" "size" 20) }}</button>
                     </div>
-                    <div class="nav-catmenu-l2">
-                        {{ range $i, $g := . }}
-                        {{ with $g.children }}
-                        <div class="nav-catmenu-subs" data-index="{{ $i }}">
-                            <div class="nav-catmenu-subs-head"><span>{{ $g.title }}</span><span>{{ i18n "categoryCount" (dict "Count" (len .)) }}</span></div>
-                            {{ range . }}
-                            <a class="nav-catmenu-sub" href="{{ .url }}"><span class="nav-catmenu-name">{{ .title }}</span><span class="nav-catmenu-num">{{ .count }}</span></a>
+                    <div class="nav-catmenu-body">
+                        <div class="nav-catmenu-l1">
+                            {{ range $i, $g := . }}
+                            <div class="nav-catmenu-group{{ if not $g.children }} is-leaf{{ end }}" data-index="{{ $i }}">
+                                <a class="nav-catmenu-title" href="{{ $g.url }}"><span class="nav-catmenu-name">{{ $g.title }}</span><span class="nav-catmenu-num">{{ $g.count }}</span></a>
+                            </div>
                             {{ end }}
                         </div>
-                        {{ end }}
-                        {{ end }}
+                        <div class="nav-catmenu-l2" data-empty="{{ i18n "noSubCategories" | default "暂无子分类" }}">
+                            {{ range $i, $g := . }}
+                            {{ with $g.children }}
+                            <div class="nav-catmenu-subs" data-index="{{ $i }}">
+                                <div class="nav-catmenu-subs-head"><a href="{{ $g.url }}">{{ $g.title }}</a><span>{{ i18n "categoryCount" (dict "Count" (len .)) }}</span></div>
+                                {{ range . }}
+                                <a class="nav-catmenu-sub" href="{{ .url }}"><span class="nav-catmenu-name">{{ .title }}</span><span class="nav-catmenu-num">{{ .count }}</span></a>
+                                {{ end }}
+                            </div>
+                            {{ end }}
+                            {{ end }}
+                        </div>
                     </div>
                     <a class="nav-catmenu-allcats" href='{{ "categories/" | relURL }}'>{{ i18n "allCategories" }}</a>
                 </div>
@@ -97,9 +105,17 @@
     var subsList = Array.prototype.slice.call(
         (l2 || panel).querySelectorAll('.nav-catmenu-subs')
     );
+    var menu = document.getElementById('nav-menu');
+    /* 记住上次看的一级分类：退出分类层再进来还回到它 */
+    var lastIndex = 0;
 
     function isMobile() {
         return window.innerWidth <= 1023 || window.matchMedia('(max-width: 1023px)').matches;
+    }
+
+    /* 触屏/平板没有 hover，不能靠悬浮看二级，只能点击展开 */
+    function hasHover() {
+        return !window.matchMedia || window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     }
 
     /* 新结构二级在右列（按 data-index 配对）；老结构二级嵌在一级里，做兼容 */
@@ -122,6 +138,7 @@
     /* 选中某个一级：左列高亮它，右列换成它对应的二级 */
     function activate(group) {
         var target = group ? subsOf(group) : null;
+        if (group) lastIndex = group.getAttribute('data-index');
         groups.forEach(function (g) { g.classList.toggle('is-open', g === group); });
         subsList.forEach(function (s) { s.classList.toggle('is-active', s === target); });
         if (target) target.classList.add('is-active');
@@ -129,8 +146,12 @@
         markTall(target);
     }
 
-    /* 字号 / 语言切换后面板高度会变，重新量一次 */
     window.addEventListener('resize', function () {
+        /* 从移动端拉宽到桌面时，把分层状态清掉，回到悬浮两栏 */
+        if (!isMobile() && menu) {
+            menu.classList.remove('is-cat');
+            root.classList.remove('is-open');
+        }
         markTall(panel.querySelector('.nav-catmenu-subs.is-active'));
     });
 
@@ -157,28 +178,79 @@
         if (!isMobile()) clearSubs();
     });
 
-    /* 移动端：点“分类”展开面板，展开时默认选中第一个有二级的一级 */
+    /* 移动端进「分类」层：抽屉加宽，面板铺满，默认回到上次看的一级 */
+    function openCatLayer() {
+        if (!menu) return;
+        menu.classList.add('is-cat');
+        root.classList.add('is-open');
+        var target = null;
+        for (var i = 0; i < groups.length; i++) {
+            if (groups[i].getAttribute('data-index') === String(lastIndex)) target = groups[i];
+        }
+        if (!target || target.classList.contains('is-leaf')) {
+            for (var j = 0; j < groups.length; j++) {
+                if (!groups[j].classList.contains('is-leaf')) { target = groups[j]; break; }
+            }
+        }
+        if (target) activate(target);
+    }
+
+    /* ‹ 返回：退出分类层，回到导航菜单 */
+    function closeCatLayer() {
+        if (!menu) return;
+        menu.classList.remove('is-cat');
+        root.classList.remove('is-open');
+        clearSubs();
+    }
+
+    var backBtn = panel.querySelector('.nav-catmenu-back');
+    if (backBtn) backBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeCatLayer();
+    });
+
+    /* 点「分类」：移动端进入分类层；桌面有 hover 时正常跳分类页 */
     link.addEventListener('click', function (e) {
-        if (!isMobile()) return;
+        if (isMobile()) {
+            e.preventDefault();
+            openCatLayer();
+            return;
+        }
+        if (hasHover()) return;
         e.preventDefault();
         var open = root.classList.toggle('is-open');
-        if (open && !root.querySelector('.nav-catmenu-group.is-open')) {
-            var first = groups.filter(function (g) { return !g.classList.contains('is-leaf'); })[0];
-            if (first) activate(first);
-        }
         if (!open) clearSubs();
     });
 
-    /* 移动端：点一级切换右列，再点一次收起 */
+    /* 点击面板外部 / Esc 收起（仅无 hover 设备的点击态需要） */
+    document.addEventListener('click', function (e) {
+        if (isMobile() || hasHover()) return;
+        if (!root.contains(e.target)) {
+            root.classList.remove('is-open');
+            clearSubs();
+        }
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && root.classList.contains('is-open')) closeCatLayer();
+    });
+
+    /* 移动端 / 无 hover 平板：点一级展开二级，再点一次收起；叶子直接跳转 */
     groups.forEach(function (group) {
         var title = group.querySelector('.nav-catmenu-title');
         if (!title) return;
         title.addEventListener('click', function (e) {
-            if (!isMobile()) return;
+            /* 没有子级的一级：直接进该分类页 */
             if (group.classList.contains('is-leaf')) return;
+            if (isMobile()) {
+                e.preventDefault();
+                activate(group);
+                return;
+            }
+            if (hasHover()) return;
             e.preventDefault();
-            if (group.classList.contains('is-open')) clearSubs();
-            else activate(group);
+            root.classList.add('is-open');
+            activate(group);
         });
     });
 
@@ -218,6 +290,17 @@
         menu.classList.toggle('is-active', open);
         burger.classList.toggle('is-active', open);
         document.body.classList.toggle('nav-open', open);
+        /* 关抽屉就退回导航层，下次打开仍是菜单，不是分类双栏 */
+        if (!open) {
+            menu.classList.remove('is-cat');
+            var cat = menu.querySelector('.nav-catmenu');
+            if (cat) {
+                cat.classList.remove('is-open');
+                cat.querySelectorAll('.nav-catmenu-subs.is-active').forEach(function (s) {
+                    s.classList.remove('is-active');
+                });
+            }
+        }
     }
 
     /* dooz.js 也在同一个 click 上切 is-active，等它执行完再按最终状态对齐 body */
@@ -237,6 +320,15 @@
         });
     }
 
+    /* 分类层顶栏的 ✕ 直接关抽屉 */
+    var catClose = menu.querySelector('.nav-catmenu-mclose');
+    if (catClose) {
+        catClose.addEventListener('click', function (e) {
+            e.stopPropagation();
+            setOpen(false);
+        });
+    }
+
     /* 点了真正的跳转项就关抽屉；“分类”一级标题是拦截过默认行为的，不算 */
     menu.addEventListener('click', function (e) {
         var a = e.target.closest ? e.target.closest('a') : null;
@@ -246,7 +338,10 @@
     });
 
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') setOpen(false);
+        if (e.key !== 'Escape') return;
+        /* 分类层时 Esc 先退回导航层（由分类脚本处理），这里不直接关抽屉 */
+        if (menu.classList.contains('is-cat')) return;
+        setOpen(false);
     });
 
     window.addEventListener('resize', function () {
