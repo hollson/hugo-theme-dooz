@@ -274,3 +274,19 @@ other = "这是一条示例评论，用来预览评论区的排版效果。"
 
 [giscusPreviewHint]
 other = "预览效果：填写 Giscus 配置后显示真实评论。"
+
+
+[authorPosts]
+other = "文章"
+
+[authorWords]
+other = "万字"
+
+[authorWechat]
+other = "扫码加微信"
+
+[authorAbout]
+other = "关于我"
+
+[authorAboutSub]
+other = "履历 · 联系方式"

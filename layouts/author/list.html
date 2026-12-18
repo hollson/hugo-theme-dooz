@@ -1,0 +1,70 @@
+{{ define "header" }}
+{{ partial "header-norm" . }}
+{{ end }}
+
+{{ define "main" }}
+{{ $pages := where .Site.RegularPages "Section" "post" }}
+{{ $words := 0 }}
+{{ range $pages }}{{ $words = add $words .WordCount }}{{ end }}
+{{ $cats := .Site.Taxonomies.categories }}
+{{ $tags := .Site.Taxonomies.tags }}
+<div id="layout" class="columns page-layout">
+    <div class="column is-1"></div>
+    <main id="main" class="column is-10 page-main">
+        <div class="author-home">
+            <div class="author-home-head">
+                {{ with .Site.Params.avatar }}
+                <span class="author-home-avatar-wrap"><img class="author-home-avatar" src="{{ . | relURL }}" alt="{{ i18n "authorAvatar" }}"></span>
+                {{ end }}
+                <p class="author-home-name">{{ .Site.Params.author }}</p>
+                {{ with .Site.Params.aphorism }}<p class="author-home-motto">{{ . }}</p>{{ end }}
+                <div class="author-home-links">
+                    {{ with .Site.Params.github }}<a class="author-home-link" href="{{ . }}" target="_blank" rel="noopener me">{{ partial "icon.html" (dict "name" "github" "size" 16) }}<span>GitHub</span></a>{{ end }}
+                    {{ with .Site.Params.csdn }}<a class="author-home-link" href="{{ . }}" target="_blank" rel="noopener me">{{ partial "icon.html" (dict "name" "csdn" "size" 16) }}<span>CSDN</span></a>{{ end }}
+                    {{ with .Site.Params.cnblog }}<a class="author-home-link" href="{{ . }}" target="_blank" rel="noopener me">{{ partial "icon.html" (dict "name" "cnblog" "size" 16) }}<span>CNBlog</span></a>{{ end }}
+                    {{ with .Site.Params.email }}<a class="author-home-link" href="mailto:{{ . }}">{{ partial "icon.html" (dict "name" "mail" "size" 16) }}<span>{{ . }}</span></a>{{ end }}
+                </div>
+            </div>
+
+            <div class="author-home-stats">
+                <div class="author-home-stat"><b>{{ len $pages }}</b><span>{{ i18n "authorPosts" }}</span></div>
+                <div class="author-home-stat"><b>{{ len $cats }}</b><span>{{ i18n "categories" }}</span></div>
+                <div class="author-home-stat"><b>{{ len $tags }}</b><span>{{ i18n "tags" }}</span></div>
+                <div class="author-home-stat">
+                    <b>{{ if eq .Site.Language.Lang "en" }}{{ printf "%.0f" (div (float $words) 1000) }}{{ else }}{{ printf "%.1f" (div (float $words) 10000) }}{{ end }}</b>
+                    <span>{{ i18n "authorWords" }}</span>
+                </div>
+            </div>
+
+            {{ with $cats }}
+            <div class="author-home-sec">
+                <h2>{{ i18n "categories" }}</h2>
+                <div class="author-home-cats">
+                    {{ range .ByCount }}
+                    <a class="author-home-cat" href="{{ .Page.RelPermalink }}"><span>{{ .Page.Title }}</span><em>{{ .Count }}</em></a>
+                    {{ end }}
+                </div>
+            </div>
+            {{ end }}
+
+            <div class="author-home-foot">
+                {{ with .Site.Params.wechat }}
+                <div class="author-home-qr">
+                    <img src="{{ . | relURL }}" alt="{{ i18n "wechatQrCode" }}">
+                    <p>{{ i18n "authorWechat" }}</p>
+                </div>
+                {{ end }}
+
+                <a class="author-home-about" href='{{ "about/" | relURL }}'>
+                    {{ partial "icon.html" (dict "name" "user" "size" 16) }}
+                    <span class="author-home-about-main">
+                        <span>{{ i18n "authorAbout" }}</span>
+                        <em>{{ i18n "authorAboutSub" }}</em>
+                    </span>
+                    <span class="author-home-about-arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </div>
+    </main>
+</div>
+{{ end }}

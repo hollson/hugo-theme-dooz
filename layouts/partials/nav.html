@@ -78,13 +78,17 @@
             <a class="navbar-item{{ if hasPrefix $currentRel $aboutURL }} is-current{{ end }}" href='{{ "about" | relURL }}'{{ if hasPrefix $currentRel $aboutURL }} aria-current="page"{{ end }}>{{i18n "about"}}</a>
             {{ if and .Site.Params.themeSwitcher (templates.Exists "partials/theme-switcher.html") }}{{ partial "theme-switcher" . }}{{ end }}
             {{ with .Site.Params.repo }}
-            <span class="navbar-item">
+            <span class="navbar-item nav-repo-desk">
                 <a class="button is-primary is-inverted" href="{{ . }}">
                     <span class="icon">{{ partial "icon" (dict "name" "github" "size" 18) }}</span>
                     <span>{{ $.Site.Params.repoLabel | default "GitHub" }}</span>
                 </a>
             </span>
             {{ end }}
+            <a class="navbar-item nav-author" href='{{ "author/" | relURL }}'>
+                {{ with .Site.Params.avatar }}<img class="nav-author-avatar" src="{{ . | relURL }}" alt="{{ i18n "authorAvatar" }}">{{ end }}
+                <span class="nav-author-name">{{ .Site.Params.author }}</span>
+            </a>
         </div>
     </div>
 </nav>
@@ -343,6 +347,17 @@
         if (menu.classList.contains('is-cat')) return;
         setOpen(false);
     });
+
+    /* 抽屉开着时点顶部搜索框：先收起抽屉，再让输入框正常聚焦 */
+    var searchBox = document.querySelector('.site-header #nav .nav-search');
+    if (searchBox) {
+        var closeDrawerOnSearch = function () {
+            if (menu.classList.contains('is-active')) setOpen(false);
+        };
+        searchBox.addEventListener('pointerdown', closeDrawerOnSearch);
+        var searchInput = searchBox.querySelector('.nav-search-input');
+        if (searchInput) searchInput.addEventListener('focus', closeDrawerOnSearch);
+    }
 
     /* ===== 抽屉内左滑关闭：跟手位移 + 松手按距离/速度决定关或回弹 ===== */
     (function () {

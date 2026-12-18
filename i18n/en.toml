@@ -280,3 +280,19 @@ other = "This is a sample comment that previews how the comment area looks."
 
 [giscusPreviewHint]
 other = "Preview only: configure Giscus to load real comments."
+
+
+[authorPosts]
+other = "Posts"
+
+[authorWords]
+other = "k words"
+
+[authorWechat]
+other = "Scan to add WeChat"
+
+[authorAbout]
+other = "About me"
+
+[authorAboutSub]
+other = "Bio · Contact"
