@@ -605,7 +605,7 @@ a {
         display: flex;
         align-items: center;
         gap: 0.35rem;
-        padding: 0 0.35rem 0 0.2rem;
+        padding: 0 0.5rem;
         border-bottom: 1px solid rgba(255, 255, 255, 0.09);
     }
 
@@ -657,8 +657,9 @@ a {
 
     .nav-catmenu-l1,
     .nav-catmenu-panel.has-subs .nav-catmenu-l1 {
-        flex: 0 0 156px;
-        width: 156px;
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
         padding: 0.25rem 0 0.6rem;
         border: 0;
         border-right: 1px solid rgba(255, 255, 255, 0.09);
@@ -674,18 +675,9 @@ a {
         flex: 1;
         min-width: 0;
         width: auto;
-        padding-bottom: 0.75rem;
+        padding: 0 0.35rem 0.75rem;
         overflow-y: auto;
         overscroll-behavior: contain;
-    }
-
-    /* 抽屉被封顶到 420 后（平板/横屏），左栏跟着放宽，避免右侧大片空白 */
-    @media screen and (min-width: 600px) {
-        .nav-catmenu-l1,
-        .nav-catmenu-panel.has-subs .nav-catmenu-l1 {
-            flex-basis: 172px;
-            width: 172px;
-        }
     }
 
     .nav-catmenu-panel:not(.has-subs) .nav-catmenu-l2 {
@@ -708,7 +700,7 @@ a {
         justify-content: space-between;
         gap: 0.35rem;
         margin: 0;
-        padding: 0.8rem 0.5rem 0.8rem 0.75rem;
+        padding: 0.8rem 0.7rem 0.8rem 1.05rem;
         border-radius: 0;
         /* 与右栏二级同一套字号与颜色，只用字重区分选中 */
         color: var(--site-nav-text, #ffffff);
@@ -1953,8 +1945,8 @@ body {
     justify-content: flex-start;
 }
 
-/* 桌面端页脚左边缘与导航文字对齐：导航条目内部带 0.75rem 左内边距 */
-@media screen and (min-width: 1216px) {
+/* 页脚左边缘与导航文字对齐：导航条目内部带 0.75rem 左内边距 */
+@media screen and (min-width: 768px) {
     .footer-main,
     .footer-bottom.has-credit {
         padding-left: 0.75rem;
@@ -1979,7 +1971,7 @@ body {
     color: var(--site-footer-hover, #7dd3c7);
 }
 
-@media (max-width: 1215px) {
+@media (max-width: 767px) {
     .footer-main {
         grid-template-columns: 1fr;
         gap: 1.75rem;
@@ -2040,7 +2032,9 @@ body {
     .footer-credit {
         text-align: center;
     }
+}
 
+@media screen and (max-width: 1023px), (pointer: coarse) {
     #rocket {
         display: none !important;
     }
