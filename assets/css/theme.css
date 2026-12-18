@@ -1128,17 +1128,119 @@ body {
 }
 
 @media screen and (max-width: 1023px) {
-    .nav-search {
-        padding: 0.5rem 0.75rem;
+    /* 移动端：搜索从抽屉里挪到 logo 后面（DOM 由 nav 脚本搬移），
+       默认收窄成一个小胶囊，聚焦时放大 */
+    .navbar-brand .nav-search {
+        display: flex;
+        align-items: center;
+        flex: 0 1 auto;
+        min-width: 0;
+        margin-left: auto;
+        padding: 0 0.35rem;
     }
 
-    .nav-search-input,
-    .nav-search-input:focus {
-        width: 100%;
+    /* 汉堡按钮不再自己吃 auto 留白（否则和搜索各占一半，搜索被挤到中间），
+       让它紧跟搜索框，一起贴在右侧 */
+    .navbar-brand .navbar-burger {
+        margin-left: 0;
+        /* 导航条比 3.25rem 高时，汉堡是定高的，默认会被 stretch/top 顶偏，手动垂直居中 */
+        align-self: center;
     }
 
-    .nav-search .search-results {
+    /* 搜索浮起后它脱离了文档流，汉堡要自己顶回最右侧，位置和原来一致 */
+    body.search-open .navbar-brand .navbar-burger {
+        margin-left: auto;
+    }
+
+    .navbar-brand .nav-search .search {
+        width: auto;
+        min-width: 0;
+    }
+
+    .navbar-brand .nav-search-input {
+        width: clamp(104px, 30vw, 148px);
+        padding: 0.35rem 0.7rem;
+        font-size: 0.8rem;
+    }
+
+    .navbar-brand .nav-search-input:focus {
+        width: clamp(168px, 58vw, 240px);
+    }
+
+    .navbar-brand .nav-search .search-results {
+        left: auto;
+        right: 0;
+        width: min(320px, calc(100vw - 1.75rem));
+        max-width: none;
+    }
+
+    /* 聚焦搜索：输入框滑到导航中间、稍微放大，页面整体蒙一层毛玻璃 */
+    .navbar-brand .nav-search {
+        transition: none;
+    }
+
+    body.search-open .navbar-brand .nav-search {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        z-index: 3;
+        width: min(64vw, 300px);
+        margin: 0;
+        padding: 0;
+        transform: translateX(-50%);
+    }
+
+    body.search-open .navbar-brand .nav-search .search {
         width: 100%;
+        will-change: transform;
+    }
+
+    body.search-open .navbar-brand .nav-search-input,
+    body.search-open .navbar-brand .nav-search-input:focus {
+        width: 100%;
+        padding: 0.42rem 0.85rem;
+        font-size: 0.84rem;
+    }
+
+    /* 居中后和 logo 重叠，搜索期间把 logo 隐掉 */
+    body.search-open #nav_logo {
+        opacity: 0;
+        transition: opacity 0.12s ease;
+    }
+
+    /* 结果面板比输入框宽一点，同样居中挂在下拉位置 */
+    body.search-open .navbar-brand .nav-search .search-results {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: min(86vw, 340px);
+    }
+
+    /* 毛玻璃遮罩：盖住正文，导航条整体抬到遮罩之上保持清晰 */
+    body.search-open .site-header {
+        z-index: 12;
+    }
+
+    body.search-open::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 11;
+        background: rgba(12, 20, 16, 0.38);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        transform: translateZ(0);
+        animation: searchVeilIn 0.14s ease-out;
+    }
+
+    @keyframes searchVeilIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
     }
 }
 

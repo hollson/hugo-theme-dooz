@@ -113,7 +113,50 @@
     }
 
     var timer = null;
-    input.addEventListener('focus', load);
+    var focusGuardUntil = 0;
+    var flipTimer = null;
+
+    /* 移动端焦点态：搜索框从右上滑到导航中间是从“流内”变“绝对定位”，
+       位置没法用 CSS 过渡，这里用 FLIP：先量旧位置，切状态后再用 transform 把视觉拉回去，
+       然后过渡回零位移，看起来就是平滑滑过去的 */
+    function flipSearchState(on) {
+        clearTimeout(flipTimer);
+        root.style.transition = 'none';
+        root.style.transform = '';
+        var first = root.getBoundingClientRect();
+        document.body.classList.toggle('search-open', on);
+        if (window.innerWidth > 1023) {
+            root.style.transition = '';
+            return;
+        }
+        var last = root.getBoundingClientRect();
+        var dx = first.left - last.left;
+        var dy = first.top - last.top;
+        if (!dx && !dy) {
+            root.style.transition = '';
+            return;
+        }
+        root.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+        root.getBoundingClientRect();
+        root.style.transition = 'transform 0.22s cubic-bezier(0.22, 0.61, 0.36, 1)';
+        root.style.transform = 'translate(0, 0)';
+        flipTimer = setTimeout(function () {
+            root.style.transition = '';
+            root.style.transform = '';
+        }, 260);
+    }
+
+    input.addEventListener('focus', function () {
+        load();
+        /* 移动端：搜索框浮到中间后，手指抬起时的合成 click 会落在新位置（遮罩/body）上，
+           把刚聚焦的输入框又关掉；这里留一个短暂的保护窗，期间忽略“点空白关闭” */
+        focusGuardUntil = Date.now() + 500;
+        /* 移动端：进入搜索态（输入框居中放大 + 页面毛玻璃），样式见 theme.css */
+        flipSearchState(true);
+    });
+    input.addEventListener('blur', function () {
+        flipSearchState(false);
+    });
     input.addEventListener('input', function () {
         var q = input.value.trim();
         clearTimeout(timer);
@@ -151,6 +194,10 @@
     });
 
     document.addEventListener('click', function (e) {
-        if (!root.contains(e.target)) close();
+        if (!root.contains(e.target)) {
+            if (Date.now() < focusGuardUntil) return;
+            close();
+            if (document.body.classList.contains('search-open')) input.blur();
+        }
     });
 })();

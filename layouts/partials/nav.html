@@ -125,5 +125,27 @@
     window.addEventListener('resize', function () {
         if (isMobile()) groups.forEach(function (g) { g.classList.remove('subs-taller'); });
     });
+
+    /* 移动端把搜索框从抽屉里搬到 logo 后面；回到桌面再放回导航右侧 */
+    var brand = document.querySelector('.site-header #nav .navbar-brand');
+    var navEnd = document.querySelector('.site-header #nav .navbar-end');
+    var searchItem = document.querySelector('.site-header #nav .nav-search');
+
+    function placeSearch() {
+        if (!brand || !navEnd || !searchItem) return;
+        if (isMobile()) {
+            var burger = brand.querySelector('.navbar-burger');
+            if (searchItem.parentNode !== brand) brand.insertBefore(searchItem, burger || null);
+        } else if (searchItem.parentNode !== navEnd) {
+            navEnd.insertBefore(searchItem, navEnd.firstChild);
+        }
+    }
+
+    if (window.matchMedia) {
+        var mq = window.matchMedia('(max-width: 1023px)');
+        placeSearch();
+        if (mq.addEventListener) mq.addEventListener('change', placeSearch);
+        else if (mq.addListener) mq.addListener(placeSearch);
+    }
 })();
 </script>
