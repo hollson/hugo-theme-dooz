@@ -112,6 +112,13 @@
         return nested || null;
     }
 
+    /* 二级比一级高时，左下角单独收圆角（否则要和一级拼成一整块） */
+    function markTall(target) {
+        if (!target || !l1) return;
+        var tall = target.getBoundingClientRect().height > l1.getBoundingClientRect().height + 1;
+        target.classList.toggle('subs-taller', tall);
+    }
+
     /* 选中某个一级：左列高亮它，右列换成它对应的二级 */
     function activate(group) {
         var target = group ? subsOf(group) : null;
@@ -119,7 +126,13 @@
         subsList.forEach(function (s) { s.classList.toggle('is-active', s === target); });
         if (target) target.classList.add('is-active');
         panel.classList.toggle('has-subs', !!target);
+        markTall(target);
     }
+
+    /* 字号 / 语言切换后面板高度会变，重新量一次 */
+    window.addEventListener('resize', function () {
+        markTall(panel.querySelector('.nav-catmenu-subs.is-active'));
+    });
 
     function clearSubs() {
         groups.forEach(function (g) { g.classList.remove('is-open'); });
