@@ -344,6 +344,84 @@
         setOpen(false);
     });
 
+    /* ===== 抽屉内左滑关闭：跟手位移 + 松手按距离/速度决定关或回弹 ===== */
+    (function () {
+        var startX = 0, startY = 0, dx = 0, startTime = 0;
+        var decided = false, dragging = false;
+
+        function isMobileView() {
+            return window.innerWidth <= 1023;
+        }
+
+        function drawerWidth() {
+            return menu.getBoundingClientRect().width || 280;
+        }
+
+        function settle() {
+            menu.style.transition = '';
+            menu.style.transform = '';
+            if (scrim) {
+                scrim.style.transition = '';
+                scrim.style.opacity = '';
+            }
+        }
+
+        menu.addEventListener('touchstart', function (e) {
+            if (!isMobileView() || !menu.classList.contains('is-active')) return;
+            if (e.touches.length !== 1) return;
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+            startTime = Date.now();
+            dx = 0;
+            decided = false;
+            dragging = false;
+        }, { passive: true });
+
+        menu.addEventListener('touchmove', function (e) {
+            if (!isMobileView() || !menu.classList.contains('is-active')) return;
+            if (e.touches.length !== 1) return;
+            var x = e.touches[0].clientX;
+            var y = e.touches[0].clientY;
+            var moveX = x - startX;
+            var moveY = y - startY;
+
+            /* 先判方向：横向左滑才算手势，纵向交给列表滚动 */
+            if (!decided) {
+                if (Math.abs(moveX) < 8 && Math.abs(moveY) < 8) return;
+                decided = true;
+                dragging = moveX < 0 && Math.abs(moveX) > Math.abs(moveY) * 1.2;
+                if (dragging) {
+                    menu.style.transition = 'none';
+                    if (scrim) scrim.style.transition = 'none';
+                }
+            }
+            if (!dragging) return;
+
+            e.preventDefault();
+            dx = Math.min(0, moveX);
+            menu.style.transform = 'translateX(' + dx + 'px)';
+            if (scrim) {
+                scrim.style.opacity = String(Math.max(0, 1 + dx / drawerWidth()));
+            }
+        }, { passive: false });
+
+        function endDrag() {
+            if (!dragging) return;
+            dragging = false;
+            var width = drawerWidth();
+            var elapsed = Math.max(1, Date.now() - startTime);
+            var velocity = dx / elapsed;
+            /* 划过 1/3 宽度，或快速左甩，就关掉；否则弹回 */
+            var close = dx < -width * 0.33 || (velocity < -0.5 && dx < -40);
+            settle();
+            if (close) setOpen(false);
+            decided = false;
+        }
+
+        menu.addEventListener('touchend', endDrag);
+        menu.addEventListener('touchcancel', endDrag);
+    })();
+
     window.addEventListener('resize', function () {
         if (window.innerWidth > 1023 && document.body.classList.contains('nav-open')) setOpen(false);
     });

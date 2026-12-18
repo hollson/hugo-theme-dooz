@@ -874,11 +874,13 @@ a {
         line-height: 1.5;
     }
 
+    /* 抽屉里点「分类」是进入独立一页，箭头朝右（›）比朝下更准 */
     .site-header #nav-menu .has-dropdown > .navbar-link::after {
         right: 0.7rem;
         border-color: currentColor;
         border-width: 0 0 1.5px 1.5px;
         opacity: 0.7;
+        transform: rotate(-135deg);
     }
 
     /* 桌面那套 hover 会给文字上移 1px 并加下划线，抽屉里点击后
@@ -1468,6 +1470,12 @@ body {
 }
 
 @media screen and (max-width: 1023px) {
+    /* 移动端：分类入口统一收进导航抽屉（分层双栏），
+       侧栏底部那张折叠列表滚七屏才能看到，重复且难用，不再显示 */
+    #sidebar .widget-category {
+        display: none;
+    }
+
     /* 移动端：搜索从抽屉里挪到 logo 后面（DOM 由 nav 脚本搬移），
        默认收窄成一个小胶囊，聚焦时放大 */
     .navbar-brand .nav-search {

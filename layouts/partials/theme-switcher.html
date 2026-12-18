@@ -18,8 +18,9 @@
     })();
 </script>
 <div class="navbar-item demo-theme-menu" data-default-theme="{{ .Site.Params.themeName | default "default" }}">
-    <button type="button" class="demo-theme-trigger" aria-haspopup="true" aria-expanded="false">{{ i18n "theme" }}</button>
+    <button type="button" class="demo-theme-trigger" aria-haspopup="true" aria-expanded="false">{{ i18n "theme" }}<span class="demo-theme-current" data-theme-current></span></button>
     <div class="demo-theme-panel" role="menu" hidden>
+        <button type="button" class="demo-theme-close" aria-label="{{ i18n "close" }}">{{ partial "icon.html" (dict "name" "close" "size" 18) }}</button>
         <p class="demo-theme-title">{{ i18n "demoPalette" }}</p>
         {{ range $presets }}
         <button type="button" class="demo-theme-option" role="menuitemradio" data-theme="{{ .key }}">
@@ -100,6 +101,16 @@
     }
 
     .demo-theme-panel[hidden] {
+        display: none;
+    }
+
+    /* 关闭按钮只在移动端模态里出现 */
+    .demo-theme-close {
+        display: none;
+    }
+
+    /* 当前主题名只在抽屉里显示，桌面下拉不需要 */
+    .demo-theme-current {
         display: none;
     }
 
@@ -194,74 +205,171 @@
         display: none;
     }
 
-    /* 移动端抽屉：面板就地展开，和桌面一样的单列清单，只是不再浮层 */
+    /* ===== 移动端：底部弹层（sheet）=====
+       面板由脚本搬到 body，躲开抽屉的 transform，才能贴着视口底部铺开 */
     @media screen and (max-width: 1023px) {
-        /* 外层 navbar-item 自带 .5rem/.75rem 内边距，会和触发器叠加，
-           导致「主题」比别的导航项更高、文字右移；这里清零，内边距统一交给触发器 */
         .demo-theme-menu {
             display: block;
             width: 100%;
             padding: 0;
         }
 
-        /* 与其它导航项同一套内边距，文字左边线和行高才对得上 */
         .demo-theme-trigger {
             display: flex;
+            align-items: center;
             justify-content: space-between;
             width: 100%;
             padding: 0.5rem 0.75rem;
         }
 
-        .demo-theme-panel {
-            position: static;
-            width: auto;
-            margin: 0.4rem 0 0.7rem;
-            padding: 0.45rem 0;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.055);
-            box-shadow: none;
-            overflow: hidden;
+        /* 抽屉里点「主题」弹模态，箭头朝右；打开时不再跟着转 */
+        .demo-theme-trigger::after {
+            margin-bottom: 0;
+            transform: rotate(-135deg);
         }
 
-        /* 面板里的标题与选项左边线，和触发器「主题」两字对齐 */
-        .demo-theme-panel .demo-theme-title {
-            margin: 0.3rem 0 0.5rem;
-            color: rgba(255, 255, 255, 0.66);
-            padding: 0 0.75rem;
+        .demo-theme-trigger[aria-expanded="true"]::after {
+            transform: rotate(-135deg);
         }
 
-        .demo-theme-panel .demo-theme-option {
-            color: #ffffff;
-            padding: 0.62rem 0.75rem;
-            border-radius: 6px;
+        /* 右侧当前主题：小胶囊，带主题色圆点，比裸文字更像“状态” */
+        .demo-theme-current {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-left: auto;
+            padding: 0.12rem 0.55rem;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            font-size: 0.8rem;
+            line-height: 1.4;
+            color: #d7e0dd;
+            white-space: nowrap;
         }
 
-        .demo-theme-panel .demo-theme-divider {
-            margin: 0.6rem 0;
-            border-top-color: rgba(255, 255, 255, 0.14);
+
+        /* 页面居中的模态卡片：磨砂玻璃 */
+        .demo-theme-panel.is-modal {
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            z-index: 70;
+            width: min(86vw, 360px);
+            height: fit-content;
+            max-height: 76vh;
+            padding: 0.6rem 0 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 18px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(243, 247, 245, 0.7));
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            backdrop-filter: blur(22px) saturate(180%);
+            box-shadow:
+                0 28px 70px rgba(4, 10, 8, 0.42),
+                0 2px 10px rgba(4, 10, 8, 0.16),
+                inset 0 1px 0 rgba(255, 255, 255, 0.85),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.4);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            text-align: left;
+            animation: demoModalIn 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
         }
 
-        .demo-theme-panel .demo-theme-option:hover,
-        .demo-theme-panel .demo-theme-option:focus-visible {
-            background: rgba(255, 255, 255, 0.12);
-            color: #ffffff;
+        /* 玻璃上的选中项：一层很淡的暖色渐变，像被点亮 */
+        .demo-theme-panel.is-modal .demo-theme-option.is-current {
+            background: linear-gradient(90deg, rgba(217, 119, 6, 0.13), rgba(217, 119, 6, 0.02));
         }
 
-        .demo-theme-panel .demo-theme-key,
-        .demo-theme-panel .demo-theme-state {
-            color: rgba(255, 255, 255, 0.66);
+        .demo-theme-panel.is-modal .demo-theme-close {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.45rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            color: #6f7d79;
+            cursor: pointer;
         }
 
-        /* Bulma 给 code 加了浅灰底，深色抽屉里会变成一块白条，去掉 */
-        .demo-theme-panel code.demo-theme-key {
+        .demo-theme-panel.is-modal .demo-theme-close:hover,
+        .demo-theme-panel.is-modal .demo-theme-close:focus-visible {
+            background: rgba(255, 255, 255, 0.85);
+            color: #b4620a;
+        }
+
+        .demo-theme-panel.is-modal .demo-theme-title {
+            padding: 0 1.1rem;
+            margin: 0.55rem 0 0.4rem;
+            color: #8b9894;
+        }
+
+        .demo-theme-panel.is-modal .demo-theme-option {
+            padding: 0.7rem 1.1rem;
+            border-radius: 0;
+            color: #26312d;
+            font-size: 0.92rem;
+        }
+
+        .demo-theme-panel.is-modal .demo-theme-option:hover,
+        .demo-theme-panel.is-modal .demo-theme-option:focus-visible {
+            background: rgba(255, 255, 255, 0.65);
+            color: #b4620a;
+        }
+
+        .demo-theme-panel.is-modal .demo-theme-key,
+        .demo-theme-panel.is-modal .demo-theme-state {
+            color: #9aa6a3;
+        }
+
+        /* Bulma 给 code 加了浅灰底，sheet 里去掉 */
+        .demo-theme-panel.is-modal code.demo-theme-key {
             padding: 0;
             background: transparent;
-            color: rgba(255, 255, 255, 0.66);
+            color: #9aa6a3;
         }
 
-        .demo-theme-panel .demo-theme-divider {
-            border-top-color: rgba(255, 255, 255, 0.14);
+        /* 全局 hr 用 --c-line 上色，这里压成中性浅灰 */
+        .demo-theme-panel.is-modal .demo-theme-divider {
+            height: 1px;
+            border: 0;
+            background: rgba(15, 23, 42, 0.1);
+        }
+
+        .demo-theme-scrim {
+            position: fixed;
+            inset: 0;
+            z-index: 69;
+            background: rgba(8, 14, 11, 0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .demo-theme-scrim.is-on {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* 弹层打开时锁住页面滚动，别让底下内容跟着跑 */
+        body.demo-modal-open {
+            overflow: hidden;
+        }
+    }
+
+    @keyframes demoModalIn {
+        from {
+            opacity: 0;
+            transform: scale(0.94);
+        }
+        to {
+            opacity: 1;
+            transform: none;
         }
     }
 </style>
@@ -273,17 +381,31 @@
         var trigger = menu.querySelector('.demo-theme-trigger');
         var panel = menu.querySelector('.demo-theme-panel');
         var defaultTheme = menu.getAttribute('data-default-theme') || 'default';
+        var home = panel.parentNode;
+        var scrim = null;
+
+        function isMobileView() {
+            return window.innerWidth <= 1023;
+        }
 
         function isSlim() {
             return root.classList.contains('demo-slim');
         }
 
+        function modalOpen() {
+            return panel.classList.contains('is-modal');
+        }
+
         function paint() {
             var theme = root.getAttribute('data-color-theme') || 'default';
-            Array.prototype.forEach.call(menu.querySelectorAll('[data-theme]'), function (btn) {
+            /* 弹层会把面板搬到 body，这里按整页查，别只查 menu 内部 */
+            Array.prototype.forEach.call(document.querySelectorAll('.demo-theme-option[data-theme]'), function (btn) {
                 btn.classList.toggle('is-current', btn.getAttribute('data-theme') === theme);
             });
-            Array.prototype.forEach.call(menu.querySelectorAll('[data-slim-state]'), function (state) {
+            var cur = document.querySelector('[data-theme-current]');
+            var curName = document.querySelector('.demo-theme-option.is-current .demo-theme-name');
+            if (cur) cur.textContent = curName ? curName.textContent : '';
+            Array.prototype.forEach.call(document.querySelectorAll('[data-slim-state]'), function (state) {
                 state.textContent = isSlim()
                     ? (state.getAttribute('data-label-on') || state.getAttribute('data-on'))
                     : (state.getAttribute('data-label-off') || state.getAttribute('data-off'));
@@ -295,12 +417,63 @@
             trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
         }
 
+        function ensureScrim() {
+            if (scrim) return scrim;
+            scrim = document.createElement('div');
+            scrim.className = 'demo-theme-scrim';
+            scrim.addEventListener('click', function () { closeModal(); });
+            document.body.appendChild(scrim);
+            return scrim;
+        }
+
+        /* 抽屉还开着就先收起来，别让两层遮罩叠在一起 */
+        function closeNavDrawer() {
+            var drawer = document.getElementById('nav-menu');
+            var burger = document.querySelector('.navbar-burger');
+            if (!drawer || !drawer.classList.contains('is-active')) return;
+            drawer.classList.remove('is-active');
+            if (burger) burger.classList.remove('is-active');
+            document.body.classList.remove('nav-open');
+        }
+
+        function openModal() {
+            closeNavDrawer();
+            panel.classList.add('is-modal');
+            document.body.appendChild(panel);
+            panel.hidden = false;
+            ensureScrim().classList.add('is-on');
+            document.body.classList.add('demo-modal-open');
+            trigger.setAttribute('aria-expanded', 'true');
+            paint();
+        }
+
+        function closeModal() {
+            if (!modalOpen()) return;
+            panel.hidden = true;
+            panel.classList.remove('is-modal');
+            if (scrim) scrim.classList.remove('is-on');
+            document.body.classList.remove('demo-modal-open');
+            if (panel.parentNode !== home) home.appendChild(panel);
+            trigger.setAttribute('aria-expanded', 'false');
+        }
+
+        var closeBtn = panel.querySelector('.demo-theme-close');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                closeModal();
+            });
+        }
+
         trigger.addEventListener('click', function (e) {
             e.stopPropagation();
+            if (isMobileView()) {
+                if (modalOpen()) closeModal();
+                else openModal();
+                return;
+            }
             setOpen(panel.hidden);
         });
-
-        /* 移动端面板就是桌面同一份清单，无需额外的联动逻辑 */
 
         panel.addEventListener('click', function (e) {
             var btn = e.target.closest('.demo-theme-option');
@@ -321,16 +494,25 @@
                 } catch (err) { }
             }
             paint();
-            // 选完就收，不把面板留在页面上挡内容
-            setOpen(false);
+            /* 选完就收，别把面板留在页面上挡内容 */
+            if (modalOpen()) closeModal();
+            else setOpen(false);
         });
 
         document.addEventListener('click', function (e) {
+            if (modalOpen()) return;      /* 弹层自己带遮罩 */
             if (!menu.contains(e.target)) setOpen(false);
         });
 
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') setOpen(false);
+            if (e.key !== 'Escape') return;
+            if (modalOpen()) { closeModal(); return; }
+            setOpen(false);
+        });
+
+        window.addEventListener('resize', function () {
+            /* 拉宽到桌面就把弹层收掉，回到导航下拉 */
+            if (!isMobileView()) closeModal();
         });
 
         paint();
