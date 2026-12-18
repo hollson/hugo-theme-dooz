@@ -138,6 +138,10 @@ mdTheme: "dev-linear"
 
 **站点信息**：标题、作者、头像、标语、页脚与社交账号均在 `config.toml` 中，每项附有中文注释。搜索、目录、评论与远程公告默认已配置，评论填入自己的仓库信息后即可启用。
 
+**导航「主题」切换器**默认关闭；需要运行时切换配色 / 精简模式时，在 `[params]` 里加 `themeSwitcher = true`（示例站已开启）。
+
+**打赏**属于站点个性化内容：在站点 `layouts/partials/widget-reward.html` 放置自己的实现，并设置 `[params] reward = true`，主题会在文章正文后自动渲染。
+
 <br/>
 
 ## 发布上线

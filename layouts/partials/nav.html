@@ -38,18 +38,22 @@
                 <a class="navbar-link{{ if $isCategoriesPage }} is-current{{ end }}" href='{{ "categories/" | relURL }}' tabindex="0" role="button" aria-haspopup="true">{{ i18n "categories" }}</a>
                 <div class="navbar-dropdown is-boxed nav-catmenu-panel">
                     <div class="nav-catmenu-l1">
-                        {{ range $g := . }}
-                        <div class="nav-catmenu-group{{ if not $g.children }} is-leaf{{ end }}">
+                        {{ range $i, $g := . }}
+                        <div class="nav-catmenu-group{{ if not $g.children }} is-leaf{{ end }}" data-index="{{ $i }}">
                             <a class="nav-catmenu-title" href="{{ $g.url }}"><span class="nav-catmenu-name">{{ $g.title }}</span><span class="nav-catmenu-num">{{ $g.count }}</span></a>
-                            {{ with $g.children }}
-                            <div class="nav-catmenu-subs">
-                                <div class="nav-catmenu-subs-head"><span>{{ $g.title }}</span><span>{{ i18n "categoryCount" (dict "Count" (len .)) }}</span></div>
-                                {{ range . }}
-                                <a class="nav-catmenu-sub" href="{{ .url }}"><span class="nav-catmenu-name">{{ .title }}</span><span class="nav-catmenu-num">{{ .count }}</span></a>
-                                {{ end }}
-                            </div>
+                        </div>
+                        {{ end }}
+                    </div>
+                    <div class="nav-catmenu-l2">
+                        {{ range $i, $g := . }}
+                        {{ with $g.children }}
+                        <div class="nav-catmenu-subs" data-index="{{ $i }}">
+                            <div class="nav-catmenu-subs-head"><span>{{ $g.title }}</span><span>{{ i18n "categoryCount" (dict "Count" (len .)) }}</span></div>
+                            {{ range . }}
+                            <a class="nav-catmenu-sub" href="{{ .url }}"><span class="nav-catmenu-name">{{ .title }}</span><span class="nav-catmenu-num">{{ .count }}</span></a>
                             {{ end }}
                         </div>
+                        {{ end }}
                         {{ end }}
                     </div>
                     <a class="nav-catmenu-allcats" href='{{ "categories/" | relURL }}'>{{ i18n "allCategories" }}</a>
@@ -59,7 +63,7 @@
             <a class="navbar-item{{ if hasPrefix $currentRel $tagsURL }} is-current{{ end }}" href='{{ "tags/" | relURL }}'{{ if hasPrefix $currentRel $tagsURL }} aria-current="page"{{ end }}>{{i18n "tags"}}</a>
             <a class="navbar-item{{ if hasPrefix $currentRel $archivesURL }} is-current{{ end }}" href='{{ "archives" | relURL }}'{{ if hasPrefix $currentRel $archivesURL }} aria-current="page"{{ end }}>{{i18n "archives"}} </a>
             <a class="navbar-item{{ if hasPrefix $currentRel $aboutURL }} is-current{{ end }}" href='{{ "about" | relURL }}'{{ if hasPrefix $currentRel $aboutURL }} aria-current="page"{{ end }}>{{i18n "about"}}</a>
-            {{ if templates.Exists "partials/theme-switcher.html" }}{{ partial "theme-switcher" . }}{{ end }}
+            {{ if and .Site.Params.themeSwitcher (templates.Exists "partials/theme-switcher.html") }}{{ partial "theme-switcher" . }}{{ end }}
             {{ with .Site.Params.repo }}
             <span class="navbar-item">
                 <a class="button is-primary is-inverted" href="{{ . }}">
@@ -71,6 +75,7 @@
         </div>
     </div>
 </nav>
+<div class="nav-scrim" aria-hidden="true"></div>
 
 <script>
 (function () {
@@ -78,27 +83,75 @@
     if (!root) return;
     var link = root.querySelector(':scope > .navbar-link');
     var panel = root.querySelector('.nav-catmenu-panel');
-    var groups = Array.prototype.slice.call(root.querySelectorAll('.nav-catmenu-group'));
     if (!link || !panel) return;
+    var l1 = panel.querySelector('.nav-catmenu-l1');
+    var l2 = panel.querySelector('.nav-catmenu-l2');
+    var groups = Array.prototype.slice.call(
+        (l1 || panel).querySelectorAll('.nav-catmenu-group')
+    );
+    var subsList = Array.prototype.slice.call(
+        (l2 || panel).querySelectorAll('.nav-catmenu-subs')
+    );
 
     function isMobile() {
-        return window.matchMedia('(max-width: 1023px)').matches;
+        return window.innerWidth <= 1023 || window.matchMedia('(max-width: 1023px)').matches;
     }
 
-    /* 二级面板比一级高时给它加 subs-taller，让底部左下角单独收圆角（样式见 theme.css） */
-    function syncSubsHeight(group) {
-        var subs = group.querySelector(':scope > .nav-catmenu-subs');
-        var l1 = root.querySelector('.nav-catmenu-l1');
-        if (!subs || !l1) return;
-        group.classList.toggle('subs-taller', subs.offsetHeight > l1.offsetHeight + 1);
+    /* 新结构二级在右列（按 data-index 配对）；老结构二级嵌在一级里，做兼容 */
+    function subsOf(group) {
+        var idx = group.getAttribute('data-index');
+        for (var i = 0; i < subsList.length; i++) {
+            if (subsList[i].getAttribute('data-index') === idx) return subsList[i];
+        }
+        var nested = group.querySelector(':scope > .nav-catmenu-subs') || group.querySelector('.nav-catmenu-subs');
+        return nested || null;
     }
 
+    /* 选中某个一级：左列高亮它，右列换成它对应的二级 */
+    function activate(group) {
+        var target = group ? subsOf(group) : null;
+        groups.forEach(function (g) { g.classList.toggle('is-open', g === group); });
+        subsList.forEach(function (s) { s.classList.toggle('is-active', s === target); });
+        if (target) target.classList.add('is-active');
+        panel.classList.toggle('has-subs', !!target);
+    }
+
+    function clearSubs() {
+        groups.forEach(function (g) { g.classList.remove('is-open'); });
+        panel.querySelectorAll('.nav-catmenu-subs').forEach(function (s) {
+            s.classList.remove('is-active', 'subs-taller');
+        });
+        panel.classList.remove('has-subs');
+    }
+
+    /* 桌面：悬浮 / 聚焦一级就预览它下面的二级 */
+    groups.forEach(function (group) {
+        ['mouseenter', 'focusin'].forEach(function (ev) {
+            group.addEventListener(ev, function () {
+                if (isMobile()) return;
+                if (group.classList.contains('is-leaf')) { clearSubs(); return; }
+                activate(group);
+            });
+        });
+    });
+
+    root.addEventListener('mouseleave', function () {
+        if (!isMobile()) clearSubs();
+    });
+
+    /* 移动端：点“分类”展开面板，展开时默认选中第一个有二级的一级 */
     link.addEventListener('click', function (e) {
         if (!isMobile()) return;
         e.preventDefault();
-        root.classList.toggle('is-open');
+        var open = root.classList.toggle('is-open');
+        if (open && !root.querySelector('.nav-catmenu-group.is-open')) {
+            var first = groups.filter(function (g) { return !g.classList.contains('is-leaf'); })[0];
+            if (first) activate(first);
+        }
+        if (!open) clearSubs();
     });
 
+    /* 移动端：点一级切换右列，再点一次收起 */
     groups.forEach(function (group) {
         var title = group.querySelector('.nav-catmenu-title');
         if (!title) return;
@@ -106,24 +159,9 @@
             if (!isMobile()) return;
             if (group.classList.contains('is-leaf')) return;
             e.preventDefault();
-            var wasOpen = group.classList.contains('is-open');
-            groups.forEach(function (g) { g.classList.remove('is-open'); });
-            if (!wasOpen) group.classList.add('is-open');
+            if (group.classList.contains('is-open')) clearSubs();
+            else activate(group);
         });
-    });
-
-    /* 悬停 / 聚焦到某个一级时量一次高度，决定二级底部要不要圆角 */
-    groups.forEach(function (group) {
-        ['mouseenter', 'focusin'].forEach(function (ev) {
-            group.addEventListener(ev, function () {
-                if (isMobile()) return;
-                syncSubsHeight(group);
-            });
-        });
-    });
-
-    window.addEventListener('resize', function () {
-        if (isMobile()) groups.forEach(function (g) { g.classList.remove('subs-taller'); });
     });
 
     /* 移动端把搜索框从抽屉里搬到 logo 后面；回到桌面再放回导航右侧 */
@@ -147,5 +185,46 @@
         if (mq.addEventListener) mq.addEventListener('change', placeSearch);
         else if (mq.addListener) mq.addListener(placeSearch);
     }
+})();
+</script>
+
+<script>
+/* 移动端左侧抽屉：汉堡开合、遮罩、Esc 关闭 */
+(function () {
+    var menu = document.getElementById('nav-menu');
+    var burger = document.querySelector('.site-header #nav .navbar-burger');
+    var scrim = document.querySelector('.nav-scrim');
+    if (!menu || !burger) return;
+
+    function setOpen(open) {
+        menu.classList.toggle('is-active', open);
+        burger.classList.toggle('is-active', open);
+        document.body.classList.toggle('nav-open', open);
+    }
+
+    /* dooz.js 也在同一个 click 上切 is-active，等它执行完再按最终状态对齐 body */
+    burger.addEventListener('click', function () {
+        setTimeout(function () {
+            setOpen(menu.classList.contains('is-active'));
+        }, 0);
+    });
+
+    if (scrim) scrim.addEventListener('click', function () { setOpen(false); });
+
+    /* 点了真正的跳转项就关抽屉；“分类”一级标题是拦截过默认行为的，不算 */
+    menu.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a') : null;
+        if (a && !a.classList.contains('nav-catmenu-title') && !a.classList.contains('navbar-link')) {
+            setOpen(false);
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setOpen(false);
+    });
+
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 1023 && document.body.classList.contains('nav-open')) setOpen(false);
+    });
 })();
 </script>

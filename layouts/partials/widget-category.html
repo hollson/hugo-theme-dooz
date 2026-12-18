@@ -2,12 +2,32 @@
     <div class="card-content">
         <h2 class="title is-6">{{i18n "categories"}}</h2>
         <ul class="widget-list">
-            {{ range partial "category-terms.html" . }}
+            {{ range partial "section-tree.html" . }}
+            {{ $g := . }}
             <li class="widget-list-item">
-                <a class="widget-list-link" href="{{ .RelPermalink }}">
-                    <span class="widget-list-label">{{ .Title }}</span>
-                    <span class="widget-list-count">{{ i18n "postCountShort" (len .Pages) }}</span>
+                {{ with $g.children }}
+                <details class="widget-cat-details">
+                    <summary class="widget-cat-summary">
+                        <span class="widget-list-label">{{ $g.title }}</span>
+                        <span class="widget-list-count">{{ i18n "postCountShort" $g.count }}</span>
+                    </summary>
+                    <ul class="widget-sublist">
+                        {{ range . }}
+                        <li class="widget-list-item is-sub">
+                            <a class="widget-list-link" href="{{ .url }}">
+                                <span class="widget-list-label">{{ .title }}</span>
+                                <span class="widget-list-count">{{ i18n "postCountShort" .count }}</span>
+                            </a>
+                        </li>
+                        {{ end }}
+                    </ul>
+                </details>
+                {{ else }}
+                <a class="widget-list-link" href="{{ $g.url }}">
+                    <span class="widget-list-label">{{ $g.title }}</span>
+                    <span class="widget-list-count">{{ i18n "postCountShort" $g.count }}</span>
                 </a>
+                {{ end }}
             </li>
             {{ end }}
         </ul>

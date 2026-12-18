@@ -54,7 +54,8 @@ enableEmoji = true                         # 支持 :emoji: 简写
   # 优先级从高到低：dooz.override.css > themeName > 主题默认色。
   themeName = "default"
   # themeSlim = true      # 精简模式
-  # 示例站专用：导航里带「主题」下拉，运行时切换配色与精简模式（仅演示用，见 exampleSite/layouts）
+  # 导航里的「主题」切换器（切换配色 / 精简模式）：主题默认关闭，示例站开启用于演示
+  themeSwitcher = true
 
   # ------------------------------------------------------------
   # 2.3 社交链接（不需要的留空或注释掉即可隐藏对应入口）

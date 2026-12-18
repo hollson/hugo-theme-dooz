@@ -138,6 +138,10 @@ Styles by use case:
 
 **Site details**: title, author, avatar, slogan, footer and social accounts are set in `config.toml`, each field annotated. Search, table of contents, comments and the remote announcement are preconfigured; comments start working once your own repository details are filled in.
 
+**Nav theme switcher** is off by default. Add `themeSwitcher = true` under `[params]` to toggle color presets and slim mode at runtime (enabled in the demo site).
+
+**Reward (打赏)** is site-specific content: drop your own `layouts/partials/widget-reward.html` into the site and set `[params] reward = true`; the theme renders it after the article body.
+
 <br/>
 
 ## Publishing

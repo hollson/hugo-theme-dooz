@@ -37,6 +37,33 @@
         <button type="button" class="demo-theme-option" data-reset="1">
             <span class="demo-theme-name">{{ i18n "demoReset" }}</span>
         </button>
+        {{/* 移动端专用的两级联动面板：左「配色 / 显示」，右对应选项 */}}
+        <div class="demo-theme-cascade">
+            <div class="demo-theme-cascade-l1">
+                <button type="button" class="demo-theme-tab is-current" data-cascade="palette">{{ i18n "demoPalette" }}</button>
+                <button type="button" class="demo-theme-tab" data-cascade="display">{{ i18n "demoDisplay" }}</button>
+            </div>
+            <div class="demo-theme-cascade-l2">
+                <div class="demo-theme-pane is-current" data-cascade-pane="palette">
+                    {{ range $presets }}
+                    <button type="button" class="demo-theme-option" role="menuitemradio" data-theme="{{ .key }}">
+                        <span class="demo-theme-dot demo-theme-dot--{{ .key }}"></span>
+                        <span class="demo-theme-name">{{ .name }}</span>
+                        <code class="demo-theme-key">{{ .key }}</code>
+                    </button>
+                    {{ end }}
+                </div>
+                <div class="demo-theme-pane" data-cascade-pane="display">
+                    <button type="button" class="demo-theme-option" role="menuitemcheckbox" data-slim="1">
+                        <span class="demo-theme-name">{{ i18n "demoSlim" }}</span>
+                        <span class="demo-theme-state" data-slim-state data-label-on='{{ i18n "demoStateOn" }}' data-label-off='{{ i18n "demoStateOff" }}'>{{ i18n "demoStateOff" }}</span>
+                    </button>
+                    <button type="button" class="demo-theme-option" data-reset="1">
+                        <span class="demo-theme-name">{{ i18n "demoReset" }}</span>
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 <style>
@@ -194,6 +221,11 @@
         display: none;
     }
 
+    /* 联动面板只在移动端出现 */
+    .demo-theme-cascade {
+        display: none;
+    }
+
     /* 移动端抽屉：面板改为就地展开，不再浮层 */
     @media screen and (max-width: 1023px) {
         .demo-theme-menu {
@@ -203,16 +235,85 @@
 
         .demo-theme-trigger {
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             width: 100%;
-            padding: 0.5rem 0.75rem;
+            padding: 0.55rem 0.75rem;
         }
 
         .demo-theme-panel {
             position: static;
             width: auto;
-            margin: 0.35rem 0.75rem 0.5rem;
+            margin: 0.35rem 0 0.6rem;
+            padding: 0;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.16) 38%, rgba(255, 255, 255, 0.06) 38%);
             box-shadow: none;
+            overflow: hidden;
+        }
+
+        /* 桌面那套平铺内容在抽屉里换掉，只留联动面板 */
+        .demo-theme-panel > :not(.demo-theme-cascade) {
+            display: none;
+        }
+
+        .demo-theme-cascade {
+            display: grid;
+            grid-template-columns: 38% 1fr;
+            height: 44vh;
+            max-height: 320px;
+            min-height: 200px;
+        }
+
+        .demo-theme-cascade-l1 {
+            display: flex;
+            flex-direction: column;
+            padding: 0.25rem 0;
+        }
+
+        .demo-theme-tab {
+            width: 100%;
+            padding: 0.6rem 0.65rem;
+            border: 0;
+            background: none;
+            color: var(--site-nav-text, #ffffff);
+            font: inherit;
+            font-size: 0.88rem;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .demo-theme-tab.is-current {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .demo-theme-cascade-l2 {
+            padding: 0.3rem 0.3rem 0.5rem;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+
+        .demo-theme-pane {
+            display: none;
+        }
+
+        .demo-theme-pane.is-current {
+            display: block;
+        }
+
+        .demo-theme-cascade .demo-theme-option {
+            color: var(--site-nav-text, #ffffff);
+            border-radius: 6px;
+        }
+
+        .demo-theme-cascade .demo-theme-option:hover,
+        .demo-theme-cascade .demo-theme-option:focus-visible {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--site-nav-text, #ffffff);
+        }
+
+        .demo-theme-cascade .demo-theme-key {
+            color: rgba(255, 255, 255, 0.55);
         }
     }
 </style>
@@ -234,8 +335,11 @@
             Array.prototype.forEach.call(menu.querySelectorAll('[data-theme]'), function (btn) {
                 btn.classList.toggle('is-current', btn.getAttribute('data-theme') === theme);
             });
-            var state = menu.querySelector('[data-slim-state]');
-            if (state) state.textContent = isSlim() ? state.getAttribute('data-on') : state.getAttribute('data-off');
+            Array.prototype.forEach.call(menu.querySelectorAll('[data-slim-state]'), function (state) {
+                state.textContent = isSlim()
+                    ? (state.getAttribute('data-label-on') || state.getAttribute('data-on'))
+                    : (state.getAttribute('data-label-off') || state.getAttribute('data-off'));
+            });
         }
 
         function setOpen(open) {
@@ -246,6 +350,20 @@
         trigger.addEventListener('click', function (e) {
             e.stopPropagation();
             setOpen(panel.hidden);
+        });
+
+        /* 移动端联动面板：左列切换「配色 / 显示」，右列跟着换 */
+        Array.prototype.forEach.call(menu.querySelectorAll('.demo-theme-tab'), function (tab) {
+            tab.addEventListener('click', function (e) {
+                e.stopPropagation();
+                var key = tab.getAttribute('data-cascade');
+                Array.prototype.forEach.call(menu.querySelectorAll('.demo-theme-tab'), function (t) {
+                    t.classList.toggle('is-current', t === tab);
+                });
+                Array.prototype.forEach.call(menu.querySelectorAll('[data-cascade-pane]'), function (pane) {
+                    pane.classList.toggle('is-current', pane.getAttribute('data-cascade-pane') === key);
+                });
+            });
         });
 
         panel.addEventListener('click', function (e) {
