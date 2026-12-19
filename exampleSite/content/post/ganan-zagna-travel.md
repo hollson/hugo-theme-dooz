@@ -17,9 +17,9 @@ hero_image: "/post/zhagana.jpg"
 cover_image: "/post/zhagana.jpg"
 # cover_position: "right"
 categories:
-- 旅行随笔
+- Travel Notes
 tags:
-- 扎尕那
+- Zhagana
 archives:
 - 2026
 ---

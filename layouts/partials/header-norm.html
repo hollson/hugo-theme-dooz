@@ -19,6 +19,9 @@
                     {{ .Title }}
                     {{ end }}
                 </h1>
+                {{ with .Params.subtitle }}
+                <span id="hero_subtitle" class="title" style="font-style: italic;"> {{ . }}</span><br>
+                {{ end }}
                 {{ with .Params.tags }}
                 <div id="hero_tags" class="hero-tag-list" aria-label="{{ i18n "tags" }}">
                     {{ range . }}
@@ -26,7 +29,6 @@
                     {{ end }}
                 </div>
                 {{ end }}
-                <span id="hero_subtitle" class="title" style="font-style: italic;"> {{.Params.subtitle}}</span><br>
             </div>
         </div>
     </section>

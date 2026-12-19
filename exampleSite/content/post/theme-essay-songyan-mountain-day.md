@@ -1,5 +1,6 @@
 ---
-title: "🎨 主题示例 - 宋言随笔：山中一日，旧书、字帖与雨"
+title: "🎨 主题示例 - 宋言随笔"
+subtitle: "山中一日，旧书、字帖与雨"
 slug: "essay-songyan-mountain-day"
 date: 2026-11-12T09:00:00+08:00
 description: "主题示例（essay-songyan 宋言随笔）：一篇中文散文，演示衬线字体、居中标题、虚线分隔与低饱和引用的排版气质。"
@@ -9,15 +10,16 @@ hide_toc: false
 enable_toc: true
 enable_toc_content: false
 author: "Hollson"
+hero_image: "/assets/hero-sky.webp"
 categories:
-- 主题示例
+- Theme Demos
 tags:
-- 随笔
-- 生活
+- Essays
 mdTheme: "essay-songyan"
 series: "主题示例"
 archives:
 - 2026
+# 参考：https://markdown.com.cn/wechat/
 ---
 # 主题示例 - 宋言随笔：山中一日，旧书、字帖与雨
 

@@ -1,11 +1,12 @@
 ---
-title: "如何使用 Dooz 主题搭建 Hugo 博客"
-subtitle: "自带搜索、目录、代码工具条，装好就能写"
+title: "Building a Hugo Blog with Dooz"
+subtitle: "Search, table of contents and code toolbar built in — install it and start writing"
 slug: "how-to-use-hugo-theme-dooz"
 date: 2026-11-23T00:30:00+08:00
-description: "Dooz 是一个好看又好用的 Hugo 博客主题：自带站内搜索、文章目录、代码块工具条、分类归档和响应式布局。本文带你从安装、配置到写作发布，搭建一个拿得出手的个人博客。"
-keywords: "Dooz, Hugo 主题, 博客主题, Hugo, 博客搭建"
+description: "Dooz is a Hugo theme that looks good and gets out of your way: built-in site search, article table of contents, code-block toolbar, taxonomies and archives, and a responsive layout. This guide walks you from installation through configuration to publishing your first post."
+keywords: "Dooz, Hugo theme, blog theme, Hugo, static site"
 cover_image: "/assets/dooz_theme.png"
+hero_image: "/assets/blog.jpg"
 draft: false
 hide_toc: false
 enable_toc: true
@@ -14,67 +15,67 @@ author: "Hollson"
 featured: true
 pinned: true
 categories:
-- 写作指南
+- Writing Guides
 archives:
 - 2026
 ---
 
-> 如果你想要一个打开就好看、写长文也舒服的个人博客，又不想折腾服务器和数据库，Hugo 加 Dooz 主题是一个很轻的选择。
-这篇文章不铺开讲 Hugo 的所有细节，只回答三个问题：**Dooz 为什么值得用、怎么把自己的博客跑起来、怎么把它改成你的样子**。照着做，半小时内就能看到自己的站点。
+> If you want a personal blog that looks good the moment it opens and stays comfortable for long-form writing — without messing with servers or databases — Hugo plus the Dooz theme is a light way to get there.
+> This guide skips the exhaustive Hugo tour and answers three questions: **why Dooz is worth using, how to get your own blog running, and how to make it yours**. Follow along and you will see your site within half an hour.
 
 <br/>
 
-## 🌟 一、为什么值得用 Dooz
+## 🌟 1. Why Dooz
 
-Dooz 是一个为程序员和长期写作者准备的 Hugo 主题。它没有把功能堆成一座工具箱，而是把博客最常用的部分打磨好：打开就好看的首页、读长文不累的目录、写代码顺手的工具条，以及不用额外插件的搜索和分类归档。
+Dooz is a Hugo theme built for developers and people who write for the long run. Instead of piling up features into a toolbox, it polishes the parts a blog actually uses: a home page that looks good out of the box, a table of contents that makes long articles easy to read, a toolbar that makes code pleasant to handle, and search plus taxonomy pages that need no extra plugins.
 
-它不提供托管服务，也不带后台数据库，只负责把 Markdown 文章生成一套好看的静态网页。
+It does not host anything and ships no database — it only turns your Markdown into a handsome set of static pages.
 
-具体来说，它有三个很直观的优点：
+Concretely, three things stand out:
 
-- **第一眼就好看**：首页 Hero、克制的排版、5 套主题色，不需要懂设计也能搭出完整站点
-- **长文读起来舒服**：固定侧边目录、代码块复制/折叠/行号、站内搜索，技术文章和生活记录都合适
-- **装好就能写**：分类、标签、归档、评论、统计、置顶、精选、系列文章都已接好，按需开关，不用二次开发
+- **Good-looking at first glance**: a hero home page, restrained typography and multiple colour presets — a complete site without knowing design
+- **Comfortable for long reads**: a sticky sidebar TOC, code copy/collapse/line numbers and site search, equally suited to technical writing and personal notes
+- **Ready to write once installed**: categories, tags, archives, comments, analytics, pinning, featured posts and series are all wired up, toggleable on demand, no custom development needed
 
-如果你想要一个装好就能写、长期看着也不腻的 Hugo 主题，Dooz 值得先试试。**Hugo 负责把内容变成网站，Dooz 负责让这个网站好看、好读、好用。**
+If you want a Hugo theme that is ready to write in and still pleasant to look at a year later, Dooz is worth a try. **Hugo turns content into a site; Dooz makes that site good-looking, readable and usable.**
 
-主题地址：<https://github.com/hollson/hugo-theme-dooz>
+Theme repository: <https://github.com/hollson/hugo-theme-dooz>
 
 <br/>
 
-## 🧰 二、准备环境
+## 🧰 2. Prepare the environment
 
-需要两样东西：
+You need two things:
 
-1. **Hugo**，建议安装 extended 版，版本不低于 `0.158.0`
-2. **Git**，用来获取主题和后续部署
+1. **Hugo**, preferably the extended edition, version `0.158.0` or newer
+2. **Git**, for fetching the theme and deploying later
 
-安装完成后在终端确认：
+Verify both in a terminal:
 
 ```bash
 hugo version
 git --version
 ```
 
-macOS 可以直接：
+On macOS:
 
 ```bash
 brew install hugo
 ```
 
-Windows 可以用 winget：
+On Windows, winget works:
 
 ```bash
 winget install Hugo.Hugo.Extended
 ```
 
-也可以从 [Hugo Releases](https://github.com/gohugoio/hugo/releases) 下载对应系统的压缩包。装完记得重新打开终端，让 `hugo` 命令生效。
+You can also grab the archive for your platform from [Hugo Releases](https://github.com/gohugoio/hugo/releases). Reopen your terminal afterwards so the `hugo` command is picked up.
 
 <br/>
 
-## 👀 三、先跑一遍示例站
+## 👀 3. Try the example site first
 
-在动手改自己的配置之前，先看看主题完整效果。这一步只是体验，不用在这里写文章。
+Before touching your own configuration, look at the theme in full. This step is only for evaluation — you will not be writing here.
 
 ```bash
 git clone https://github.com/hollson/hugo-theme-dooz.git
@@ -82,15 +83,15 @@ cd hugo-theme-dooz/exampleSite
 hugo server -D --themesDir ../..
 ```
 
-浏览器打开 <http://localhost:1313>。
+Open <http://localhost:1313>.
 
-示例站里有首页、文章、分类、标签、归档和搜索，可以挨个点一遍，确认这是不是你想要的风格。看完按 `Ctrl + C` 停止服务。
+The example site includes a home page, posts, categories, tags, archives and search — click through them and decide whether this is the style you want. Press `Ctrl + C` to stop the server.
 
 <br/>
 
-## 🏗️ 四、创建自己的站点
+## 🏗️ 4. Create your own site
 
-### 4.1 新建站点并安装主题
+### 4.1 Create the site and install the theme
 
 ```bash
 hugo new site myblog
@@ -100,21 +101,21 @@ git init
 git submodule add https://github.com/hollson/hugo-theme-dooz.git themes/hugo-theme-dooz
 ```
 
-如果不想用子模块，也可以直接克隆：
+If you prefer not to use submodules, clone it instead:
 
 ```bash
 git clone https://github.com/hollson/hugo-theme-dooz.git themes/hugo-theme-dooz
 ```
 
-子模块的好处是以后升级主题只需要一条命令：
+The advantage of a submodule is that upgrading the theme later takes one command:
 
 ```bash
 git submodule update --remote themes/hugo-theme-dooz
 ```
 
-### 4.2 用示例配置起步
+### 4.2 Start from the example config
 
-把主题自带的示例配置复制到站点根目录：
+Copy the theme's example config into your site root:
 
 ```bash
 rm hugo.toml
@@ -122,256 +123,257 @@ cp themes/hugo-theme-dooz/exampleSite/config.toml config.toml
 mkdir -p static/assets
 ```
 
-Windows 没有 `rm`、`cp` 命令，手动删除自动生成的 `hugo.toml`，再把 `exampleSite/config.toml` 复制到站点根目录即可。
+Windows has no `rm` or `cp`: delete the generated `hugo.toml` by hand and copy `exampleSite/config.toml` into the site root.
 
-然后启动预览：
+Then start the preview:
 
 ```bash
 hugo server -D
 ```
 
-打开 <http://localhost:1313>。能看到首页，说明主题已经接上了。
+Open <http://localhost:1313>. If the home page shows up, the theme is wired in.
 
-> 不建议长期直接改 `themes/hugo-theme-dooz/` 里的文件。主题升级会覆盖你的修改。需要定制模板时，把对应文件复制到站点自己的 `layouts/` 下再改。
+> Avoid editing files inside `themes/hugo-theme-dooz/` for the long term — a theme upgrade will overwrite your changes. To customise templates, copy the file into your site's own `layouts/` first.
 
 <br/>
 
-## 🧩 五、改 config.toml：先改这几处
+## 🧩 5. Edit config.toml: the few things to change first
 
-示例配置写得很全，但新手不需要一次看完。先改下面这些，其他保持默认。
+The example config is thorough, but you do not need to read all of it at once. Change the following and leave the rest at its defaults.
 
-### 5.1 站点身份
+### 5.1 Site identity
 
 ```toml
 baseURL = "https://your-domain.com/"
-title = "我的博客"
+title = "My Blog"
 theme = "hugo-theme-dooz"
-locale = "zh-CN"
-defaultContentLanguage = "zh"
-hasCJKLanguage = true
+locale = "en-US"
+defaultContentLanguage = "en"
+hasCJKLanguage = false
 ```
 
-- `baseURL` 最后一定要带 `/`
-- 本地预览阶段可以先不动，部署前再改成真实域名
-- 如果部署在子路径，比如 GitHub Pages 的项目站点，要写成 `https://用户名.github.io/仓库名/`
+- `baseURL` must end with `/`
+- Leave it alone while previewing locally; set the real domain before deploying
+- If the site lives under a subpath — a GitHub Pages project site, for example — write `https://username.github.io/repo-name/`
 
-### 5.2 作者卡片和 Logo
+### 5.2 Author card and logo
 
 ```toml
 [params]
-  author = "你的名字"
+  author = "Your Name"
   email = "you@example.com"
-  city = "你的城市"
+  city = "Your City"
   avatar = "assets/avatar.jpg"
-  aphorism = "一句话介绍自己"
+  aphorism = "One line about yourself"
 
-  logoText = "你的 Logo 文字"
+  logoText = "Your logo text"
   # logo = "assets/logo.png"
 ```
 
-图片路径有一个容易踩的坑：**配置里写 `assets/avatar.jpg`，文件要放在站点的 `static/assets/avatar.jpg`，不是站点的 `assets/` 目录。**
+There is one easy trap with image paths: **write `assets/avatar.jpg` in the config, but put the file at `static/assets/avatar.jpg` — not in the site's `assets/` directory.**
 
-原因是 `static/` 下的文件会原样发布到网站根目录，而 `assets/` 是给 Hugo 处理资源用的，不会自动变成可访问的图片地址。同理，文章封面写 `/post/cover.jpg`，文件就放在 `static/post/cover.jpg`。
+The reason is that files under `static/` are published to the site root as-is, while `assets/` is for Hugo's resource pipeline and does not automatically become a reachable image URL. Likewise, if a post cover says `/post/cover.jpg`, the file belongs at `static/post/cover.jpg`.
 
-`logo` 和 `logoText` 二选一：配置了 `logo` 图片会优先显示；想用纯文字 Logo，就把 `logo` 注释掉。
+`logo` and `logoText` are alternatives: when `logo` is set, the image wins; for a text-only logo, comment `logo` out.
 
-### 5.3 首页、社交和页脚
+### 5.3 Home page, social links and footer
 
 ```toml
   hero = "assets/hero.jpg"
-  slogan = "记录学习，也记录生活。"
+  slogan = "Notes on what I learn, and how I live."
 
-  github = "https://github.com/你的用户名"
+  github = "https://github.com/your-username"
   csdn = ""
   cnblog = ""
   # wechat = "assets/wechat.png"
 ```
 
-- `hero` 是首页大图，放在 `static/assets/hero.jpg`
-- 不需要的社交入口留空即可隐藏
-- `wechat` 只有在配置了二维码图片时才显示入口
-- 页脚的 `footerSocial`、`footerGroups`、`copyright`、`icp` 默认是演示内容，上线前记得换成自己的，或者删掉不需要的项
+- `hero` is the home page backdrop; place the file at `static/assets/hero.jpg`
+- Leave a social entry empty to hide it
+- `wechat` only shows up when a QR code image is configured
+- `footerSocial`, `footerGroups`, `copyright` and `icp` in the footer are demo content — replace them with your own before going live, or delete what you do not need
 
-### 5.4 先别删的配置
+### 5.4 Settings you should not delete yet
 
-这几项和主题功能直接相关，新手先保持原样：
+These are tied directly to theme behaviour; keep them as they are while you are new:
 
-| 配置 | 作用 |
+| Setting | Purpose |
 | --- | --- |
-| `theme = "hugo-theme-dooz"` | 不填主题不会生效 |
-| `[outputs]` 里的 `JSON` | 站内搜索靠它读取文章数据 |
-| `[taxonomies]` 里的 `tag`、`category`、`archive` | 分类、标签、归档页面靠它生成 |
-| `[permalinks]` 的 `post = "/post/:slug/"` | 决定文章 URL 结构 |
+| `theme = "hugo-theme-dooz"` | Without it the theme does nothing |
+| `JSON` in `[outputs]` | Site search reads post data through it |
+| `tag`, `category`, `archive` in `[taxonomies]` | Generates the category, tag and archive pages |
+| `post = "/post/:slug/"` in `[permalinks]` | Defines the post URL structure |
 
-侧边栏显示哪些模块，可以在 `sidebarHome`、`sidebarArticle` 等参数里调整。比如只想在文章页保留目录、相关文章和推荐阅读：
+Which modules appear in the sidebar is controlled by `sidebarHome`, `sidebarArticle` and friends. To keep only the TOC, related posts and recommended reading on article pages:
 
 ```toml
 sidebarArticle = ["toc", "related", "recommended"]
 ```
 
-分类排序由 `categoriesOrder` 控制；未列出的分类会自动追加到末尾。
+Category ordering is driven by `categoriesOrder`; anything not listed is appended at the end.
 
-主题色可以在 `themeName` 里换：`default`、`purple`、`navy`、`terracotta`、`delta`、`rose`。想隐藏首页 Hero、只保留导航，把 `themeSlim` 设为 `true`。
+Colour presets are selected through `themeName`: `default`, `purple`, `navy`, `terracotta`, `delta` and `rose`. To hide the home hero and keep only the navigation, set `themeSlim` to `true`.
 
 <br/>
 
-## ✍️ 六、写第一篇文章
+## ✍️ 6. Write your first post
 
-### 6.1 新建文章
+### 6.1 Create the file
 
 ```bash
 hugo new content post/my-first-post.md
 ```
-打开生成的文件，会看到一份带注释的 front matter。把最关键的部分改成这样：
+
+Open the generated file and you will find a commented front matter block. Fill in the essentials like this:
 
 ```yaml
 ---
-title: "我的第一篇文章"
+title: "My First Post"
 slug: "my-first-post"
 date: 2026-11-23T10:00:00+08:00
-description: "一句话说明这篇文章讲什么。"
+description: "One sentence about what this post covers."
 draft: false
 categories:
-- 随笔
+- Notes
 tags:
 - Hugo
-- 博客
+- Blog
 archives:
 - 2026
 ---
 ```
 
-几个字段的作用：
+What the fields do:
 
-| 字段 | 说明 |
+| Field | Meaning |
 | --- | --- |
-| `title` | 文章标题，列表和详情页都会用 |
-| `slug` | URL 里的名字，建议用简短英文 |
-| `date` | 发布日期，影响排序和归档 |
-| `description` | 列表摘要和 SEO 描述 |
-| `draft` | `true` 是草稿，发布前改成 `false` |
-| `categories` / `tags` | 分类和标签，会自动生成聚合页 |
-| `archives` | 归档年份，建议和 `date` 的年份保持一致 |
+| `title` | Post title, used in both lists and the article page |
+| `slug` | The name in the URL; short English is best |
+| `date` | Publication date, driving ordering and archives |
+| `description` | List excerpt and SEO description |
+| `draft` | `true` keeps it a draft; set `false` before publishing |
+| `categories` / `tags` | Taxonomies; aggregate pages are generated automatically |
+| `archives` | Archive year; keep it in sync with the year in `date` |
 
-### 6.2 正文从二级标题开始
+### 6.2 Start the body at level two
 
-主题已经用 `title` 生成了文章大标题，正文里不要再写一个 `# 标题`，直接从 `##` 开始：
+The theme already renders your `title` as the article heading, so do not repeat it as `# Heading` in the body — start from `##`:
 
 ```markdown
-## 为什么写博客
+## Why I blog
 
-正文段落之间空一行。
+Leave a blank line between paragraphs.
 
-## 我准备写什么
+## What I plan to write
 
-- 学习笔记
-- 项目复盘
-- 生活记录
+- Study notes
+- Project retrospectives
+- Everyday records
 ```
 
-文章里的 `##`、`###` 会自动进入目录。目录显示到几级，由 `config.toml` 里的 `tocLevels` 控制，默认是 `["H2","H3"]`。
+`##` and `###` headings feed the table of contents automatically. How deep the TOC goes is set by `tocLevels` in `config.toml`, defaulting to `["H2","H3"]`.
 
-### 6.3 常用开关
+### 6.3 Common switches
 
 ```yaml
-# 首页置顶
+# Pin to the top of the home page
 pinned: true
 
-# 进侧边栏精选
+# Show in the sidebar's featured list
 featured: true
 
-# 系列文章，相同 series 的文章会互相关联
-series: "Hugo 入门"
+# Series: posts sharing a series name link to each other
+series: "Hugo Basics"
 
-# 文章封面
+# Post cover image
 cover_image: "/post/cover.jpg"
 
-# 单篇文章强制把侧边栏放右边
+# Force the sidebar to the right on this post only
 sidebar_position: "right"
 
-# 需要流程图或数学公式时按需加载
+# Load diagrams or math only when needed
 libraries:
 - mermaid
 - katex
 ```
 
-不需要的项留空或删掉即可。代码块不用额外配置，正常写 Markdown 代码围栏，主题会自动加上语言标识、复制和折叠按钮。
+Leave out or delete anything you do not need. Code blocks require no extra setup: write ordinary Markdown fences and the theme adds the language badge, copy button and collapse control.
 
 <br/>
 
-## 🚀 七、预览和发布
+## 🚀 7. Preview and publish
 
-写作时开着预览：
+Keep the preview running while you write:
 
 ```bash
 hugo server -D
 ```
 
-`-D` 表示把草稿也显示出来。改完保存，浏览器会自动刷新。
+`-D` includes drafts. Save a file and the browser reloads on its own.
 
-准备发布时：
+When you are ready to ship:
 
 ```bash
 hugo build --gc --minify
 ```
 
-生成的 `public/` 就是完整静态网站，把它上传到任何静态托管平台即可。常见选择：
+The generated `public/` directory is the complete static site — upload it to any static host. Common choices:
 
-- **GitHub Pages**：免费，适合个人博客，配好 Actions 后推送即部署
-- **Cloudflare Pages**：带宽宽松，绑定 Git 仓库后自动构建
-- **Vercel / Netlify**：部署快，适合想省事的人
-- **自己的服务器 / 对象存储**：适合有域名和备案需求的站点
+- **GitHub Pages**: free and fine for a personal blog; with Actions configured, pushing deploys
+- **Cloudflare Pages**: generous bandwidth, builds automatically once a Git repo is connected
+- **Vercel / Netlify**: quick to deploy, good when you want to think about less
+- **Your own server / object storage**: for sites that need a custom domain and filings
 
-部署前重点检查两个地方：`baseURL` 是否和最终访问地址一致；`public/` 不要提交进 Git，在 `.gitignore` 里加上：
+Two things to check before deploying: that `baseURL` matches the final address, and that `public/` never enters Git — add this to `.gitignore`:
 
 ```gitignore
 public/
 resources/
 ```
 
-GitHub Pages 的完整工作流、Nginx 配置和其他托管平台对比，可以看同站的 [Hugo 静态博客指南](/post/hugo-static-blog-guide/)。
+For the full GitHub Pages workflow, Nginx configuration and a comparison of hosting platforms, see [Hugo Static Blog Guide](/post/hugo-static-blog-guide/).
 
 <br/>
 
-## ❓ 八、常见问题
+## ❓ 8. Troubleshooting
 
-**页面空白，提示 `found no layout file`**
+**Blank page with `found no layout file`**
 
-主题没装好，或者 `config.toml` 里的 `theme` 名字和 `themes/` 下的目录名不一致。确认目录是 `themes/hugo-theme-dooz`，配置写 `theme = "hugo-theme-dooz"`。
+The theme is not installed properly, or the `theme` name in `config.toml` does not match the directory under `themes/`. Confirm the directory is `themes/hugo-theme-dooz` and the config says `theme = "hugo-theme-dooz"`.
 
-**图片不显示**
+**Images do not show**
 
-先确认文件在 `static/` 下，而不是站点 `assets/` 下。配置写 `assets/avatar.jpg`，实际文件应是 `static/assets/avatar.jpg`；文章里引用 `/post/cover.jpg`，实际文件应是 `static/post/cover.jpg`。
+First confirm the file sits under `static/`, not the site's `assets/`. If the config says `assets/avatar.jpg`, the file must be `static/assets/avatar.jpg`; if a post references `/post/cover.jpg`, the file must be `static/post/cover.jpg`.
 
-**搜索没有结果**
+**Search returns nothing**
 
-检查 `config.toml` 是否保留了：
+Check that `config.toml` still contains:
 
 ```toml
 [outputs]
   home = ["HTML", "RSS", "JSON"]
 ```
 
-搜索至少要输入 2 个字符。刚改完配置时，重启一下 `hugo server`。
+Search needs at least two characters. After changing the config, restart `hugo server`.
 
-**评论或统计不显示**
+**Comments or analytics do not appear**
 
-示例配置里 Giscus、Waline、百度统计和 GA4 的账号都是空的，填上自己的 ID 才会加载。本地 `localhost` 预览会自动跳过统计，这是正常的。
+The Giscus, Waline, Baidu Analytics and GA4 identifiers in the example config are empty — nothing loads until you fill in your own. Analytics are skipped automatically when previewing on `localhost`, which is expected.
 
-**改了主题文件，升级后丢了**
+**I edited the theme files and lost the changes after upgrading**
 
-不要直接改 `themes/`。模板文件复制到站点 `layouts/` 下覆盖；只改样式时，用 `assets/css/dooz.override.css`。
+Do not edit `themes/`. Copy template files into your site's `layouts/` to override them; for styles only, use `assets/css/dooz.override.css`.
 
 <br/>
 
-## 🌱 九、接下来做什么
+## 🌱 9. What to do next
 
-建议顺序是：先把站点跑起来，再换掉作者信息和首页图，然后写第一篇文章，最后再折腾评论、统计和主题色。不要一上来就把整份配置改完，容易不知道哪一步出了问题。
+A sensible order: get the site running, then replace the author details and home image, then write your first post — and only afterwards tinker with comments, analytics and colour presets. Do not rewrite the entire config in one go; it becomes hard to tell which change broke what.
 
-有用链接：
+Useful links:
 
-- Dooz 主题：<https://github.com/hollson/hugo-theme-dooz>
-- Hugo 官方文档：<https://gohugo.io/documentation/>
-- Hugo 安装说明：<https://gohugo.io/installation/>
-- 同站 Markdown 语法速查：[Markdown 语法指南与示例](/post/markdown-syntax-guide/)
-- 同站完整搭建与部署教程：[Hugo 静态博客指南](/post/hugo-static-blog-guide/)
+- Dooz theme: <https://github.com/hollson/hugo-theme-dooz>
+- Hugo documentation: <https://gohugo.io/documentation/>
+- Hugo installation: <https://gohugo.io/installation/>
+- Markdown quick reference on this site: [Markdown Syntax Guide and Examples](/post/markdown-syntax-guide/)
+- Full setup and deployment walkthrough: [Hugo Static Blog Guide](/post/hugo-static-blog-guide/)

@@ -1,9 +1,9 @@
 ---
-title: "3DGS技术·让你的照片秒变3D场景"
+title: "3D Gaussian Splatting: Turn Photos into 3D Scenes"
 slug: "3d-gaussian-splatting"
-date: 2026-11-17T10:02:00+08:00
-description: "用大白话讲透 3D 高斯溅射（3DGS）这项热门技术：它如何把普通照片重建为可实时漫游的 3D 场景，完整流程、典型应用与当前局限是什么，再与 NeRF 等方案横向对比，帮你快速看懂 3D 重建的新方向。"
-keywords: "3D 高斯溅射, 3DGS, 三维重建, 实时渲染"
+date: 2026-09-17T10:02:00+08:00
+description: "A plain-language explanation of 3D Gaussian Splatting (3DGS): how it reconstructs ordinary photos into a walkable 3D scene, what the pipeline looks like, where it is used, what it still cannot do, and how it compares with NeRF."
+keywords: "3D Gaussian Splatting, 3DGS, 3D reconstruction, real-time rendering"
 draft: false
 hide_toc: false
 enable_toc: true
@@ -12,12 +12,13 @@ featured: true
 sidebar_position: "right"
 author: "Hollson"
 cover_image: "/post/3dgs.jpg"
-cover_position: "right" 
-weight: 20
+cover_position: "right"
+hero_image: "/assets/blog.jpg"
+weight: 11
 libraries:
 - mermaid
 categories:
-- 人工智能
+- Artificial Intelligence
 tags:
 - 3DGS
 pinned: false
@@ -25,40 +26,40 @@ archives:
 - 2026
 ---
 
-# 3DGS技术·让你的照片秒变3D场景
+# 3D Gaussian Splatting: Turn Photos into 3D Scenes
 
 
-> 想象一下：你对着一栋建筑拍了几百张照片，几分钟后，电脑就把这栋建筑变成了一个可以随意旋转、走进去观看的3D场景。这就是3D高斯溅射（3D Gaussian Splatting，简称3DGS）正在做的事情。
+> Imagine taking a few hundred photos of a building, and a few minutes later the computer has turned that building into a 3D scene you can spin around and walk through. That is what 3D Gaussian Splatting (3DGS) does.
 
-读完这篇文章，你能搞懂四件事：它到底是什么、和 AI 画画有什么区别、怎么从照片一步步重建出场景、目前擅长什么又不擅长什么。
+By the end of this article you will understand four things: what it actually is, how it differs from AI image generation, how photos become a scene step by step, and what it is good at versus what it is not.
 
 ---
 
-## 一、🧭 定位：它不是 AI 画画
+## 🧭 1. Positioning: this is not AI image generation
 
-很多人一听"高斯"就联想到 AI 生图。不是。
+Many people hear "Gaussian" and think of AI image generators. It is not that.
 
-3D高斯溅射是一项**三维重建与渲染技术**，它解决的问题是：**如何把真实场景还原到电脑里，再快速、真实地画到你的屏幕上。**
+3D Gaussian Splatting is a **3D reconstruction and rendering technique**. The problem it solves: **how to capture a real scene in a computer, and then draw it to your screen quickly and convincingly.**
 
-它确实会用到机器学习来自动调参、让画面更逼真，但它的本质和 Stable Diffusion、Midjourney 完全不是一回事：后者是"看着文字凭空想象出一张图"，前者是"拿着真实照片还原出一个存在于空间里的场景"。
+It does use machine learning to tune parameters and improve fidelity, but it is fundamentally different from Stable Diffusion or Midjourney: those "imagine an image out of a text prompt", while this "reconstructs a scene that exists in space from real photographs".
 
-顺带解释一下名字：**高斯**指的是"高斯分布"——可以理解成一团中间浓、往四周逐渐变淡的雾气，和数学家高斯只是同名；**溅射（Splatting）**指把这些雾气一个个投影、摊到屏幕上拼成画面。
+A word on the name: **Gaussian** refers to the Gaussian distribution — picture a blob of fog that is dense in the middle and fades outward; it merely shares a name with the mathematician. **Splatting** means projecting those blobs onto the screen one by one to compose the image.
 
-| | AI生图（如SD） | 3D高斯溅射 |
+| | AI image generation (e.g. SD) | 3D Gaussian Splatting |
 |---|---|---|
-| 输入 | 一段文字描述 | 一堆真实照片 |
-| 输出 | 一张2D图片 | 一个可交互的3D场景 |
-| 核心能力 | 从无到有"想象" | 从照片中"重建" |
+| Input | A text description | A set of real photos |
+| Output | A 2D image | An interactive 3D scene |
+| Core ability | "Imagine" something from nothing | "Reconstruct" from photos |
 
 ```mermaid
 flowchart LR
-    subgraph L1["AI 生图（如 SD）"]
+    subgraph L1["AI image generation (e.g. SD)"]
         direction LR
-        A1["输入：一段文字描述"] --> A2["从无到有想象"] --> A3["输出：一张 2D 图片"]
+        A1["Input: a text description"] --> A2["Imagine from nothing"] --> A3["Output: a 2D image"]
     end
-    subgraph L2["3D 高斯溅射"]
+    subgraph L2["3D Gaussian Splatting"]
         direction LR
-        B1["输入：一堆真实照片"] --> B2["从照片中重建"] --> B3["输出：可交互 3D 场景"]
+        B1["Input: a set of real photos"] --> B2["Reconstruct from photos"] --> B3["Output: interactive 3D scene"]
     end
 
     style A1 fill:#95A5A6,color:#fff
@@ -71,40 +72,40 @@ flowchart LR
 
 <br/>
 
-## 二、💡 那它到底是什么？
+## 💡 2. So what is it, exactly?
 
-### 一个类比：折纸灯笼 vs 彩色烟雾
+### An analogy: paper lantern versus coloured smoke
 
-传统3D模型（网格 Mesh）像一个**折纸灯笼**：有明确的外壳、有棱有角的表面，由一片片三角面片拼出来。
+A conventional 3D model (a mesh) is like a **paper lantern**: it has a definite shell, an angular surface assembled from triangles.
 
-3D高斯溅射不走这条路。它更像往空间里撒了**几百万个彩色烟雾泡泡**，不做外皮，直接靠这些泡泡密密麻麻堆叠出整个场景的观感。
+3D Gaussian Splatting takes a different route. It is closer to scattering **millions of coloured smoke blobs** through space: no shell at all, just blobs packed densely enough to reproduce how the scene looks.
 
-每个"泡泡"就是一个3D高斯分布，用五个参数描述：
+Each "blob" is a 3D Gaussian described by five parameters:
 
-- **位置**：泡泡在3D空间中的坐标，决定它落在哪
-- **胖瘦**：沿三个轴方向的大小，可以是扁的、长的、圆的
-- **朝向**：旋转角度，决定泡泡歪向哪边
-- **透明度**：有多实、有多透；通常中心浓、边缘淡
-- **颜色**：而且这个颜色会随观看角度变化（靠球谐函数实现）——简单说，就是记录"从不同角度看过去颜色怎么变"，用来表现墙面、金属这类随视角反光的表面
+- **Position**: its coordinates in 3D space, deciding where it sits
+- **Scale**: its size along three axes — flattened, elongated or round
+- **Orientation**: its rotation, deciding which way it tilts
+- **Opacity**: how solid or transparent it is; usually dense at the centre and faint at the edges
+- **Colour**: and that colour changes with viewing angle (via spherical harmonics) — in plain terms, it records "how the colour shifts as you look from different directions", which is what makes reflective surfaces like walls and metal look right
 
-还有一点值得注意：这些泡泡是**实实在在存在于文件里的**，每个都有具体参数，属于"显式表示"；不像后面要提到的 NeRF，把场景藏在一套神经网络权重里，看不见也摸不着。
+One more thing worth noting: these blobs **really exist in the file**, each with concrete parameters. That is an "explicit representation" — unlike NeRF, discussed below, which hides the scene inside the weights of a neural network where you can neither see nor touch it.
 
-### 渲染过程：泡泡叠出画面
+### Rendering: blobs stacked into an image
 
-当你从某个角度看这个场景时，电脑做的事情非常直觉：
+When you look at the scene from some angle, what the computer does is quite intuitive:
 
-1. 把每个泡泡**投影**到你的屏幕上，变成一个个椭圆形光斑
-2. 按远近**排序**——远处先画，近处覆盖在上面（跟画画先铺背景、再画前景一个道理）
-3. 每个光斑按透明度**叠加混合**，半透明的部分互相透色
+1. **Project** every blob onto your screen, turning each into an elliptical splat
+2. **Sort** them by distance — far ones drawn first, near ones covering them (the same logic as painting the background before the foreground)
+3. **Blend** each splat according to its opacity, so semi-transparent parts show through each other
 
-最终屏幕上每一个像素的颜色，都是覆盖它的所有泡泡"投票"出来的。
+In the end, the colour of each pixel is "voted" by all the blobs covering it.
 
 ```mermaid
 flowchart LR
-    A["确定观察视角"] --> B["每个泡泡投影到屏幕<br/>变成椭圆光斑"]
-    B --> C["按远近排序<br/>远先画、近覆盖"]
-    C --> D["按透明度叠加混合"]
-    D --> E["像素颜色：所有泡泡投票结果"]
+    A["Fix the viewing angle"] --> B["Project every blob<br/>into an ellipse on screen"]
+    B --> C["Sort by depth<br/>far first, near covers"]
+    C --> D["Blend by opacity"]
+    D --> E["Pixel colour: the vote of all blobs"]
 
     style A fill:#4A90D9,color:#fff
     style B fill:#7B68EE,color:#fff
@@ -113,36 +114,36 @@ flowchart LR
     style E fill:#27AE60,color:#fff
 ```
 
-补充一点：泡泡的数量不是固定的。训练过程中软件会自动增删——细节杂乱的地方（树叶、栏杆、纹理墙面）多撒泡泡，空旷平整的地方少留泡泡，既保质量又省开销。
+One addition: the number of blobs is not fixed. During training the software adds and removes them automatically — dense areas such as foliage, railings or textured walls receive more blobs, flat empty areas keep fewer, preserving quality while saving cost.
 
 <br/>
 
-## 三、🔥 为什么它突然火了？
+## 🔥 3. Why did it suddenly take off?
 
-在3DGS之前，最受关注的同类方案是 **NeRF**（神经辐射场）。它用一套神经网络来存场景，还原度很高，但**太慢了**：渲染一帧可能要几十秒，转个视角都要等半天，根本没法实时交互，更别说戴着 VR 头显走进去逛。
+Before 3DGS, the best-known alternative was **NeRF** (Neural Radiance Fields). It stores a scene in a neural network with very high fidelity, but it is **slow**: a single frame can take tens of seconds, turning the view means waiting, real-time interaction is out of the question — never mind walking through it in a VR headset.
 
-3DGS 的核心突破就是**快**，同时质量没有明显让步：
+The breakthrough of 3DGS is **speed**, with little sacrifice in quality:
 
-- **渲染速度**：每秒几十帧，旋转、缩放、走动都能实时跟上
-- **重建质量**：真实场景的还原度非常高，细节和光影都比较自然
-- **入门门槛**：有照片就能重建，不需要激光扫描仪之类的专业设备
+- **Rendering speed**: tens of frames per second; rotating, zooming and moving all keep up in real time
+- **Reconstruction quality**: real scenes are reproduced faithfully, with natural detail and lighting
+- **Barrier to entry**: photos are enough; no laser scanner or specialised rig
 
-2023 年 8 月这篇论文在 SIGGRAPH 发表并开源后，迅速引爆了学术界和工业界。工具链很快丰富起来，普通显卡也能跑小场景，短短一年里已经有人用它做 VR 场景、数字孪生、甚至电影特效。
+After the paper was published at SIGGRAPH in August 2023 and open-sourced, it spread quickly through academia and industry. Tooling matured fast, small scenes run on ordinary GPUs, and within a year people were using it for VR scenes, digital twins and even film effects.
 
-需要说明的是，它目前对**静态场景**效果最好：照片覆盖的角度越全，重建出来的死角和空洞就越少。
+It is worth saying that it works best on **static scenes**: the more completely the photos cover every angle, the fewer blind spots and holes remain in the reconstruction.
 
 <br/>
 
-## 四、🔧 重建流程有多简单？
+## 🔧 4. How simple is the pipeline?
 
-整个流程可以概括为三步：
+The whole thing comes down to three steps:
 
 ```mermaid
 flowchart LR
-    A["多视角照片<br/>几十 ~ 几百张"] --> B["SfM 传统方法<br/>生成粗略初始场景"]
-    B --> C["可微渲染优化<br/>梯度下降反复微调泡泡参数"]
-    C --> D["场景文件<br/>.ply / .splat"]
-    D --> E["查看器自由旋转、缩放、走动"]
+    A["Multi-view photos<br/>tens to hundreds"] --> B["SfM, a classical method<br/>produces a rough initial scene"]
+    B --> C["Differentiable rendering<br/>gradient descent tunes every blob"]
+    C --> D["Scene file<br/>.ply / .splat"]
+    D --> E["Viewer: rotate, zoom, walk through"]
 
     style A fill:#4A90D9,color:#fff
     style B fill:#7B68EE,color:#fff
@@ -151,91 +152,91 @@ flowchart LR
     style E fill:#27AE60,color:#fff
 ```
 
-### 第一步：拍照
+### Step one: shoot
 
-用手机或相机从不同角度拍摄同一个场景，几十张到几百张照片。
+Use a phone or camera to photograph one scene from many angles — tens to hundreds of photos.
 
-拍的时候有几个实用要点：
+A few practical points while shooting:
 
-- **绕着场景走一圈**，前后左右、高处低处都覆盖到，别只站在一个方向拍
-- **相邻照片要有重叠**，方便软件认出"这两张拍的是同一个墙角、同一扇窗"
-- **尽量避开纯镜面、玻璃和强烈反光**，这类材质目前最容易出问题
-- **场景保持静止**，拍摄过程中别有人走动、树叶乱晃，否则重建容易糊
+- **Walk a full circle around the scene**, covering front, back, left, right, high and low — do not shoot from a single direction
+- **Let neighbouring photos overlap**, so the software can tell that "these two show the same corner, the same window"
+- **Avoid pure mirrors, glass and strong reflections**; these materials are where it struggles most today
+- **Keep the scene still** — no people walking through, no leaves swaying, or the reconstruction blurs
 
-### 第二步：自动优化
+### Step two: automatic optimisation
 
-软件会先用传统方法（比如 **SfM**，运动恢复结构）得到一个粗略的初始场景。它干的事大白话讲就是：找出不同照片里的共同特征，反推出每张照片是从哪个位置、哪个角度拍的，先凑出一个稀疏的初始点云。
+The software first runs a classical method (such as **SfM**, structure from motion) to get a rough initial scene. In plain terms it finds shared features across photos, works out where each photo was taken from and at what angle, and assembles a sparse initial point cloud.
 
-然后通过**可微渲染**不断调整每个泡泡的参数：
+Then **differentiable rendering** keeps adjusting every blob's parameters:
 
-> "这个像素目前的颜色不对，离它最近的几个泡泡该怎么调，才能让渲染结果更接近真实照片？"
+> "The colour of this pixel is wrong right now — how should the blobs nearest to it change so the render matches the real photo more closely?"
 
-这个过程本质上是一个优化问题：先拿当前的泡泡渲一张图，跟真实照片对比，哪里有差距就反向推算每个泡泡该往哪调，用梯度下降反复迭代几百上千轮，越修越像。
+This is an optimisation problem: render the current blobs, compare with the real photo, work backwards from the difference to decide how each blob should move, and iterate hundreds or thousands of rounds of gradient descent until it converges.
 
-### 第三步：得到3D场景
+### Step three: you have a 3D scene
 
-优化完成后，你就得到了一个由大量3D高斯组成的场景文件（格式通常是 `.ply` 或 `.splat`），里面存的就是每个泡泡的坐标、大小、朝向、透明度和颜色。用官方或社区提供的查看器打开，就能自由旋转、缩放、走动观看了。
+After optimisation you have a scene file made of a great many 3D Gaussians (usually `.ply` or `.splat`), storing each blob's position, size, orientation, opacity and colour. Open it in an official or community viewer and you can rotate, zoom and move through it freely.
 
-硬件方面，这一步比较吃显卡：小场景在主流消费级独显上就能跑完，大场景、高精度重建需要更强的算力和更长的等待时间。
+On the hardware side, this step is GPU-heavy: small scenes finish on a mainstream consumer GPU, while large, high-fidelity reconstructions need more compute and a longer wait.
 
 <br/>
 
-## 五、⚠️ 它有什么短板？
+## ⚠️ 5. What are its weaknesses?
 
-诚实地说，3DGS目前并不完美：
+To be honest, 3DGS is not perfect yet:
 
-| 短板 | 说明 |
+| Weakness | Explanation |
 |---|---|
-| **不好编辑** | 传统3D模型可以随意拖动顶点、摆位置、做动画，但3DGS的"泡泡"们没法直接编辑，想挪走一把椅子、改一面墙，往往要补拍或重新训练 |
-| **占内存** | 几百万个泡泡，每个都要存参数，场景文件往往几十MB甚至几百MB，大场景对加载和显存都是压力 |
-| **不适合做动画** | 角色动画、物体运动目前很难表现，远不如传统骨骼+蒙皮方案成熟 |
-| **室内/反光场景挑战大** | 镜面反射、透明物体、复杂布料等材质还原还不够理想，容易出现模糊和漂移 |
+| **Hard to edit** | A conventional mesh lets you drag vertices, reposition parts and animate; 3DGS blobs cannot be edited directly — moving a chair or changing a wall usually means reshoots or retraining |
+| **Memory hungry** | With millions of blobs each storing parameters, scene files often run to tens or hundreds of megabytes, which strains loading and VRAM on large scenes |
+| **Not suited to animation** | Character animation and object motion are hard to represent today, far behind skeletal-plus-skinning pipelines |
+| **Indoor and reflective scenes are hard** | Mirrors, transparent objects and complex fabrics are still reproduced imperfectly, with blurring and drifting |
 
-简单说：**它非常擅长"把真实世界搬进电脑"，但还不擅长"在电脑里创作世界"。**
+Put simply: **it is very good at bringing the real world into the computer, and not yet good at creating worlds inside the computer.**
 
-这些短板也是当前研究的热点：可编辑表示、文件压缩、动态场景重建都已有不少改进方案，但离成熟、通用的工程落地还有一段距离。
+These weaknesses are exactly where research is concentrated: editable representations, file compression and dynamic scene reconstruction all have promising work, but none is close to mature, general production use.
 
 <br/>
 
-## 六、⚖️ 和它的前辈们比一比
+## ⚖️ 6. Compared with its predecessors
 
-| 技术 | 核心思路 | 速度 | 质量 | 编辑性 |
+| Technique | Core idea | Speed | Quality | Editability |
 |---|---|---|---|---|
-| **传统网格（Mesh）** | 三角面片拼表面 | ⚡ 很快 | 一般（看模型精度） | ✅ 很好 |
-| **NeRF** | 神经网络隐式表达 | 🐌 很慢 | 🎯 很好 | ❌ 差 |
-| **3DGS** | 显式高斯堆叠 | ⚡ 很快 | 🎯 很好 | ❌ 差 |
+| **Mesh** | Triangles forming surfaces | ⚡ Fast | Fair (depends on the asset) | ✅ Good |
+| **NeRF** | Implicit neural representation | 🐌 Slow | 🎯 Good | ❌ Poor |
+| **3DGS** | Explicit stacked Gaussians | ⚡ Fast | 🎯 Good | ❌ Poor |
 
-三者的定位可以这样理解：
+How to read the three:
 
-- **Mesh**：最适合做可编辑的数字资产，游戏、动画里的角色和道具基本都是它，但精细建模或扫描成本高
-- **NeRF**：把场景封进神经网络里，质量好，但慢、难改、难上手
-- **3DGS**：用显式泡泡堆叠，在 NeRF 的质量和 Mesh 的速度之间找到了一个甜蜜点，代价是编辑性同样偏弱
+- **Mesh**: the best choice for editable digital assets; characters and props in games and animation are almost all meshes, but fine modelling or scanning is expensive
+- **NeRF**: seals the scene inside a neural network — high quality, but slow, hard to modify and hard to learn
+- **3DGS**: explicit stacked blobs, finding a sweet spot between NeRF's quality and mesh's speed, at the cost of weak editability
 
-它们之间更多是**按用途选型**，而不是谁彻底取代谁。
-
-<br/>
-
-## 七、🎯 能用来做什么？
-
-目前已经有实际应用的方向：
-
-- **街景地图**：街道、园区、景区快速采集，生成可漫游的 3D 环境，Google Maps 已在部分城市试用类似技术
-- **数字孪生**：工厂车间、楼宇建筑的 3D 数字化存档，便于复盘、展示和远程巡检
-- **VR/AR**：快速搭出真实空间体验，比手工建模省大量人力
-- **文化遗产**：古建筑、石窟、文物在受损或老化前做数字化留存，后续可用于展览和修复参考
-- **影视特效**：真人实景的快速 3D 重建，辅助布景、镜头预览和后期合成
+Choose between them **by use case** rather than expecting one to replace the others.
 
 <br/>
 
-## 八、📝 一句话总结
+## 🎯 7. What is it used for?
 
-> **3D高斯溅射 = 用几百万个"彩色烟雾泡泡"来表示3D场景，投影叠加成画面。拍照即可重建，渲染足够快，真实感拉满——但编辑和动画还是短板。**
+Directions with real deployments today:
 
-它不是万能的，但在"快速重建真实场景"这件事上，目前没有比它更好的选择。如果想直观感受，最直接的办法是找一个开源 Demo，用自己手机拍一组照片跑一遍，效果比看十篇介绍都明白。
+- **Street-view maps**: quickly capture streets, campuses and scenic areas into walkable 3D environments; Google Maps has trialled similar technology in some cities
+- **Digital twins**: 3D digital archives of factory floors and buildings for review, presentation and remote inspection
+- **VR/AR**: build real-space experiences quickly, saving a great deal of manual modelling
+- **Cultural heritage**: record historic buildings, grottoes and artefacts before damage or decay, for later exhibitions and restoration reference
+- **Film VFX**: fast 3D reconstruction of live-action sets, assisting set design, shot previews and compositing
+
+<br/>
+
+## 📝 8. In one sentence
+
+> **3D Gaussian Splatting represents a 3D scene as millions of "coloured smoke blobs" that project and blend into an image. Photograph a place and it can be reconstructed, rendering fast enough to feel real — but editing and animation remain weak points.**
+
+It is not a universal tool, but for "reconstructing a real scene quickly" there is currently nothing better. If you want to feel it directly, the most straightforward way is to grab an open-source demo, shoot a set of photos with your own phone and run it once — that will teach you more than ten articles.
 
 ---
 
-**参考资料：**
+**References:**
 
 - Kerbl et al., "3D Gaussian Splatting for Real-Time Radiance Field Rendering", SIGGRAPH 2023
 - https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/
@@ -243,4 +244,4 @@ flowchart LR
 
 ---
 
-*如果你觉得这篇文章有帮助，欢迎点赞收藏转发。有问题也可以在评论区讨论~*
+*If you found this useful, a like or a share helps. Questions are welcome in the comments.*

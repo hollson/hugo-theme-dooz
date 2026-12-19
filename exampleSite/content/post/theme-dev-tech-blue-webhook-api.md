@@ -1,5 +1,6 @@
 ---
-title: "🎨 主题示例 - 极简科技蓝：Webhook 事件订阅 API v2 接入指南"
+title: "🎨 主题示例 - 极简科技蓝"
+subtitle: "Webhook 事件订阅 API v2 接入指南"
 slug: "dev-tech-blue-webhook-api"
 date: 2026-11-13T09:00:00+08:00
 description: "主题示例（dev-tech-blue 极简科技蓝）：一篇 API 接入文档，演示端点表格、时序图、请求示例、错误码表与参数说明。"
@@ -9,13 +10,15 @@ hide_toc: false
 enable_toc: true
 enable_toc_content: false
 author: "Hollson"
+hero_image: "/assets/hero-sky.webp"
 categories:
-- 主题示例
+- Theme Demos
 mdTheme: "dev-tech-blue"
 series: "主题示例"
 libraries: ["mermaid"]
 archives:
 - 2026
+# 参考：https://markdown.com.cn/wechat/
 ---
 # 主题示例 - 极简科技蓝：Webhook 事件订阅 API v2 接入指南
 

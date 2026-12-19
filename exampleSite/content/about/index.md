@@ -1,8 +1,8 @@
 ---
-title: "关于示例作者"
+title: "关于作者"
 date: 2020-03-20
 archives: ""
-author: "示例作者"
+author: "作者"
 weight: 1  # 按权重排序
 ---
 

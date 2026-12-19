@@ -84,7 +84,7 @@ enableEmoji = true                         # 支持 :emoji: 简写
   # ------------------------------------------------------------
   hero = "assets/hero.jpg"                             # Hero 背景图
   # 按配色覆盖 Hero：不配则沿用上面的 hero；主题内置了 rose（樱雾）的两张童话图
-  heroByTheme.rose = "assets/hero-rose-castle.webp"     # assets/hero-rose-sky.webp/hero-rose-castle.webp
+  heroByTheme.rose = "assets/hero-rose-castle.webp"     # assets/hero-rose-castle.webp
   heroByTheme.delta = "assets/hero-delta.webp"          # 三角洲：直升机绳降 + 绿色信号烟
   heroTitle = ""        # 首页 hero 大标题；留空回退站点 title
   slogan = "分享点滴心得，温暖每一段探索之路。"             # 首页副标题
@@ -106,11 +106,11 @@ enableEmoji = true                         # 支持 :emoji: 简写
 
   # 分类排序：按此顺序展示；未列出的分类自动追加到末尾
   categoriesOrder = [
-    "人工智能",
-    "主题示例",
-    "写作指南",
-    "软件工程",
-    "旅行随笔",
+    "Artificial Intelligence",
+    "Theme Demos",
+    "Writing Guides",
+    "Software Engineering",
+    "Travel Notes",
   ]
 
   # 文章目录显示层级：支持 "H1"~"H6" 或 1~6；

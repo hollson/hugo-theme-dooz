@@ -1,5 +1,6 @@
 ---
-title: "🎨 主题示例 - 活力橙：2026 秋季前端工程化线下 Meetup"
+title: "🎨 主题示例 - 活力橙"
+subtitle: "2026 秋季前端工程化线下 Meetup"
 slug: "meetup-vibrant-frontend-meetup"
 date: 2026-11-21T10:00:00+08:00
 description: "主题示例（meetup-vibrant 活力橙）：一篇线下活动通知，演示信息卡、议程表格、嘉宾提示框与报名须知。"
@@ -9,15 +10,16 @@ hide_toc: false
 enable_toc: true
 enable_toc_content: false
 author: "Hollson"
+hero_image: "/assets/hero-sky.webp"
 categories:
-- 主题示例
+- Theme Demos
 tags:
-- 活动
-- 前端
+- Events
 mdTheme: "meetup-vibrant"
 series: "主题示例"
 archives:
 - 2026
+# 参考：https://markdown.com.cn/wechat/
 ---
 # 主题示例 - 活力橙：2026 秋季前端工程化线下 Meetup
 

@@ -1,23 +1,26 @@
 ---
-title: "🎨 主题示例 - 节庆红：年末更新计划与春节放假安排"
+title: "🎨 主题示例 - 节庆红"
+subtitle: "年末更新计划与春节放假安排"
 slug: "daily-festive-red-year-end"
 date: 2026-11-16T09:00:00+08:00
 description: "主题示例（daily-festive-red 节庆红）：一篇节日公告与年末总结，演示公告卡片、数据表格、放假安排与订阅提示。"
 keywords: "节庆红, 年末总结, 放假安排, 公告, 主题示例"
+hero_image: "/assets/hero-sky.webp"
 draft: false
 hide_toc: false
 enable_toc: true
 enable_toc_content: false
 author: "Hollson"
 categories:
-- 主题示例
+- Theme Demos
 tags:
-- 生活
+- Events
 mdTheme: "daily-festive-red"
 series: "主题示例"
-weight: 30
+# weight: 30
 archives:
 - 2026
+# 参考：https://markdown.com.cn/wechat/
 ---
 # 主题示例 - 节庆红：年末更新计划与春节放假安排
 
@@ -68,3 +71,4 @@ archives:
 *新的一年不立新 flag，只把去年没做完的事做完。*
 
 [^1]: 示例脚注：公告类文章的注释通常补充时间口径或统计范围。
+

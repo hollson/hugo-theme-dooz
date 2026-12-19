@@ -1,9 +1,9 @@
 ---
-title: "Whisper 模型实现语音识别"
+title: "Speech to Text with Whisper"
 slug: "whisper-speech-to-text"
 date: 2026-11-12T20:42:00+08:00
-description: "想快速把语音消息、会议录音或采访转成文字？这篇教程用 OpenAI Whisper 加 Python 手把手实现语音转写，包含音频格式转换、25 MB 上传限制说明和可直接运行的脚本，照着做就能得到一份可搜索的文字稿。"
-keywords: "Whisper, 语音转文字, 转写, Python, OpenAI, 音频"
+description: "Need to turn a voice message, a meeting recording or an interview into text? This walkthrough uses OpenAI Whisper and Python to build a working transcription script, covering audio conversion, the 25 MB upload limit and language hints — run it and you get a searchable transcript."
+keywords: "Whisper, speech to text, transcription, Python, OpenAI, audio"
 hide_toc: false
 enable_toc: true
 enable_toc_content: false
@@ -12,26 +12,26 @@ featured: true
 hero_image: "/assets/blog2.jpg"
 cover_image: "/post/whisper-speech-to-text-cover.webp"
 categories:
-- 人工智能
+- Artificial Intelligence
 tags:
 - whisper
 archives:
 - 2026
 ---
 
-![用 Whisper 把语音消息转成文字](/post/whisper-speech-to-text-cover.webp)
+![Transcribing a voice message with Whisper](/post/whisper-speech-to-text-cover.webp)
 
-## 概述 {data-icon="book"}
+## Overview {data-icon="book"}
 
-Whisper 是 OpenAI 的语音识别模型：给它一个音频文件，它返回文字。转写只看音频，和录音用的 App 无关。微信、飞书、钉钉、会议、手机录音，只要能导出音频，都能处理。
+Whisper is OpenAI's speech recognition model: give it an audio file and it returns text. Transcription depends only on the audio itself, never on the app that recorded it. WeChat, Feishu, DingTalk, meetings, phone recordings — if you can export the audio, you can process it.
 
-下面是一个 Python 脚本：格式不对先转 mp3，再调用 Whisper。适合整理语音消息、会议记录和采访素材。
+Below is a Python script that converts unsupported formats to mp3 first, then calls Whisper. It is handy for cleaning up voice messages, meeting notes and interview material.
 
-## 准备工作 {data-icon="tools"}
+## Prerequisites {data-icon="tools"}
 
-### 1. 安装 ffmpeg
+### 1. Install ffmpeg
 
-用来把 ogg、amr 等格式转成 mp3：
+Used to convert ogg, amr and similar formats to mp3:
 
 ```bash
 # Ubuntu / Debian
@@ -41,31 +41,31 @@ sudo apt-get install ffmpeg
 brew install ffmpeg
 ```
 
-### 2. 安装 OpenAI SDK
+### 2. Install the OpenAI SDK
 
 ```bash
 pip install --upgrade openai
 ```
 
-### 3. 设置 API Key
+### 3. Set the API key
 
-脚本从环境变量读取密钥，不要把 Key 写进代码：
+The script reads the key from an environment variable, so never hardcode it:
 
 ```bash
 export OPENAI_API_KEY="sk-..."
 ```
 
-调用 API 会把音频上传到 OpenAI。涉及隐私或未公开内容时，建议本地部署 Whisper，或先取得授权。
+Calling the API uploads your audio to OpenAI. For private or unreleased material, deploy Whisper locally or get explicit permission first.
 
-## 格式与大小 {data-icon="file"}
+## Formats and limits {data-icon="file"}
 
-接口支持 `mp3`、`mp4`、`mpeg`、`mpga`、`m4a`、`wav`、`webm`，单个文件不超过 25 MB。超长录音先用 ffmpeg 分段。
+The endpoint accepts `mp3`, `mp4`, `mpeg`, `mpga`, `m4a`, `wav` and `webm`, with a 25 MB limit per file. Split long recordings with ffmpeg before uploading.
 
-微信语音常见 `silk` 格式，ffmpeg 不能直接处理，需要先用 `silk-v3-decoder` 转成 `wav`；`amr` 一般可以直接转 mp3。
+Voice messages from WeChat usually come as `silk`, which ffmpeg cannot read directly — decode it to `wav` with `silk-v3-decoder` first. `amr` files can generally be converted to mp3 as-is.
 
-## Python 脚本 {data-icon="code"}
+## The Python script {data-icon="code"}
 
-保存为 `whisper.py`：
+Save it as `whisper.py`:
 
 ```python
 #!/usr/bin/env python3
@@ -88,7 +88,7 @@ def main():
 
     audio = args.audio
     if not audio.is_file():
-        sys.exit(f"文件不存在：{audio}")
+        sys.exit(f"File not found: {audio}")
 
     if audio.suffix.lower() not in SUPPORTED:
         mp3 = audio.with_suffix(".mp3")
@@ -98,11 +98,11 @@ def main():
                 check=True,
             )
         except FileNotFoundError:
-            sys.exit("未找到 ffmpeg，请先安装")
+            sys.exit("ffmpeg not found. Please install it first.")
         audio = mp3
 
     if audio.stat().st_size > MAX_SIZE:
-        sys.exit("文件超过 25 MB，请先分段")
+        sys.exit("File exceeds 25 MB. Split the audio first.")
 
     client = OpenAI()
     kwargs = {"model": "whisper-1", "response_format": "text"}
@@ -117,24 +117,24 @@ if __name__ == "__main__":
     main()
 ```
 
-## 使用方式 {data-icon="play"}
+## Usage {data-icon="play"}
 
 ```bash
-# 中文，默认按 zh 识别
-python3 whisper.py 语音消息.m4a
+# Chinese, zh is the default
+python3 whisper.py voice-message.m4a
 
-# 自动识别语言
-python3 whisper.py 会议录音.wav --language auto
+# Auto-detect the language
+python3 whisper.py meeting.wav --language auto
 
-# 指定英文
-python3 whisper.py 采访.mp3 --language en
+# Force English
+python3 whisper.py interview.mp3 --language en
 ```
 
-录音里英文术语多时用 `--language auto`；多人重叠或背景音乐重时，先降噪或分离人声，结果会更稳。
+Use `--language auto` when the recording is full of English technical terms. For heavily overlapping speakers or loud background music, denoise or separate the vocals first — the output will be noticeably more reliable.
 
-## 参考链接 {data-icon="link"}
+## References {data-icon="link"}
 
-- [OpenAI Speech to Text 文档](https://platform.openai.com/docs/guides/speech-to-text)
+- [OpenAI Speech to Text documentation](https://platform.openai.com/docs/guides/speech-to-text)
 - [OpenAI Python SDK](https://github.com/openai/openai-python)
 - [FFmpeg](https://ffmpeg.org/)
-- [silk-v3-decoder（微信 silk 解码）](https://github.com/kn007/silk-v3-decoder)
+- [silk-v3-decoder (WeChat silk decoder)](https://github.com/kn007/silk-v3-decoder)

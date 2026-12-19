@@ -27,6 +27,8 @@
     {{- /* XML 1.0 不允许控制字符：清洗标题与摘要，避免个别内容把整份 feed 弄坏 */ -}}
     {{- $ctrl := "[\x00-\x08\x0B\x0C\x0E-\x1F]" -}}
     {{- $title := replaceRE $ctrl "" .Title -}}
+    {{- /* 有子标题时并入条目标题，阅读器里仍能看出这篇写什么 */ -}}
+    {{- with .Params.subtitle }}{{ $title = printf "%s — %s" $title (replaceRE $ctrl "" .) }}{{ end -}}
     {{- $desc := replaceRE $ctrl "" .Summary -}}
     <item>
       <title>{{ $title }}</title>

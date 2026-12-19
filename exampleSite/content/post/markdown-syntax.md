@@ -1,9 +1,9 @@
 ---
-title: "Markdown 语法指南与示例"
+title: "Markdown Syntax Guide and Examples"
 slug: "markdown-syntax-guide"
 date: 2024-03-22T09:00:00+08:00
-description: "一份通俗易懂的 Markdown 语法中文教程，用丰富示例讲清标题、段落、文字强调、引用、列表、代码块、链接、图片、转义和 HTML 等常用写法，新手也能快速上手，适合作为日常写作的速查手册。"
-keywords: "Markdown, 基础语法, 写作"
+description: "A clear, example-driven guide to Markdown: headings, paragraphs, emphasis, blockquotes, lists, code blocks, links, images, escaping and inline HTML. Written for beginners and handy as a reference while you write."
+keywords: "Markdown, basic syntax, writing"
 draft: false
 hide_toc: false
 enable_toc: true
@@ -11,9 +11,10 @@ enable_toc_content: false
 series: "markdown"
 featured: true
 author: "Hollson"
-weight: 10
+hero_image: "/assets/blog4.jpg"
+weight: 12
 categories:
-- 写作指南
+- Writing Guides
 tags:
 - markdown
 archives:
@@ -24,75 +25,75 @@ libraries:
 ---
 
 
-# Markdown 语法指南与示例
+# Markdown Syntax Guide and Examples
 
-Markdown 是一种流行的轻量级标记语言，只需几个简单符号就能排出标题、列表、链接等格式，让写作更专注于内容本身。这里是一份 Markdown 语言演示，用大量实例讲清常用语法，帮助初学者快速看懂并轻松上手。
+Markdown is a popular lightweight markup language: a handful of symbols produce headings, lists, links and more, so your attention stays on the writing itself. What follows is a tour of Markdown with plenty of live examples, enough for a beginner to read through and start using it right away.
 
-## 功能特性
+## Features
 
-- 📝 **实时预览** — 左侧编辑，右侧即时渲染
-- 🌙 **深色模式** — 一键切换主题
-- 💾 **自动保存** — 内容保存在浏览器本地
-- 🎨 **代码高亮** — 支持多种编程语言
-- 📊 **Mermaid 图表** — 流程图、时序图等
-- 🧮 **数学公式** — 支持 KaTeX 渲染
-- 📋 **目录生成** — 使用 [TOC] 插入目录
+- 📝 **Live preview** — edit on the left, render on the right
+- 🌙 **Dark mode** — switch themes in one click
+- 💾 **Autosave** — content is kept in browser storage
+- 🎨 **Syntax highlighting** — supports many languages
+- 📊 **Mermaid diagrams** — flowcharts, sequence diagrams and more
+- 🧮 **Math** — rendered with KaTeX
+- 📋 **Table of contents** — insert one with [TOC]
 
 
 
-## 语法示例
+## Syntax examples
 
-### 文本样式
+### Text styles
 
-**粗体**、*斜体*、~~删除线~~、==高亮==、`行内代码`
+**Bold**, *italic*, ~~strikethrough~~, ==highlight==, `inline code`
 
-### 标题
+### Headings
 
-不同数量的`#`可以完成不同的标题，如下：
+The number of `#` characters sets the heading level:
 
 ```
-# 一级标题
+# Heading 1
 
-## 二级标题
+## Heading 2
 
-### 三级标题
+### Heading 3
 ```
 
-### 链接
+### Links
 
-使用方括号和圆括号创建链接：[Markdown 入门教程](https://markdown.com.cn/intro.html)。
-### 图片
+Square brackets plus parentheses create a link: [Markdown tutorial](https://markdown.com.cn/intro.html).
+### Images
 
-插入图片，格式如下：
+To insert an image:
 
-![圣胡安山脉](../san-juan-mountains.jpg)
-
-
-### 无序列表
-
-无序列表的使用，在符号`-`后加空格使用。如下：
-
-- 无序列表 1
-- 无序列表 2
-- 无序列表 3
-
-如果要控制列表的层级，则需要在符号`-`前使用空格。如下：
-
-- 无序列表 1
-- 无序列表 2
-  - 无序列表 2.1
-  - 无序列表 2.2
+![San Juan Mountains](../san-juan-mountains.jpg)
 
 
-### 有序列表
+### Unordered lists
 
-有序列表的使用，在数字及符号`.`后加空格后输入内容，如下：
+Start each item with a `-` followed by a space:
 
-1. 有序列表 1
-2. 有序列表 2
-3. 有序列表 3
+- Item one
+- Item two
+- Item three
 
-### 代码块
+To nest a list, indent before the `-`:
+
+- Item one
+- Item two
+  - Nested item 2.1
+  - Nested item 2.2
+
+
+### Ordered lists
+
+Type a number, a `.` and a space:
+
+1. First
+2. Second
+3. Third
+
+### Code blocks
 
 ```javascript
 function hello() {
@@ -100,90 +101,90 @@ function hello() {
 }
 ```
 
-### 任务列表
+### Task lists
 
-- [x] 已完成的项目
-- [ ] 待办事项
-- [ ] 另一个任务
+- [x] Finished item
+- [ ] To-do item
+- [ ] Another task
 
-### 表格
+### Tables
 
-| 功能 | 状态 | 说明 |
+| Feature | Status | Notes |
 |------|------|------|
-| 实时预览 | ✅ | 左侧编辑右侧渲染 |
-| 自动保存 | ✅ | localStorage 存储 |
-| 导出文件 | ✅ | 支持 Markdown / HTML |
+| Live preview | ✅ | Edit left, render right |
+| Autosave | ✅ | Stored in localStorage |
+| Export | ✅ | Markdown / HTML |
 
-### 引用
+### Blockquotes
 
-> "Markdown 是一种轻量级标记语言，让你专注于写作本身。"
+> "Markdown is a lightweight markup language that lets you focus on the writing itself."
 
-### 脚注
+### Footnotes
 
-这里有一个脚注引用[^1]。
+Here is a footnote reference[^1].
 
-[^1]: 这是脚注的内容。
+[^1]: And this is the footnote text.
 
-### 数学公式
+### Math
 
-**质能公式：** $E = mc^2$
+**Mass–energy equivalence:** $E = mc^2$
 
-**黄金分割：** $$ \varphi = \dfrac{1+\sqrt5}{2}= 1.6180339887… $$
+**Golden ratio:** $$ \varphi = \dfrac{1+\sqrt5}{2}= 1.6180339887… $$
 
 
-**微积分：**
+**Calculus:**
 $$
 \int_{a}^{b} f(x) \, dx = F(b) - F(a)
 $$
 
-**无穷：**
+**Infinity:**
 $$
  \varphi = 1+\frac{1} {1+\frac{1} {1+\frac{1} {1+\cdots} } } 
 $$
 
 
-### Mermaid 图表
+### Mermaid diagrams
 
 
 ```mermaid
 graph TD;
-  A[开始]-->B[处理];
-  A-->C[审核];
-  B-->D[完成];
+  A[Start]-->B[Process];
+  A-->C[Review];
+  B-->D[Done];
   C-->D;
 ```
 
 ```mermaid
 sequenceDiagram
-  participant 张三
-  participant 李四
-  张三->李四: 你好，最近怎么样？
-  loop 健康检查
-      李四->李四: 别再胡思乱想了
+  participant Alice
+  participant Bob
+  Alice->Bob: Hi, how have you been?
+  loop Health check
+      Bob->Bob: Stop overthinking
   end
-  Note right of 李四: 理性思考<br/>占上风……
-  李四-->张三: 挺好的！
-  李四->王五: 你呢？
-  王五-->李四: 一切都好！
+  Note right of Bob: Rational thought<br/>takes over...
+  Bob-->Alice: Pretty good!
+  Bob->Carol: And you?
+  Carol-->Bob: All good!
 ```
 
 ```mermaid
 graph TD
-A[困难] -->|文字| B(选择)
-B --> C{判断}
-C -->|方案一| D[结果一]
-C -->|方案二| E[结果二]
+A[Difficulty] -->|Text| B(Choice)
+B --> C{Decision}
+C -->|Option one| D[Outcome one]
+C -->|Option two| E[Outcome two]
 ```
 
 ```mermaid
 gantt
-section 阶段
-已完成     :done,    des1, 2014-01-06,2014-01-08
-进行中     :active,  des2, 2014-01-07, 3d
-并行任务 1 :         des3, after des1, 1d
-并行任务 2 :         des4, after des1, 1d
-并行任务 3 :         des5, after des3, 1d
-并行任务 4 :         des6, after des4, 1d
+section Phase
+Completed  :done,    des1, 2014-01-06,2014-01-08
+In progress :active,  des2, 2014-01-07, 3d
+Task 1     :         des3, after des1, 1d
+Task 2     :         des4, after des1, 1d
+Task 3     :         des5, after des3, 1d
+Task 4     :         des6, after des4, 1d
 ```
 
 ```mermaid
@@ -207,46 +208,47 @@ class Class10 {
 
 ```mermaid
 stateDiagram
-[*] --> 静止
-静止 --> [*]
-静止 --> 移动
-移动 --> 静止
-移动 --> 崩溃
-崩溃 --> [*]
+[*] --> Idle
+Idle --> [*]
+Idle --> Moving
+Moving --> Idle
+Moving --> Crash
+Crash --> [*]
 ```
 
 ```mermaid
 pie
-"狗" : 386
-"猫" : 85
-"老鼠" : 15
+"Dogs" : 386
+"Cats" : 85
+"Rats" : 15
 ```
 
 ### Callout
 
 > [!INFO]
-> 这是一个信息提示框。
+> This is an informational callout.
 
 > [!WARNING]
-> 这是一个警告提示框。
+> This is a warning callout.
 
-## 快捷键
+## Shortcuts
 
-| 快捷键 | 功能 |
+| Shortcut | Action |
 |--------|------|
-| Ctrl+B | 粗体 |
-| Ctrl+I | 斜体 |
-| Ctrl+K | 链接 |
-| Ctrl+S | 手动保存 |
-| Ctrl+/ | 注释 |
+| Ctrl+B | Bold |
+| Ctrl+I | Italic |
+| Ctrl+K | Link |
+| Ctrl+S | Save manually |
+| Ctrl+/ | Comment |
 
 ---
 
-**开始你的写作之旅吧！** ✨
+**Start writing.** ✨
 
 ---
 
-## 参考资料
-> [Markdown 语法速查表](https://markdown.com.cn/cheat-sheet.html)
+## References
+
+> [Markdown cheat sheet](https://markdown.com.cn/cheat-sheet.html)
 >
-> [Markdown Guide: Basic Syntax](https://www.markdownguide.org/basic-syntax/)，原文按 CC BY-SA 4.0 许可发布；示例站中的图片已下载到本地。
+> [Markdown Guide: Basic Syntax](https://www.markdownguide.org/basic-syntax/), published under CC BY-SA 4.0; images in the example site are downloaded locally.

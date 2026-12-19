@@ -1,5 +1,6 @@
 ---
-title: "🎨 主题示例 - 极光紫：AI Agent 实战工作坊（线上直播场）"
+title: "🎨 主题示例 - 极光紫"
+subtitle: "AI Agent 实战工作坊（线上直播场）"
 slug: "meetup-aurora-agent-workshop"
 date: 2026-11-15T09:00:00+08:00
 description: "主题示例（meetup-aurora 极光紫）：一篇线上工作坊招募页，演示信息卡、日程表、适合人群说明与报名提示。"
@@ -9,12 +10,14 @@ hide_toc: false
 enable_toc: true
 enable_toc_content: false
 author: "Hollson"
+hero_image: "/assets/hero-sky.webp"
 categories:
-- 主题示例
+- Theme Demos
 mdTheme: "meetup-aurora"
 series: "主题示例"
 archives:
 - 2026
+# 参考：https://markdown.com.cn/wechat/
 ---
 # 主题示例 - 极光紫：AI Agent 实战工作坊（线上直播场）
 

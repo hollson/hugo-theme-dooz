@@ -85,10 +85,10 @@ enableEmoji = true                         # Enable :emoji: shorthand
   # ------------------------------------------------------------
   hero = "assets/hero.jpg"                             # Hero background image
   # Per-preset hero override; falls back to `hero` above when unset.
-  heroByTheme.rose = "assets/hero-rose-castle.webp"     # options: hero-rose-sky.webp / hero-rose-castle.webp
+  heroByTheme.rose = "assets/hero-rose-castle.webp"     # options:  hero-rose-castle.webp
   heroByTheme.delta = "assets/hero-delta.webp"          # delta preset artwork
-  heroTitle = ""        # Hero heading; empty falls back to the site title
-  slogan = "Notes on code, systems, and the craft of building things."   # Hero subtitle
+  heroTitle = "Dooz World"                              # Hero heading; empty falls back to the site title
+  slogan = "Figuring out how things actually work — and writing it down."   # Hero subtitle
   # welcome = "Welcome to my blog!"                     # Line shown above the home post list
   timeOfMonth = "January 2006"                          # Date format (month)
   timeOfDay = "January 2, 2006"                         # Date format (day)
@@ -108,11 +108,11 @@ enableEmoji = true                         # Enable :emoji: shorthand
   # Category order: listed names first, the rest appended automatically.
   # Names must match the directories under content/post.
   categoriesOrder = [
-    "人工智能",
-    "主题示例",
-    "写作指南",
-    "软件工程",
-    "旅行随笔",
+    "Artificial Intelligence",
+    "Theme Demos",
+    "Writing Guides",
+    "Software Engineering",
+    "Travel Notes",
   ]
 
   # Headings shown in the table of contents: "H1"~"H6" or 1~6.

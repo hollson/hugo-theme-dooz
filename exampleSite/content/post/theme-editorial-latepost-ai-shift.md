@@ -1,5 +1,6 @@
 ---
-title: "🎨 主题示例 - 晚点编辑风：AI 应用层的第一轮洗牌"
+title: "🎨 主题示例 - 晚点编辑风"
+subtitle: "AI 应用层的第一轮洗牌"
 slug: "editorial-latepost-ai-shift"
 date: 2026-11-19T10:00:00+08:00
 description: "主题示例（editorial-latepost 晚点编辑风）：一篇行业特稿，演示衬线正文、1.9 行高、01/02 分节、三线表与引语的排版。"
@@ -9,12 +10,14 @@ hide_toc: false
 enable_toc: true
 enable_toc_content: false
 author: "Hollson"
+hero_image: "/assets/hero-sky.webp"
 categories:
-- 主题示例
+- Theme Demos
 mdTheme: "editorial-latepost"
 series: "主题示例"
 archives:
 - 2026
+# 参考：https://markdown.com.cn/wechat/
 ---
 # 主题示例 - 晚点编辑风：AI 应用层的第一轮洗牌
 

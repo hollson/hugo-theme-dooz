@@ -1,5 +1,6 @@
 ---
-title: "🎨 主题示例 - 少数派编辑风：RSS 为什么又回来了"
+title: "🎨 主题示例 - 少数派编辑风"
+subtitle: "RSS 为什么又回来了"
 slug: "editorial-sspai-rss"
 date: 2026-11-18T10:00:00+08:00
 description: "主题示例（editorial-sspai 少数派编辑风）：一篇产品评论长文，用真实场景演示标题层级、数据表格、引用与提示框、图片、脚注的排版效果。"
@@ -9,12 +10,14 @@ hide_toc: false
 enable_toc: true
 enable_toc_content: false
 author: "Hollson"
+hero_image: "/assets/hero-sky.webp"
 categories:
-- 主题示例
+- Theme Demos
 mdTheme: "editorial-sspai"
 series: "主题示例"
 archives:
 - 2026
+# 参考：https://markdown.com.cn/wechat/
 ---
 # 主题示例 - 少数派编辑风：RSS 为什么又回来了
 

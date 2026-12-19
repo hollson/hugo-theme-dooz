@@ -1,5 +1,6 @@
 ---
-title: "🎨 主题示例 - Linear 技术风：消息队列积压排查与背压设计"
+title: "🎨 主题示例 - Linear 技术风"
+subtitle: "消息队列积压排查与背压设计"
 slug: "dev-linear-queue-backpressure"
 date: 2026-11-20T10:00:00+08:00
 description: "主题示例（dev-linear Linear 技术风）：一篇工程排查文档，演示流程图、指标表格、代码块、检查清单与重点提示框。"
@@ -9,14 +10,16 @@ hide_toc: false
 enable_toc: true
 enable_toc_content: false
 author: "Hollson"
+hero_image: "/assets/hero-sky.webp"
 categories:
-- 主题示例
+- Theme Demos
 mdTheme: "dev-linear"
 mdThemeNumbering: false
 series: "主题示例"
 libraries: ["mermaid"]
 archives:
 - 2026
+# 参考：https://markdown.com.cn/wechat/
 ---
 # 主题示例 - Linear 技术风：消息队列积压排查与背压设计
 

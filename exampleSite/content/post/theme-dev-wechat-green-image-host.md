@@ -1,5 +1,6 @@
 ---
-title: "🎨 主题示例 - 微信绿：三分钟给博客搭一个自用图床"
+title: "🎨 主题示例 - 微信绿"
+subtitle: "三分钟给博客搭一个自用图床"
 slug: "dev-wechat-green-image-host"
 date: 2026-11-14T09:00:00+08:00
 description: "主题示例（dev-wechat-green 微信绿）：一篇面向普通读者的实操教程，演示步骤列表、命令代码、成本表格与验收清单。"
@@ -9,12 +10,14 @@ hide_toc: false
 enable_toc: true
 enable_toc_content: false
 author: "Hollson"
+hero_image: "/assets/hero-sky.webp"
 categories:
-- 主题示例
+- Theme Demos
 mdTheme: "dev-wechat-green"
 series: "主题示例"
 archives:
 - 2026
+# 参考：https://markdown.com.cn/wechat/
 ---
 # 主题示例 - 微信绿：三分钟给博客搭一个自用图床
 
