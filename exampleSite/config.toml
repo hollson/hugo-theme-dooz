@@ -35,7 +35,7 @@ enableEmoji = true                         # Enable :emoji: shorthand
   favicon = "assets/favicon.ico"           # Site icon; falls back to assets/favicon.ico
   author = "Hollson"                       # Author name: author card, bylines
   email = "hello@example.com"              # Contact email
-  city = "Xi'an"                           # City shown on the author card
+  city = "New York"                        # City shown on the author card
   avatar = "assets/avatar.jpg"             # Author avatar
   aphorism = "Write code. Live life."   # One-liner on the author card
 
@@ -48,7 +48,7 @@ enableEmoji = true                         # Enable :emoji: shorthand
   logoFontWeight = 980                     # Font weight
   repo = "https://github.com/hollson/hugo-theme-dooz"   # Navbar repo button
 
-  # Color presets: default | purple | navy | terracotta | delta | rose
+  # Color presets: default | purple | navy | green | ocean | beacon | rose
   # Precedence: dooz.override.css > themeName > theme defaults.
   themeName = "default"
   # themeSlim = true      # Slim mode
@@ -86,7 +86,11 @@ enableEmoji = true                         # Enable :emoji: shorthand
   hero = "assets/hero.jpg"                             # Hero background image
   # Per-preset hero override; falls back to `hero` above when unset.
   heroByTheme.rose = "assets/hero-rose-castle.webp"     # options:  hero-rose-castle.webp
-  heroByTheme.delta = "assets/hero-delta.webp"          # delta preset artwork
+  heroByTheme.beacon = "assets/hero-beacon.webp"          # beacon preset artwork
+  heroByTheme.ocean = "assets/hero-ocean.webp"            # ocean preset artwork
+  heroByTheme.navy = "assets/hero-navy.webp"              # navy preset artwork
+  heroByTheme.green = "assets/hero-green.webp"            # green preset artwork
+  heroByTheme.purple = "assets/hero-purple.webp"          # purple preset artwork
   heroTitle = "Dooz World"                              # Hero heading; empty falls back to the site title
   slogan = "Figuring out how things actually work — and writing it down."   # Hero subtitle
   # welcome = "Welcome to my blog!"                     # Line shown above the home post list

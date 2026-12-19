@@ -236,6 +236,137 @@
 }
 
 /* ============================================================
+ * 檀几（themeName = "purple"）：紫檀案几与书斋
+ * Hero 用 assets/hero-purple.webp；木纹页脚、金线与印章都是纯 CSS。
+ * ============================================================ */
+:root[data-color-theme="purple"] {
+    --c-bg: #fbf8f6;
+    --c-surface-soft: rgba(255, 255, 255, 0.66);
+    --c-line: #f0e7ec;
+    --c-border: rgba(86, 10, 118, 0.10);
+    --c-border-faint: rgba(86, 10, 118, 0.06);
+}
+
+/* 页面底：暖白纸面，只给极淡的上下色温变化，不做纹理线条 */
+:root[data-color-theme="purple"] body {
+    background-image: linear-gradient(180deg, #fdfbf9 0%, #fbf7f4 46%, #faf5f1 100%);
+}
+
+/* Hero：暖木色压一层深紫，底部与纸白对齐 */
+:root[data-color-theme="purple"] #hero.hero-gradient::after {
+    background-image:
+        linear-gradient(180deg,
+            rgba(26, 6, 36, 0.42) 0%,
+            rgba(26, 6, 36, 0.16) 40%,
+            rgba(251, 248, 246, 0.05) 68%,
+            rgba(251, 248, 246, 0.32) 100%),
+        var(--hero-image, none);
+}
+
+:root[data-color-theme="purple"] .hero-gradient::before {
+    background: linear-gradient(180deg,
+        rgba(251, 248, 246, 0) 0%,
+        rgba(251, 248, 246, 0) 46%,
+        rgba(251, 248, 246, 0.08) 58%,
+        rgba(251, 248, 246, 0.22) 70%,
+        rgba(251, 248, 246, 0.45) 80%,
+        rgba(251, 248, 246, 0.70) 88%,
+        rgba(251, 248, 246, 0.90) 94%,
+        #fbf8f6 100%);
+}
+
+/* 卡片：白面 + 木色细边 + 顶部一条金线 */
+:root[data-color-theme="purple"] .card {
+    box-shadow:
+        inset 0 0 0 1px rgba(86, 10, 118, 0.10),
+        inset 0 1px 0 rgba(255, 209, 102, 0.55);
+}
+
+:root[data-color-theme="purple"] .card:hover {
+    box-shadow:
+        inset 0 0 0 1px rgba(86, 10, 118, 0.16),
+        inset 0 1px 0 rgba(255, 209, 102, 0.85),
+        0 12px 28px rgba(42, 10, 56, 0.10);
+    transform: translateY(-2px);
+}
+
+/* 分隔线：只留一条极细的金属线，不加装饰 */
+:root[data-color-theme="purple"] #container hr {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(90deg,
+        rgba(255, 209, 102, 0) 0%,
+        rgba(255, 209, 102, 0.45) 22%,
+        rgba(86, 10, 118, 0.16) 50%,
+        rgba(255, 209, 102, 0.45) 78%,
+        rgba(255, 209, 102, 0) 100%);
+}
+
+/* 引用块：金色竖条 + 向右渐隐，像案上压着的一页批注 */
+:root[data-color-theme="purple"] #container blockquote {
+    background: linear-gradient(90deg, rgba(255, 209, 102, 0.12) 0%, rgba(255, 209, 102, 0) 62%);
+    border-left: 2px solid rgba(255, 209, 102, 0.75);
+    border-radius: 0 4px 4px 0;
+}
+
+/* 页脚：紫檀木纹 + 底缘金线缓移 + 右下角一枚朱印方框 */
+:root[data-color-theme="purple"] .site-footer {
+    position: relative;
+    background-image:
+        repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.028) 0 1px, rgba(255, 255, 255, 0) 1px 7px),
+        linear-gradient(90deg, rgba(255, 209, 102, 0) 0%, rgba(255, 209, 102, 0.85) 50%, rgba(255, 209, 102, 0) 100%),
+        linear-gradient(180deg, #4a0866 0%, #2a0a38 100%);
+    background-size: 100% 100%, 180% 1px, 100% 100%;
+    background-position: 0 0, -40% 100%, 0 0;
+    background-repeat: repeat, no-repeat, no-repeat;
+    animation: purpleSheen 22s linear infinite;
+}
+
+@keyframes purpleSheen {
+    0%   { background-position: 0 0, -40% 100%, 0 0; }
+    50%  { background-position: 0 0, 60% 100%, 0 0; }
+    100% { background-position: 0 0, -40% 100%, 0 0; }
+}
+
+:root[data-color-theme="purple"] .site-footer::before {
+    content: "";
+    position: absolute;
+    right: 1.5rem;
+    bottom: 0.5rem;
+    width: 14px;
+    height: 14px;
+    border: 1px solid rgba(255, 209, 102, 0.6);
+    box-shadow: inset 0 0 0 1px rgba(255, 209, 102, 0.25);
+    transform: rotate(-2deg);
+    pointer-events: none;
+}
+
+/* 光标：金色落印定位框 */
+:root[data-color-theme="purple"] body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='6' y='6' width='12' height='12' fill='none' stroke='%23ffd166' stroke-width='1.3'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23ffd166'/%3E%3C/svg%3E") 12 12, auto;
+}
+
+:root[data-color-theme="purple"] a,
+:root[data-color-theme="purple"] button,
+:root[data-color-theme="purple"] summary,
+:root[data-color-theme="purple"] label[for],
+:root[data-color-theme="purple"] [role="button"] {
+    cursor: pointer;
+}
+
+/* 选区：淡金底 + 深紫字 */
+:root[data-color-theme="purple"] ::selection {
+    background: #fbe8bd;
+    color: #3a0a4e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-color-theme="purple"] .site-footer {
+        animation: none;
+    }
+}
+
+/* ============================================================
  * 深海（themeName = "ocean"）：海底氛围
  * Hero 用 assets/hero-ocean.webp（由 heroByTheme.ocean 注入），其余气泡、游鱼、光标
  * 仍是纯 CSS + 内联 SVG；动效克制，均提供 prefers-reduced-motion 降级。
@@ -246,6 +377,8 @@
     --c-line: #e2f0f5;
     --c-border: rgba(14, 116, 144, 0.10);
     --c-border-faint: rgba(14, 116, 144, 0.06);
+    /* 面板底色轻微透明；代码块自带不透明底色，不受影响 */
+    --c-surface: rgba(255, 255, 255, 0.85);
 }
 
 /* Hero：图片由 heroByTheme.ocean 提供（assets/hero-ocean.webp），
@@ -254,12 +387,6 @@
     background-image:
         linear-gradient(180deg, rgba(8, 48, 68, 0.16), rgba(8, 48, 68, 0.24)),
         var(--hero-image, none);
-}
-
-/* 正文区整体透明：与夜航同款，只给 #container 一个 opacity，
- * 内部所有子元素作为一个整体一起变透 */
-:root[data-color-theme="ocean"] #container {
-    opacity: 0.85;
 }
 
 /* 气泡：复用 rose-bubbles 的 6 个 span，换成浅青上浮 */
@@ -364,6 +491,187 @@
 }
 
 /* ============================================================
+ * 竹露（themeName = "green"）：竹林晨雾与露水
+ * Hero 用 assets/hero-green.webp；露珠与竹叶由 bamboo-deco 的 DOM 提供，
+ * 竹丝纸底纹、竹节分隔线、页脚竹影都是纯 CSS + 内联 SVG。
+ * ============================================================ */
+:root[data-color-theme="green"] {
+    --c-bg: #f7fbf8;
+    --c-surface-soft: rgba(255, 255, 255, 0.66);
+    --c-line: #e4f0e8;
+    --c-border: rgba(11, 93, 52, 0.10);
+    --c-border-faint: rgba(11, 93, 52, 0.06);
+}
+
+/* 页面底：极淡竖细纹，像竹丝宣纸 */
+:root[data-color-theme="green"] body {
+    background-image: repeating-linear-gradient(90deg,
+        rgba(11, 93, 52, 0.022) 0 1px,
+        rgba(11, 93, 52, 0) 1px 72px);
+}
+
+/* Hero：晨雾照片压一层深竹青到雾白的渐变，底部与页面底色同色收口 */
+:root[data-color-theme="green"] #hero.hero-gradient::after {
+    background-image:
+        linear-gradient(180deg,
+            rgba(5, 40, 24, 0.50) 0%,
+            rgba(5, 40, 24, 0.22) 42%,
+            rgba(247, 251, 248, 0.06) 68%,
+            rgba(247, 251, 248, 0.34) 100%),
+        var(--hero-image, none);
+}
+
+:root[data-color-theme="green"] .hero-gradient::before {
+    background: linear-gradient(180deg,
+        rgba(247, 251, 248, 0) 0%,
+        rgba(247, 251, 248, 0) 46%,
+        rgba(247, 251, 248, 0.08) 58%,
+        rgba(247, 251, 248, 0.22) 70%,
+        rgba(247, 251, 248, 0.45) 80%,
+        rgba(247, 251, 248, 0.70) 88%,
+        rgba(247, 251, 248, 0.90) 94%,
+        #f7fbf8 100%);
+}
+
+/* 露珠与竹叶：默认隐藏，仅 green 在 Hero 内显示 */
+.dooz-bamboo {
+    display: none;
+}
+
+:root[data-color-theme="green"] .dooz-bamboo {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+:root[data-color-theme="green"] .dooz-bamboo__dew {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(182, 242, 205, 0.55) 40%,
+        rgba(7, 193, 96, 0.20) 72%,
+        rgba(255, 255, 255, 0) 100%);
+    box-shadow: 0 0 8px rgba(182, 242, 205, 0.5), inset 0 -2px 3px rgba(7, 193, 96, 0.18);
+    opacity: 0.45;
+    animation: bambooDew 6s ease-in-out infinite;
+}
+
+:root[data-color-theme="green"] .dooz-bamboo__dew--b { left: 32%; top: 24%; width: 7px; height: 7px; animation-delay: 1.6s; animation-duration: 5.2s; }
+:root[data-color-theme="green"] .dooz-bamboo__dew--c { left: 58%; top: 46%; width: 12px; height: 12px; animation-delay: 3.1s; animation-duration: 7s; }
+:root[data-color-theme="green"] .dooz-bamboo__dew--d { left: 78%; top: 18%; width: 8px; height: 8px; animation-delay: 4.4s; animation-duration: 6.4s; }
+:root[data-color-theme="green"] .dooz-bamboo__dew:not([class*="--"]) { left: 14%; top: 34%; }
+
+@keyframes bambooDew {
+    0%, 100% { opacity: 0.26; transform: scale(0.92); }
+    46%      { opacity: 0.85; transform: scale(1.06); }
+}
+
+/* 竹叶：右下角一片，极慢摆动，变换原点压在叶柄处 */
+:root[data-color-theme="green"] .dooz-bamboo__leaf {
+    position: absolute;
+    right: -6px;
+    bottom: -14px;
+    width: 118px;
+    height: 186px;
+    color: rgba(11, 93, 52, 0.20);
+    transform-origin: 88% 92%;
+    animation: bambooLeaf 9s ease-in-out infinite alternate;
+}
+
+@keyframes bambooLeaf {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(-3.5deg); }
+}
+
+/* 分隔线做成竹节：1px 淡线 + 每 120px 一个节点 */
+:root[data-color-theme="green"] #container hr,
+:root[data-color-theme="green"] #container .post-content hr {
+    border: 0;
+    height: 6px;
+    margin: 2rem 0;
+    background-image:
+        radial-gradient(circle at 50% 50%, rgba(7, 193, 96, 0.55) 1.4px, transparent 1.8px),
+        linear-gradient(90deg,
+            rgba(11, 93, 52, 0) 0%,
+            rgba(11, 93, 52, 0.20) 12%,
+            rgba(11, 93, 52, 0.20) 88%,
+            rgba(11, 93, 52, 0) 100%);
+    background-size: 120px 6px, 100% 1px;
+    background-position: 0 50%, 0 50%;
+    background-repeat: repeat-x, no-repeat;
+}
+
+/* 引用块：极淡绿底 + 圆角，呼应竹青竖条 */
+:root[data-color-theme="green"] #container blockquote {
+    background: rgba(7, 193, 96, 0.045);
+    border-radius: 4px;
+}
+
+/* 卡片：悬停淡绿描边 */
+:root[data-color-theme="green"] .card:hover {
+    box-shadow: 0 10px 26px rgba(11, 93, 52, 0.08), 0 0 0 1px rgba(7, 193, 96, 0.28);
+}
+
+/* 页脚：顶部竹节线，底缘一排极淡竹影 */
+:root[data-color-theme="green"] .site-footer {
+    position: relative;
+    background-image:
+        radial-gradient(circle at 50% 50%, rgba(182, 242, 205, 0.55) 1.2px, transparent 1.6px),
+        linear-gradient(180deg, rgba(182, 242, 205, 0.20) 0, rgba(182, 242, 205, 0) 1px),
+        linear-gradient(180deg, #0a5630 0%, #084a29 100%);
+    background-size: 120px 6px, 100% 100%, 100% 100%;
+    background-position: top, top, center;
+    background-repeat: repeat-x, no-repeat, no-repeat;
+}
+
+:root[data-color-theme="green"] .site-footer::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 64px;
+    pointer-events: none;
+    opacity: 0.16;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='64' viewBox='0 0 160 64'%3E%3Cg fill='%23b6f2cd'%3E%3Crect x='22' y='0' width='5' height='64' rx='2.5'/%3E%3Crect x='78' y='10' width='4' height='54' rx='2'/%3E%3Crect x='126' y='4' width='6' height='60' rx='3'/%3E%3C/g%3E%3C/svg%3E") repeat-x bottom / 160px 64px;
+}
+
+/* 光标：露珠形，交互元素仍是手型 */
+:root[data-color-theme="green"] body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 4.5c3.4 4.3 5.4 7 5.4 9.4a5.4 5.4 0 0 1-10.8 0c0-2.4 2-5.1 5.4-9.4Z' fill='none' stroke='%2307c160' stroke-width='1.5'/%3E%3Ccircle cx='10.2' cy='13.4' r='1.5' fill='%23b6f2cd'/%3E%3C/svg%3E") 12 6, auto;
+}
+
+:root[data-color-theme="green"] a,
+:root[data-color-theme="green"] button,
+:root[data-color-theme="green"] summary,
+:root[data-color-theme="green"] label[for],
+:root[data-color-theme="green"] [role="button"] {
+    cursor: pointer;
+}
+
+/* 选区：淡竹青 */
+:root[data-color-theme="green"] ::selection {
+    background: #d8f5e4;
+    color: #0b3d24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-color-theme="green"] .dooz-bamboo__dew,
+    :root[data-color-theme="green"] .dooz-bamboo__leaf {
+        animation: none;
+    }
+    :root[data-color-theme="green"] .dooz-bamboo__dew {
+        opacity: 0.6;
+    }
+}
+
+/* ============================================================
  * 夜航（themeName = "navy"）：夜空、航线与航行灯
  * Hero 用 assets/hero-navy.webp（机翼 + 星轨）；航线由 navy-airway 的 SVG 输出，
  * 星点、页脚跑道灯、光标都是纯 CSS，不加载额外图片。
@@ -374,6 +682,8 @@
     --c-line: #dbe7f4;
     --c-border: rgba(30, 58, 95, 0.12);
     --c-border-faint: rgba(30, 58, 95, 0.07);
+    /* 面板底色轻微透明；代码块自带不透明底色，不受影响 */
+    --c-surface: rgba(255, 255, 255, 0.85);
 }
 
 /* 页头：底缘一条冷光边线，像仪表台边缘 */
@@ -509,12 +819,102 @@
     46%      { opacity: 0.12; }
 }
 
-/* 正文区整体透明：只给 #container 一个 opacity，
- * 内部所有子元素（正文、卡片、侧栏、图片）作为一个整体一起变透，
- * 不再逐个改背景色，避免层层叠加后发灰。
+/* 星点：整页随机分布的独立星点，各自不同周期与相位地闪烁。
+ * 层级压在正文之上（pointer-events:none，纯装饰），
+ * 用冷蓝白配色，浅蓝底和深色 Hero 上都看得见。
  */
-:root[data-color-theme="navy"] #container {
-    opacity: 0.85;
+.dooz-stars {
+    display: none;
+}
+
+:root[data-color-theme="navy"] .dooz-stars {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 18;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+:root[data-color-theme="navy"] .dooz-stars > span:not(.dooz-stars__meteor) {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        rgba(255, 255, 255, 1) 0%,
+        rgba(132, 182, 250, 0.98) 26%,
+        rgba(58, 116, 200, 0.62) 55%,
+        rgba(58, 116, 200, 0) 100%);
+    box-shadow: 0 0 10px rgba(96, 158, 240, 0.55);
+    filter: drop-shadow(0 0 4px rgba(110, 170, 245, 0.55));
+    opacity: calc(var(--star-max, 0.9) * 0.3);
+    animation: navyTwinkle 4s ease-in-out infinite;
+    will-change: opacity, transform;
+}
+
+/* 星芒：两颗十字细线穿星点，读起来是"闪"，不是"脏点" */
+:root[data-color-theme="navy"] .dooz-stars > span:not(.dooz-stars__meteor)::before,
+:root[data-color-theme="navy"] .dooz-stars > span:not(.dooz-stars__meteor)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: linear-gradient(90deg, rgba(150, 195, 255, 0), rgba(210, 230, 255, 0.95), rgba(150, 195, 255, 0));
+    transform: translate(-50%, -50%);
+}
+
+:root[data-color-theme="navy"] .dooz-stars > span:not(.dooz-stars__meteor)::before {
+    width: 220%;
+    min-width: 7px;
+    height: 1px;
+}
+
+:root[data-color-theme="navy"] .dooz-stars > span:not(.dooz-stars__meteor)::after {
+    width: 1px;
+    height: 220%;
+    min-height: 7px;
+    background: linear-gradient(180deg, rgba(150, 195, 255, 0), rgba(210, 230, 255, 0.95), rgba(150, 195, 255, 0));
+}
+
+
+/* 流星：位移直接动 left/top（top 只增不减，必然是自上而下），
+ * 条形倾角与位移向量同角（58°），所以是"沿自身方向"斜落，
+ * 不会出现线是斜的、运动却横着走或往上飘的错位。
+ */
+:root[data-color-theme="navy"] .dooz-stars__meteor {
+    position: absolute;
+    width: 200px;
+    height: 2.2px;
+    border-radius: 2px;
+    /* 头亮尾淡：头在左端（飞行方向） */
+    background: linear-gradient(90deg,
+        rgba(255, 255, 255, 1) 0%,
+        rgba(206, 230, 255, 0.7) 38%,
+        rgba(140, 190, 245, 0) 100%);
+    box-shadow: 0 0 10px rgba(150, 200, 255, 0.5);
+    filter: drop-shadow(0 0 3px rgba(160, 205, 255, 0.6));
+    left: var(--x, 70%);
+    top: var(--y, 0%);
+    transform: rotate(-58deg);
+    transform-origin: 0 50%;
+    opacity: 0;
+    /* 位置走 left/top，方向绝对确定：top 只会增大（向下） */
+    animation: navyMeteor 10s linear infinite;
+    will-change: left, top, opacity;
+}
+
+@keyframes navyMeteor {
+    0%   { opacity: 0; left: var(--x, 70%); top: var(--y, 0%); }
+    7%   { opacity: 0; }
+    11%  { opacity: 1; }
+    30%  { opacity: 0.85; }
+    42%  { opacity: 0; left: calc(var(--x, 70%) - 170px); top: calc(var(--y, 0%) + 272px); }
+    100% { opacity: 0; left: calc(var(--x, 70%) - 170px); top: calc(var(--y, 0%) + 272px); }
+}
+
+@keyframes navyTwinkle {
+    0%, 100% { opacity: calc(var(--star-max, 0.9) * 0.3); transform: scale(0.72); }
+    38%      { opacity: var(--star-max, 0.9); transform: scale(1); }
+    64%      { opacity: calc(var(--star-max, 0.9) * 0.45); transform: scale(0.85); }
 }
 
 /* 卡片：悬停时冷蓝描边 + 轻微上浮投影 */
@@ -558,6 +958,14 @@
     }
     :root[data-color-theme="navy"] .navy-node {
         opacity: 0.7;
+    }
+    /* 星点停止闪烁，保留一层静态星点；流星不出现 */
+    :root[data-color-theme="navy"] .dooz-stars > span:not(.dooz-stars__meteor) {
+        animation: none;
+        opacity: 0.35;
+    }
+    :root[data-color-theme="navy"] .dooz-stars__meteor {
+        display: none;
     }
 }
 
