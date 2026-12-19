@@ -13,15 +13,10 @@ featured: true
 author: "Hollson"
 hero_image: "/assets/blog4.jpg"
 weight: 12
-categories:
-- Writing Guides
-tags:
-- markdown
-archives:
-- 2026
-libraries:
-- mermaid
-- katex
+categories: ["Writing Guides"]
+tags: ["markdown"]
+archives: ["2026"]
+libraries: ["mermaid", "katex"]
 ---
 
 

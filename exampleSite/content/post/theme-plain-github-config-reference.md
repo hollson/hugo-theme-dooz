@@ -11,14 +11,11 @@ enable_toc: true
 enable_toc_content: false
 author: "Hollson"
 hero_image: "/assets/hero-sky.webp"
-categories:
-- Theme Demos
-tags:
-- Hugo
+categories: ["Theme Demos"]
+tags: ["Hugo"]
 mdTheme: "plain-github"
 series: "主题示例"
-archives:
-- 2026
+archives: ["2026"]
 # 参考：https://markdown.com.cn/wechat/
 ---
 

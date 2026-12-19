@@ -14,10 +14,8 @@ enable_toc_content: false
 author: "Hollson"
 featured: true
 pinned: true
-categories:
-- Writing Guides
-archives:
-- 2026
+categories: ["Writing Guides"]
+archives: ["2026"]
 ---
 
 > If you want a personal blog that looks good the moment it opens and stays comfortable for long-form writing — without messing with servers or databases — Hugo plus the Dooz theme is a light way to get there.
@@ -238,8 +236,7 @@ categories:
 tags:
 - Hugo
 - Blog
-archives:
-- 2026
+archives: ["2026"]
 ---
 ```
 

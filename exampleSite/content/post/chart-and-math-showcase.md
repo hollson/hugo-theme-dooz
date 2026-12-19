@@ -11,16 +11,11 @@ hide_toc: false
 enable_toc: true
 enable_toc_content: false
 author: "Hollson"
-libraries:
-- mermaid
-- katex
-categories:
-- Writing Guides
-tags:
-- markdown
+libraries: ["mermaid", "katex"]
+categories: ["Writing Guides"]
+tags: ["markdown"]
 series: "主题示例"
-archives:
-- 2026
+archives: ["2026"]
 ---
 
 # Mermaid and KaTeX Showcase: Chart Types and Math Typesetting

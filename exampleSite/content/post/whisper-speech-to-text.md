@@ -11,12 +11,9 @@ pinned: true
 featured: true
 hero_image: "/assets/blog2.jpg"
 cover_image: "/post/whisper-speech-to-text-cover.webp"
-categories:
-- Artificial Intelligence
-tags:
-- whisper
-archives:
-- 2026
+categories: ["Artificial Intelligence"]
+tags: ["whisper"]
+archives: ["2026"]
 ---
 
 ![Transcribing a voice message with Whisper](/post/whisper-speech-to-text-cover.webp)

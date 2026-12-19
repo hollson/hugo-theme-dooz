@@ -11,14 +11,11 @@ enable_toc: true
 enable_toc_content: false
 author: "Hollson"
 hero_image: "/assets/hero-sky.webp"
-categories:
-- Theme Demos
-tags:
-- Events
+categories: ["Theme Demos"]
+tags: ["Events"]
 mdTheme: "meetup-vibrant"
 series: "主题示例"
-archives:
-- 2026
+archives: ["2026"]
 # 参考：https://markdown.com.cn/wechat/
 ---
 # 主题示例 - 活力橙：2026 秋季前端工程化线下 Meetup

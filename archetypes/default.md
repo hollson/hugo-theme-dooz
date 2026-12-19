@@ -9,7 +9,7 @@ draft: true                          # 📢 设为 false 才会发布
 
 # ===== 二、分类归档（常用）=====
 tags: []                             # 标签，如 ["Hugo", "教程"]
-categories: []                       # 分类，如 ["技术"]
+categories: []                       # 一级分类，只填一个，如 ["技术"]（数组形式）
 
 # ===== 三、可选字段（按需取消注释）=====
 # author: "{{ .Site.Params.author | default "Mafool" }}"
@@ -27,4 +27,4 @@ categories: []                       # 分类，如 ["技术"]
 
 今天是{{ now.Format "2006-01-02" }}，欢迎开启新的博客。
 
-> 写作说明：把 `description`、`tags`、`categories` 填好，正文用 Markdown 写（段落之间空一行），预览用 `hugo server -D`，写完把 `draft` 改为 `false` 即可发布。需要流程图或数学公式时取消 front matter 里 `libraries` 的注释。
+> 写作说明：把 `description`、`tags`、`categories`（一级分类，只填一个）填好，正文用 Markdown 写（段落之间空一行），预览用 `hugo server -D`，写完把 `draft` 改为 `false` 即可发布。需要流程图或数学公式时取消 front matter 里 `libraries` 的注释。

@@ -11,12 +11,10 @@ enable_toc: true
 enable_toc_content: false
 author: "Hollson"
 hero_image: "/assets/hero-sky.webp"
-categories:
-- Theme Demos
+categories: ["Theme Demos"]
 mdTheme: "editorial-sspai"
 series: "主题示例"
-archives:
-- 2026
+archives: ["2026"]
 # 参考：https://markdown.com.cn/wechat/
 ---
 # 主题示例 - 少数派编辑风：RSS 为什么又回来了

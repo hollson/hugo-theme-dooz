@@ -15,15 +15,11 @@ cover_image: "/post/3dgs.jpg"
 cover_position: "right"
 hero_image: "/assets/blog.jpg"
 weight: 11
-libraries:
-- mermaid
-categories:
-- Artificial Intelligence
-tags:
-- 3DGS
+libraries: ["mermaid"]
+categories: ["Artificial Intelligence"]
+tags: ["3DGS"]
 pinned: false
-archives:
-- 2026
+archives: ["2026"]
 ---
 
 # 3D Gaussian Splatting: Turn Photos into 3D Scenes

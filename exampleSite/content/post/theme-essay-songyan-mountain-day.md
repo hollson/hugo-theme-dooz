@@ -11,14 +11,11 @@ enable_toc: true
 enable_toc_content: false
 author: "Hollson"
 hero_image: "/assets/hero-sky.webp"
-categories:
-- Theme Demos
-tags:
-- Essays
+categories: ["Theme Demos"]
+tags: ["Essays"]
 mdTheme: "essay-songyan"
 series: "主题示例"
-archives:
-- 2026
+archives: ["2026"]
 # 参考：https://markdown.com.cn/wechat/
 ---
 # 主题示例 - 宋言随笔：山中一日，旧书、字帖与雨

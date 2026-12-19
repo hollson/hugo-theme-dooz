@@ -7,7 +7,7 @@ keywords: ""                           # 搜索关键词，多个用逗号分隔
 date: {{ now.Format "2006-01-02T15:04:05Z07:00" }}
 draft: true                          # 📢 设为 false 才会发布
 tags: []                             # 标签，如 ["随笔", "效率"]
-categories: []                       # 分类，如 ["随手记"]
+categories: []                       # 一级分类，只填一个，如 ["技术"]（数组形式）
 
 # ===== 可选字段（按需取消注释）=====
 # cover_image: "/post/cover.jpg"      # 列表缩略图

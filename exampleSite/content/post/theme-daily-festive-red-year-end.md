@@ -11,15 +11,12 @@ hide_toc: false
 enable_toc: true
 enable_toc_content: false
 author: "Hollson"
-categories:
-- Theme Demos
-tags:
-- Events
+categories: ["Theme Demos"]
+tags: ["Events"]
 mdTheme: "daily-festive-red"
 series: "主题示例"
 # weight: 30
-archives:
-- 2026
+archives: ["2026"]
 # 参考：https://markdown.com.cn/wechat/
 ---
 # 主题示例 - 节庆红：年末更新计划与春节放假安排

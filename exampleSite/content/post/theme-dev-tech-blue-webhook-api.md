@@ -11,13 +11,11 @@ enable_toc: true
 enable_toc_content: false
 author: "Hollson"
 hero_image: "/assets/hero-sky.webp"
-categories:
-- Theme Demos
+categories: ["Theme Demos"]
 mdTheme: "dev-tech-blue"
 series: "主题示例"
 libraries: ["mermaid"]
-archives:
-- 2026
+archives: ["2026"]
 # 参考：https://markdown.com.cn/wechat/
 ---
 # 主题示例 - 极简科技蓝：Webhook 事件订阅 API v2 接入指南

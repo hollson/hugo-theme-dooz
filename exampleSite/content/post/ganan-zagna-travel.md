@@ -16,12 +16,9 @@ author: "Hollson"
 hero_image: "/post/zhagana.jpg"
 cover_image: "/post/zhagana.jpg"
 # cover_position: "right"
-categories:
-- Travel Notes
-tags:
-- Zhagana
-archives:
-- 2026
+categories: ["Travel Notes"]
+tags: ["Zhagana"]
+archives: ["2026"]
 ---
 
 2025 年 6 月 15 日，一大早我们乘旅游大巴从迭部县城出发，循着预设的路线逐光而行。车行盘山公路，山野褪去灰蒙，窗外景致层层铺开，青翠的灌木染绿山坳。抵达扎尕那游客中心后，我们及时搭乘景区交通车，奔赴俯瞰扎尕那全景的绝佳机位——**达日观景台**。

@@ -21,6 +21,9 @@
     {{ with .Params.hero_image }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
     <meta name="twitter:card" content="summary_large_image">
 
+    <!--Front matter 校验：categories 只允许一个一级分类-->
+    {{ partial "validate-front-matter" . }}
+
     <!--Head Common-->
     <link rel="shortcut icon" href="{{ .Site.Params.favicon | default "assets/favicon.ico" | relURL }}">
     {{ $logoFont := .Site.Params.logoFontFamily | default "\"Fraunces\", serif" }}

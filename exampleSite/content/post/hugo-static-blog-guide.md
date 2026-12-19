@@ -12,13 +12,10 @@ author: "Hollson"
 featured: true
 weight: 10
 hero_image: "/assets/blog3.jpg"
-categories:
-- Writing Guides
-tags:
-- Hugo
+categories: ["Writing Guides"]
+tags: ["Hugo"]
 pinned: false
-archives:
-- 2024
+archives: ["2024"]
 ---
 
 

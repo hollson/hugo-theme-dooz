@@ -11,14 +11,12 @@ enable_toc: true
 enable_toc_content: false
 author: "Hollson"
 hero_image: "/assets/hero-sky.webp"
-categories:
-- Theme Demos
+categories: ["Theme Demos"]
 mdTheme: "dev-linear"
 mdThemeNumbering: false
 series: "主题示例"
 libraries: ["mermaid"]
-archives:
-- 2026
+archives: ["2026"]
 # 参考：https://markdown.com.cn/wechat/
 ---
 # 主题示例 - Linear 技术风：消息队列积压排查与背压设计
