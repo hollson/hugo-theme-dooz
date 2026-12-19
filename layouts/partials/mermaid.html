@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!code) return;
         var container = document.createElement('div');
         container.className = 'mermaid';
-        container.textContent = code.textContent;
+        container.textContent = mermaidSource(code);
         block.replaceWith(container);
     });
 
@@ -28,6 +28,16 @@ document.addEventListener('DOMContentLoaded', function () {
         container.textContent = code.textContent;
         code.parentElement.replaceWith(container);
     });
+
+    // 兜底：若高亮仍带上行号列，取文本前先剔除，避免 mermaid 把行号当语法
+    function mermaidSource(code) {
+        var clone = code.cloneNode(true);
+        Array.prototype.forEach.call(
+            clone.querySelectorAll('[style*="user-select:none"], [style*="user-select: none"]'),
+            function (line) { line.remove(); }
+        );
+        return clone.textContent;
+    }
 
     var diagrams = Array.prototype.slice.call(document.querySelectorAll('.mermaid'));
     if (!diagrams.length) return;

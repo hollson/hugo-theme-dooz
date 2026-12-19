@@ -1,27 +1,42 @@
+{{- /* RSS：首页输出主栏目文章流，栏目页取全部下级文章，分类/标签页取该词条下的文章；条数由 [services.rss] limit 控制（-1 为不限）。 */ -}}
+{{- $pages := .Pages -}}
+{{- if .IsHome -}}
+  {{- $pages = where site.RegularPages "Section" "in" (site.MainSections | default (slice "post")) -}}
+{{- else if eq .Kind "section" -}}
+  {{- $pages = .RegularPagesRecursive -}}
+{{- end -}}
+{{- $limit := site.Config.Services.RSS.Limit -}}
+{{- if ge $limit 0 -}}{{- $pages = first $limit $pages -}}{{- end -}}
+{{- $lastBuild := time.Now -}}
+{{- with $pages -}}{{- $lastBuild = (index . 0).Date -}}{{- end -}}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>{{ if eq  .Title  .Site.Title }}{{ .Site.Title }}{{ else }}{{ with .Title }}{{.}} on {{ end }}{{ .Site.Title }}{{ end }}</title>
+    <title>{{ if eq .Title .Site.Title }}{{ .Site.Title }}{{ else }}{{ with .Title }}{{ . }} on {{ end }}{{ .Site.Title }}{{ end }}</title>
     <link>{{ .Permalink }}</link>
-    <description>Recent content {{ if ne  .Title  .Site.Title }}{{ with .Title }}in {{.}} {{ end }}{{ end }}on {{ .Site.Title }}</description>
+    <description>Recent content {{ if ne .Title .Site.Title }}{{ with .Title }}in {{ . }} {{ end }}{{ end }}on {{ .Site.Title }}</description>
     <generator>Hugo -- gohugo.io</generator>{{ with .Site.Language.Locale }}
-    <language>{{.}}</language>{{end}}
-    {{ with .Site.Params.email }}
-    <managingEditor>{{.}}{{ with $.Site.Params.author }} ({{.}}){{end}}</managingEditor>{{ end }}
-    {{ with .Site.Params.email }}
-    <webMaster>{{.}}{{ with $.Site.Params.author }} ({{.}}){{end}}</webMaster>{{ end }}{{ with .Site.Copyright }}
-    <copyright>{{.}}</copyright>{{end}}{{ if not .Date.IsZero }}
-    <lastBuildDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>{{ end }}
+    <language>{{ . }}</language>{{ end }}{{ with .Site.Params.email }}
+    <managingEditor>{{ . }}{{ with $.Site.Params.author }} ({{ . }}){{ end }}</managingEditor>{{ end }}{{ with .Site.Params.email }}
+    <webMaster>{{ . }}{{ with $.Site.Params.author }} ({{ . }}){{ end }}</webMaster>{{ end }}{{ with .Site.Copyright }}
+    <copyright>{{ . }}</copyright>{{ end }}
+    <lastBuildDate>{{ $lastBuild.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
     {{ with .OutputFormats.Get "RSS" }}
-        {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
+    {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
     {{ end }}
-    {{ range .Pages }}
+    {{ range $pages }}
+    {{- /* XML 1.0 不允许控制字符：清洗标题与摘要，避免个别内容把整份 feed 弄坏 */ -}}
+    {{- $ctrl := "[\x00-\x08\x0B\x0C\x0E-\x1F]" -}}
+    {{- $title := replaceRE $ctrl "" .Title -}}
+    {{- $desc := replaceRE $ctrl "" .Summary -}}
     <item>
-      <title>{{ .Title }}</title>
+      <title>{{ $title }}</title>
       <link>{{ .Permalink }}</link>
       <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
-      {{ with .Site.Params.email }}<author>{{.}}{{ with $.Site.Params.author }} ({{.}}){{end}}</author>{{ end }}
+      {{ with .Site.Params.email }}<author>{{ . }}{{ with $.Site.Params.author }} ({{ . }}){{ end }}</author>{{ end }}
       <guid>{{ .Permalink }}</guid>
-      <description>{{ .Summary | html }}</description>
+      {{ range .GetTerms "categories" }}<category>{{ .LinkTitle }}</category>{{ end }}
+      {{ range .GetTerms "tags" }}<category>{{ .LinkTitle }}</category>{{ end }}
+      <description>{{ $desc | html }}</description>
     </item>
     {{ end }}
   </channel>

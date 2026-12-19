@@ -3681,6 +3681,27 @@ article.post-list-item:hover {
     opacity: 0.85;
 }
 
+/* 侧栏作者卡：社交图标行（由 params.authorLinks 驱动，沿用原有 38px 品牌图标与内联间距） */
+#widget_author .author-social-list {
+    text-align: center;
+}
+
+#widget_author .author-social {
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 0;
+    transition: opacity 0.18s ease;
+}
+
+#widget_author .author-social:hover,
+#widget_author .author-social:focus-visible {
+    opacity: 0.82;
+}
+
+#widget_author .author-social svg {
+    color: var(--c-ink);
+}
+
 /* 侧栏「精选」底部的更多入口：纯文字，无分割线 */
 .widget-featured .widget-more {
     display: block;

@@ -1,7 +1,14 @@
 {{- $lang := .Type | default "text" -}}
 {{- $mdTheme := .Page.Params.mdTheme | default .Page.Site.Params.markdownTheme -}}
 {{- $opts := .Options -}}
-{{- if $mdTheme -}}
+{{- if eq $lang "mermaid" -}}
+{{- /* 图表源码不能带行号：mermaid 读取的是 code.textContent，行号前缀会让语法解析失败 */ -}}
+{{- if reflect.IsMap $opts -}}
+{{- $opts = merge $opts (dict "lineNos" false) -}}
+{{- else -}}
+{{- $opts = printf "%s lineNos=false" $opts -}}
+{{- end -}}
+{{- else if $mdTheme -}}
 {{- /* mdTheme 文章走浅色「微信代码主题」：输出 Chroma 类名、不显示行号 */ -}}
 {{- if reflect.IsMap $opts -}}
 {{- $opts = merge $opts (dict "noClasses" false "lineNos" false) -}}

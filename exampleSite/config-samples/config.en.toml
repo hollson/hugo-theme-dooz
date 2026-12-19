@@ -1,0 +1,287 @@
+# Dooz example config (English) — copy to your site root as config.toml (remove any config/ directory first); 
+# Chinese version: config.zh.toml.
+
+# ==============================================================
+# 1. Site basics (Hugo top-level)
+# ==============================================================
+baseURL = "https://example.com/"           # Site root, must start with a scheme and end with /
+title = "Dooz"                             # Site title: browser tab and hero heading
+theme = "hugo-theme-dooz"                  # Theme directory name under themes/
+locale = "en-US"                           # Language/region code (en-US / zh-CN) for dates and numbers
+defaultContentLanguage = "en"              # Default content language used by i18n (en / zh)
+hasCJKLanguage = false                     # Set true for Chinese/Japanese/Korean sites: affects word counts
+enableEmoji = true                         # Enable :emoji: shorthand
+
+# Pagination: posts per page
+[pagination]
+  pagerSize = 10
+
+# RSS: feed length, -1 means the whole site
+[services.rss]
+  limit = 30
+
+# Output formats: home must include JSON, the built-in search reads it
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+# ==============================================================
+# 2. Site params (everything the theme reads lives under [params])
+# ==============================================================
+[params]
+
+  # ------------------------------------------------------------
+  # 2.1 Icon and author
+  # ------------------------------------------------------------
+  favicon = "assets/favicon.ico"           # Site icon; falls back to assets/favicon.ico
+  author = "Hollson"                       # Author name: author card, bylines
+  email = "hello@example.com"              # Contact email
+  city = "Xi'an"                           # City shown on the author card
+  avatar = "assets/avatar.jpg"             # Author avatar
+  aphorism = "Write code. Live life."   # One-liner on the author card
+
+  # ------------------------------------------------------------
+  # 2.2 Logo (navbar + footer)
+  # ------------------------------------------------------------
+  logo = "assets/logo.png"                 # Image logo, takes precedence over logoText
+  logoText = "Dooz"                        # Text logo
+  logoFontFamily = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif'  # Font stack
+  logoFontWeight = 980                     # Font weight
+  repo = "https://github.com/hollson/hugo-theme-dooz"   # Navbar repo button
+
+  # Color presets: default | purple | navy | terracotta | delta | rose
+  # Precedence: dooz.override.css > themeName > theme defaults.
+  themeName = "default"
+  # themeSlim = true      # Slim mode
+  # Navbar theme switcher (color preset / slim mode). Off by default; the demo turns it on.
+  themeSwitcher = true
+
+  # ------------------------------------------------------------
+  # 2.3 Social links (leave empty or comment out to hide an entry)
+  # ------------------------------------------------------------
+  github = "https://github.com/hollson"                # GitHub
+  csdn = ""                                            # CSDN (CN platform)
+  cnblog = ""                                          # CNBlogs (CN platform)
+  wechat = ""                                          # WeChat QR image, e.g. assets/dooz_qr.png
+  # Author-card icons (sidebar). Independent of the footer lists.
+  # Recognized names: github, x (twitter), linkedin, mastodon, stackoverflow,
+  # devto, reddit, rss, mail (email), wechat, csdn, cnblog. Anything else
+  # renders a generic link icon; use `icon = "..."` to override the icon
+  # while keeping a friendly label.
+  authorLinks = [
+    { name = "GitHub",   url = "https://github.com/hollson" },
+    { name = "X",        url = "https://x.com/hollson" },
+    { name = "LinkedIn", url = "https://www.linkedin.com/in/hollson" },
+    { name = "RSS",      url = "/index.xml" },
+  ]
+
+  # ------------------------------------------------------------
+  # 2.4 Theme announcement (broadcast from the theme author, not your own notice)
+  # ------------------------------------------------------------
+  themeAnnouncement = true                # On by default; checked at most once per day, non-blocking
+  themeAnnouncementURL = "https://cdn.jsdelivr.net/gh/hollson/hugo-theme-dooz@master/announcement.json"
+
+  # ------------------------------------------------------------
+  # 2.5 Home hero and copy
+  # ------------------------------------------------------------
+  hero = "assets/hero.jpg"                             # Hero background image
+  # Per-preset hero override; falls back to `hero` above when unset.
+  heroByTheme.rose = "assets/hero-rose-castle.webp"     # options: hero-rose-sky.webp / hero-rose-castle.webp
+  heroByTheme.delta = "assets/hero-delta.webp"          # delta preset artwork
+  heroTitle = ""        # Hero heading; empty falls back to the site title
+  slogan = "Notes on code, systems, and the craft of building things."   # Hero subtitle
+  # welcome = "Welcome to my blog!"                     # Line shown above the home post list
+  timeOfMonth = "January 2006"                          # Date format (month)
+  timeOfDay = "January 2, 2006"                         # Date format (day)
+
+  # ------------------------------------------------------------
+  # 2.6 Feature switches
+  # ------------------------------------------------------------
+  # Sidebar position: left / right (default left); can be overridden per post
+  # sidebarPosition = "right"
+
+  # Sidebar widgets: featured / recent / categories / tags / archives / toc / related / recommended
+  sidebarHome = ["featured", "categories", "tags"]
+  sidebarArticle = ["toc", "related", "recommended", "categories", "tags"]
+  sidebarTags = ["categories", "archives"]
+  sidebarArchives = ["categories", "tags"]
+
+  # Category order: listed names first, the rest appended automatically.
+  # Names must match the directories under content/post.
+  categoriesOrder = [
+    "人工智能",
+    "主题示例",
+    "写作指南",
+    "软件工程",
+    "旅行随笔",
+  ]
+
+  # Headings shown in the table of contents: "H1"~"H6" or 1~6.
+  # ["H2","H3"] shows levels 2-3 only; listing only ["H3"] pulls its parents in.
+  tocLevels = ["H2","H3"]
+
+  # Related posts count (widget-related), default 10
+  # related_content_limit = 10
+
+  # Mermaid: enable globally, or per post via front matter libraries: ["mermaid"]
+  # mermaid = true
+  # mermaidTheme = "default"
+
+  # KaTeX math: enable globally, or per post via front matter math = true
+  # math = true
+
+  # ------------------------------------------------------------
+  # 2.7 Footer
+  # ------------------------------------------------------------
+  footerTagline = "Code is craft, notes are method."      # Footer tagline
+
+  # Copyright holder shown in the footer legal line; defaults to Mafool
+  copyright = "Dooz"
+
+  # ICP filing number for sites hosted in mainland China; leave empty to hide
+  icp = ""
+
+  # Build credit line (Markdown links allowed)
+  footerCredit = "Built with [Hugo](https://gohugo.io) and [Dooz](https://github.com/hollson/hugo-theme-dooz)"
+
+  # Footer social entries. Must be set explicitly; placeholders appear otherwise.
+  footerSocial = [
+    { name = "GitHub", url = "https://github.com/hollson" },
+    { name = "X", url = "https://x.com/hollson" },
+    { name = "LinkedIn", url = "https://www.linkedin.com/in/hollson" },
+  ]
+
+  # Footer link groups: each group has a title and an items array of name/url.
+  # Left unset, the footer shows link1/link2 placeholders.
+  footerGroups = [
+    { title = "Technical", items = [
+      { name = "GitHub", url = "https://github.com" },
+      { name = "Stack Overflow", url = "https://stackoverflow.com" },
+      { name = "Hacker News", url = "https://news.ycombinator.com" },
+      { name = "DEV", url = "https://dev.to" },
+    ]},
+    { title = "Community", items = [
+      { name = "Reddit", url = "https://www.reddit.com/r/golang/" },
+      { name = "Mastodon", url = "https://mastodon.social" },
+      { name = "Discord", url = "https://discord.com" },
+    ]},
+  ]
+
+  # ------------------------------------------------------------
+  # 2.8 SEO
+  # ------------------------------------------------------------
+  homeTitle = "A clean, elegant and flexible Hugo theme"          # Home browser title suffix
+  keywords = "Hugo, theme, blog, developer, static site"
+  description = "Dooz is a clean, elegant Hugo theme with built-in search, a code-block toolbar, table of contents and a responsive layout."
+
+  # ------------------------------------------------------------
+  # 2.9 Comments (Giscus or Waline; leave IDs empty until configured)
+  # ------------------------------------------------------------
+  [params.comments]
+    provider = "giscus"                     # none / giscus / waline
+
+    [params.comments.giscus]
+      repo = ""                             # e.g. "owner/repo", the repository must be public
+      repoId = ""                           # generated on giscus.app
+      category = "Comments"                 # GitHub Discussions category name
+      categoryId = ""                       # generated on giscus.app
+      mapping = "pathname"                  # pathname / url / title / og:title
+      strict = "0"                          # "1" matches the exact path only
+      reactionsEnabled = "1"                # show reaction bar
+      emitMetadata = "0"
+      inputPosition = "top"                 # top / bottom
+      theme = "preferred_color_scheme"      # light / dark / preferred_color_scheme
+      lang = "en"
+
+    # [params.comments.waline]
+    #   serverURL = ""                        # e.g. https://comments.example.com
+    #   lang = "en"                           # UI language
+    #   login = "disable"                     # disable allows anonymous comments
+
+  # ------------------------------------------------------------
+  # 2.10 Analytics (CN + global, both optional; localhost is skipped)
+  # Baidu Tongji and Google Analytics 4 are tracked separately, never merged.
+  # Both use cookies; add a consent banner where legally required.
+  # ------------------------------------------------------------
+  [params.analytics]
+    enable = true                           # Master switch; no request is sent without an ID
+    baidu_site_id = ""                      # Baidu Tongji site ID; empty disables it
+    google_measurement_id = ""              # GA4 Measurement ID, e.g. G-XXXXXXXXXX
+
+
+# ==============================================================
+# 3. Multilingual (optional)
+# --------------------------------------------------------------
+# Enable the structure below for multilingual sites and set
+# defaultContentLanguage to your primary language.
+# i18n/zh.toml and i18n/en.toml ship with the theme.
+# ==============================================================
+# [languages.en]
+#   title = "My English Site"
+#   languageName = "English"
+#   weight = 1
+# [languages.zh]
+#   title = "我的中文站"
+#   languageName = "Chinese"
+#   weight = 2
+
+
+# ==============================================================
+# 4. Permalinks and taxonomies
+# ==============================================================
+[permalinks]
+  post = "/post/:slug/"                    # Post URL pattern; override per post with `url`
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+  archive = "archives"
+
+
+# ==============================================================
+# 5. Markdown rendering (Goldmark)
+# ==============================================================
+[markup]
+  defaultMarkdownHandler = "goldmark"
+
+  [markup.goldmark.extensions]
+    definitionList = true
+    footnote = true
+    linkify = true
+    strikethrough = true
+    table = true
+    taskList = true
+    typographer = true
+
+    # Math delimiters (with KaTeX)
+    [markup.goldmark.extensions.passthrough]
+      enable = true
+      [markup.goldmark.extensions.passthrough.delimiters]
+        block = [['\[', '\]'], ['$$', '$$']]
+        inline = [['\(', '\)'], ['$', '$']]
+
+  [markup.goldmark.parser]
+    attribute = true                       # Heading attributes, e.g. ## Overview {data-icon="book"}
+    autoHeadingID = true                   # Auto heading anchors
+    autoHeadingIDType = "github"
+
+  [markup.goldmark.renderer]
+    hardWraps = true                       # Single newline renders as <br>
+    # The demo renders a little raw HTML from Markdown (<br/>, <img>); disable if unwanted
+    unsafe = true
+    xHTML = false
+
+  # Syntax highlighting
+  [markup.highlight]
+    codeFences = true
+    guessSyntax = true
+    lineNoStart = 1
+    lineNos = true
+    lineNumbersInTable = true
+    style = "dracula"
+    tabWidth = 4
+
+  # Table of contents (the theme controls visible depth via params.tocLevels)
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+    ordered = false
