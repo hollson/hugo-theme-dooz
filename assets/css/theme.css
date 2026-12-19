@@ -1,6 +1,6 @@
 /* ============================================================
  * theme.css — 配色与视觉层
- * 前面定义颜色变量与颜色替换；末尾“淡雅视觉层”统一页面表面与正文排版
+ * 配色皮肤（rose / delta）的装饰细节在 presets.css
  * 基础变量位于 @layer dooz-theme；dooz.override.css 为无层最终覆盖。
  * 改主题默认色只改下面 :root；站点定制请写 dooz.override.css。
  * ============================================================ */
@@ -50,13 +50,6 @@
         --site-footer-hover: #7dd3c7;
     }
 }
-
-/* 页面底色 */
-body,
-body.has-background-light {
-    background-color: var(--c-bg);
-}
-
 /* 链接 */
 a {
     color: var(--c-accent);
@@ -252,7 +245,7 @@ pre code {
 
 
 /* ============================================================
- * 动效层（阶段 4）
+ * 动效层
  * 只加过渡与 hover 反馈，不改尺寸、位置、颜色值
  * ============================================================ */
 
@@ -1126,18 +1119,7 @@ a {
 /* 标签胶囊 */
 .bar_tag {
     transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-}
-
-/* 文章列表项：hover 时轻微底色提亮，不做位移 */
-article.media {
-    border-radius: 4px;
-    transition: background-color 0.18s ease;
-}
-article.media:hover {
-    background-color: #fcfcfa;
-}
-
-/* 侧栏小部件：hover 时阴影极轻加深 */
+}/* 侧栏小部件：hover 时阴影极轻加深 */
 .box {
     transition: box-shadow 0.18s ease;
 }
@@ -1164,7 +1146,7 @@ article.media:hover {
 }
 
 /* ============================================================
- * 正文排版（阶段 5a）
+ * 正文排版
  * 只调行高与标题间距，不改字号、列宽、页面结构
  * ============================================================ */
 
@@ -1173,27 +1155,13 @@ article.media:hover {
 .content blockquote,
 .content figcaption {
     line-height: 1.85;
-}
-
-/* 二级标题：下边框分隔，拉开上方留白 */
-.content h2 {
-    margin-top: 2.6rem;
-    padding-bottom: 0.35rem;
-    border-bottom: 1px solid var(--c-line);
-}
-
-/* 三级标题：略小留白，不加线 */
-.content h3 {
-    margin-top: 1.9rem;
-}
-
-/* 段落之间保持呼吸感 */
+}/* 段落之间保持呼吸感 */
 .content p + p {
     margin-top: 1.1rem;
 }
 
 /* ============================================================
- * Hero 区（阶段 5b-1：只加遮罩，不动版式）
+ * Hero 区：遮罩
  * 让标题在图片上更清晰，高度与布局保持原样
  * ============================================================ */
 
@@ -1326,7 +1294,7 @@ article.media:hover {
 }
 
 /* ============================================================
- * 字体（阶段 6a）：停用远程 Open Sans，改用系统字体栈
+ * 字体：系统字体栈
  * ============================================================ */
 html,
 body {
@@ -1342,21 +1310,11 @@ body {
 }
 
 /* ============================================================
- * 正文图片（阶段 6b）：限宽、不撑破版心
+ * 正文图片：限宽、不撑破版心
  * ============================================================ */
 .content img {
     max-width: 100%;
     height: auto;
-}
-
-/* ============================================================
- * 页脚（阶段 5c：深色底 + 浅色文字）
- * ============================================================ */
-.footer {
-    background-color: var(--site-footer-bg, #16211f);
-    color: var(--site-footer-text, #b6c0bd);
-    padding: 2.8rem 1.5rem 2.2rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .footer .content,
@@ -1393,7 +1351,7 @@ body {
 }
 
 /* ============================================================
- * 侧栏搜索（阶段 6d）
+ * 侧栏搜索
  * ============================================================ */
 .search {
     position: relative;
@@ -1482,7 +1440,7 @@ body {
 }
 
 /* ============================================================
- * 顶部导航搜索（阶段 6e）
+ * 顶部导航搜索
  * ============================================================ */
 .nav-search {
     padding: 0.25rem 0.75rem;
@@ -1713,87 +1671,12 @@ body {
 }
 
 /* ============================================================
- * 代码块复制按钮
- * ============================================================ */
-.code-wrap {
-    position: relative;
-}
-
-.copy-code {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    color: rgba(248, 248, 242, 0.55);
-    background-color: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 4px;
-    cursor: pointer;
-    opacity: 0.7;
-    transition: opacity 0.18s ease, background-color 0.18s ease, color 0.18s ease;
-}
-
-.copy-code:hover {
-    color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.18);
-    opacity: 1;
-}
-
-.copy-code.is-copied {
-    color: #7dd3c7;
-    border-color: rgba(125, 211, 199, 0.5);
-    opacity: 1;
-}
-
-.copy-code:focus-visible {
-    outline: 2px solid #7dd3c7;
-    outline-offset: 1px;
-}
-
-/* 长代码限高与展开 */
-.code-wrap.is-collapsed .highlight {
-    /* 约 20 行：折叠阈值同为 20 行，超出即出现展开按钮 */
-    max-height: 400px;
-    overflow: auto;
-}
-
-.code-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 34px;
-    padding: 0;
-    font-size: 0.78rem;
-    color: #b9c0cb;
-    background-color: #21222c;
-    border: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 0 0 4px 4px;
-    cursor: pointer;
-    transition: color 0.18s ease, background-color 0.18s ease;
-}
-
-.code-toggle:hover {
-    color: #ffffff;
-    background-color: #2b2d3a;
-}
-
-.code-toggle:focus-visible {
-    outline: 2px solid #7dd3c7;
-    outline-offset: -2px;
-}
-
-/* ============================================================
  * 页脚（品牌 + 本站 + 技术社区 + 订阅与数据 + 底栏）
  * ============================================================ */
 .footer {
+    background-color: var(--site-footer-bg, #16211f);
+    color: var(--site-footer-text, #b6c0bd);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
     padding: 3rem 0 1.6rem;
     background-image: var(--site-footer-bg-image, linear-gradient(180deg, #182422 0%, #141e1c 100%));
 }
@@ -1921,13 +1804,6 @@ body {
 .footer-col a:hover {
     color: var(--site-footer-hover, #7dd3c7);
     border-bottom-color: currentColor;
-}
-
-.footer-note {
-    margin: 0 0 1.1rem;
-    font-size: 0.85rem;
-    line-height: 1.7;
-    color: var(--site-footer-muted, #8b9b98);
 }
 
 .footer-subscribe {
@@ -2297,13 +2173,6 @@ body {
     animation: tag-grow 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
     animation-delay: calc(var(--i, 0) * 45ms + 120ms);
 }
-
-.tag-card:hover {
-    border-color: var(--c-accent, #0f766e);
-    transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(15, 118, 110, 0.1);
-}
-
 .tag-card:hover .tag-card-name {
     color: var(--c-accent, #0f766e);
 }
@@ -2354,13 +2223,6 @@ body {
     background-color: rgba(15, 118, 110, 0.08);
     border-radius: 999px;
 }
-
-.tag-pill.is-quiet {
-    color: #6b7875;
-    background-color: #fbfbfa;
-    border-color: #eeece8;
-}
-
 .tag-pill.is-quiet .tag-pill-count {
     color: #8b9794;
     background-color: rgba(28, 39, 36, 0.05);
@@ -2445,20 +2307,6 @@ body {
     }
 }
 
-/* ============================================================
- * 归档页：竖向时间轴
- * ============================================================ */
-.content .term-title {
-    margin: 0 0 0.2rem;
-    line-height: 1.3;
-}
-
-.term-count {
-    margin: 0 0 0.2rem;
-    font-size: 0.82rem;
-    color: #8b9794;
-}
-
 /* 列表页头部：分类 / 标签 / 精选共用（左名称、右篇数字数，单行） */
 .list-intro {
     display: flex;
@@ -2535,12 +2383,6 @@ body {
     text-transform: none;
     color: inherit;
     opacity: 1;
-}
-
-.list-intro .list-intro-sep {
-    margin: 0 0.3rem;
-    font-weight: 400;
-    color: var(--c-meta);
 }
 
 .list-intro .list-intro-stats {
@@ -4621,19 +4463,6 @@ article.post-list-item:hover {
 #sidebar .widget-tags .card-content .tag a:focus-visible {
     color: var(--c-accent-warm) !important;
 }
-
-/* 侧栏模块标题统一为 1em；标签云文字保持现有辅助字号 */
-#sidebar .widget-featured .title.is-6,
-#sidebar .widget-recent .title.is-6,
-#sidebar .widget-related .title.is-6,
-#sidebar .widget-recommended .title.is-6,
-#sidebar .widget-category .title.is-6,
-#sidebar .widget-archives .title.is-6,
-#sidebar .widget-tags .title.is-6,
-#sidebar .toc-widget .title.is-6 {
-    font-size: 1em;
-}
-
 /* 侧栏文章标题与分类/归档名称改为 1em；日期、作者、篇数和标签维持辅助字号 */
 #sidebar .widget-featured .media-content .content > a,
 #sidebar .widget-recent .media-content .content > a,
@@ -4709,646 +4538,6 @@ article.post-list-item:hover {
         animation: none;
     }
 }
-
-/* ============================================================
- * 玫瑰配色（themeName = "rose"）的可爱细节
- * 只作用于 :root[data-color-theme="rose"]，其它配色保持原样：
- * 粉白信纸底、圆角卡片、模块标题的小圆点、粉色标签与悬停底色
- * ============================================================ */
-:root[data-color-theme="rose"] {
-    --c-bg: #fff7fa;
-    --c-surface-soft: rgba(255, 255, 255, 0.62);
-    --c-line: #fbe3ea;
-    --c-border: rgba(190, 24, 93, 0.10);
-    --c-border-faint: rgba(190, 24, 93, 0.06);
-}
-
-/* 页面底：极淡的粉色圆点，像信纸 */
-:root[data-color-theme="rose"] body {
-    background-image: radial-gradient(rgba(168, 73, 106, 0.045) 1.2px, transparent 1.3px);
-    background-size: 18px 18px;
-    background-repeat: repeat;
-}
-
-/* Hero 收口跟着页面底色走，避免出现蓝白条带 */
-:root[data-color-theme="rose"] .hero-gradient::before {
-    background: linear-gradient(180deg,
-        rgba(255, 247, 250, 0) 0%,
-        rgba(255, 247, 250, 0) 46%,
-        rgba(255, 247, 250, 0.06) 56%,
-        rgba(255, 247, 250, 0.16) 68%,
-        rgba(255, 247, 250, 0.34) 78%,
-        rgba(255, 247, 250, 0.58) 87%,
-        rgba(255, 247, 250, 0.82) 94%,
-        var(--c-bg) 100%);
-}
-
-:root[data-color-theme="rose"] .site-header:has(#hero)::after {
-    background: linear-gradient(180deg,
-        var(--c-bg) 0%,
-        rgba(255, 247, 250, 0.55) 45%,
-        rgba(255, 247, 250, 0) 100%);
-}
-
-/* 插画的主体在上半部：宽屏 cover 时背景取上部，避免城堡被裁掉 */
-:root[data-color-theme="rose"] .hero-gradient::after {
-    background-position: center 22%;
-}
-
-/* 插画 hero 色彩偏亮，标题加一层淡描边阴影保证白字可读 */
-:root[data-color-theme="rose"] #hero_title,
-:root[data-color-theme="rose"] #hero_subtitle {
-    text-shadow: 0 2px 12px rgba(94, 32, 54, 0.45), 0 1px 2px rgba(94, 32, 54, 0.28);
-}
-
-/* 卡片：圆角更柔，描边与投影都是粉的 */
-:root[data-color-theme="rose"] .card {
-    border: 1px solid rgba(168, 73, 106, 0.08);
-    border-radius: 14px;
-    box-shadow: 0 1px 2px rgba(168, 73, 106, 0.04);
-}
-
-:root[data-color-theme="rose"] .card:hover {
-    box-shadow: 0 6px 16px rgba(168, 73, 106, 0.07);
-}
-
-/* 模块标题前的小圆点 */
-:root[data-color-theme="rose"] .card-content > .title.is-6::before {
-    content: "";
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    margin-right: 0.45rem;
-    vertical-align: 0.12em;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #d69aae, #a8496a);
-}
-
-/* 侧栏标签胶囊：粉边、粉字、悬停加深 */
-:root[data-color-theme="rose"] .tag.sidebar-tag {
-    border: 1px solid rgba(168, 73, 106, 0.13);
-    background-color: #fbf3f6;
-    color: #9d174d;
-}
-
-:root[data-color-theme="rose"] .tag.sidebar-tag:hover {
-    border-color: rgba(168, 73, 106, 0.26);
-    background-color: #f6e6ec;
-}
-
-/* 文章列表项悬停：淡粉底，不做位移 */
-:root[data-color-theme="rose"] article.media:hover {
-    background-color: #fbf4f7;
-}
-
-/* 背景气泡：只在玫瑰配色下出现。
-   浮在正文、页头、导航之上（header 11 / nav 12），
-   但仍低于搜索面板（20）与演示面板（60），不抢交互层；
-   负 z-index 会被 Bulma 给 html 的白底挡住，所以用正向层级 */
-.dooz-bubbles {
-    display: none;
-}
-
-:root[data-color-theme="rose"] .dooz-bubbles {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 15;
-    overflow: hidden;
-    pointer-events: none;
-    /* 底部淡出，长文页不至于满屏都是球 */
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, rgba(0, 0, 0, 0.35) 88%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 0%, #000 62%, rgba(0, 0, 0, 0.35) 88%, transparent 100%);
-}
-
-:root[data-color-theme="rose"] .dooz-bubbles span {
-    position: absolute;
-    bottom: -18vmax;
-    border-radius: 50%;
-    background: radial-gradient(circle at 32% 28%,
-        rgba(255, 255, 255, 0.86) 0%,
-        rgba(246, 213, 224, 0.42) 34%,
-        rgba(201, 123, 147, 0.26) 62%,
-        rgba(168, 73, 106, 0.08) 100%);
-    box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.6), 0 8px 28px rgba(219, 39, 119, 0.07);
-    opacity: 0;
-    animation: doozBubbleRise 28s linear infinite;
-    will-change: transform, opacity;
-}
-
-:root[data-color-theme="rose"] .dooz-bubbles span:nth-child(1) {
-    left: 6%;
-    width: 7vmax;
-    height: 7vmax;
-    animation-duration: 30s;
-    animation-delay: -21s;
-    --drift: 3vmax;
-}
-
-:root[data-color-theme="rose"] .dooz-bubbles span:nth-child(2) {
-    left: 22%;
-    width: 4.2vmax;
-    height: 4.2vmax;
-    animation-duration: 24s;
-    animation-delay: -6s;
-    --drift: -2vmax;
-}
-
-:root[data-color-theme="rose"] .dooz-bubbles span:nth-child(3) {
-    left: 40%;
-    width: 10vmax;
-    height: 10vmax;
-    animation-duration: 36s;
-    animation-delay: -13s;
-    --drift: 4vmax;
-}
-
-:root[data-color-theme="rose"] .dooz-bubbles span:nth-child(4) {
-    left: 58%;
-    width: 5.4vmax;
-    height: 5.4vmax;
-    animation-duration: 26s;
-    animation-delay: -3s;
-    --drift: -3vmax;
-}
-
-:root[data-color-theme="rose"] .dooz-bubbles span:nth-child(5) {
-    left: 76%;
-    width: 8vmax;
-    height: 8vmax;
-    animation-duration: 32s;
-    animation-delay: -17s;
-    --drift: 2.5vmax;
-}
-
-:root[data-color-theme="rose"] .dooz-bubbles span:nth-child(6) {
-    left: 90%;
-    width: 3.4vmax;
-    height: 3.4vmax;
-    animation-duration: 22s;
-    animation-delay: -9s;
-    --drift: -1.5vmax;
-}
-
-@keyframes doozBubbleRise {
-    0% {
-        transform: translate3d(0, 0, 0) scale(0.9);
-        opacity: 0;
-    }
-    12% {
-        opacity: 0.8;
-    }
-    68% {
-        opacity: 0.48;
-    }
-    100% {
-        transform: translate3d(var(--drift, 2vmax), -125vh, 0) scale(1.08);
-        opacity: 0;
-    }
-}
-
-/* 光标：一颗小粉心；输入框的插入符也换成粉色 */
-:root[data-color-theme="rose"] body {
-    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M12 20.4C9.9 18.8 4 14.5 4 10.3a4.4 4.4 0 0 1 8-2.4 4.4 4.4 0 0 1 8 2.4c0 4.2-5.9 8.5-8 10.1z' fill='%23a8496a' stroke='%23ffffff' stroke-width='1.8' stroke-linejoin='round'/></svg>") 12 12, auto;
-}
-
-:root[data-color-theme="rose"] .navbar-item,
-:root[data-color-theme="rose"] .navbar-link,
-:root[data-color-theme="rose"] a,
-:root[data-color-theme="rose"] button,
-:root[data-color-theme="rose"] summary,
-:root[data-color-theme="rose"] .demo-theme-trigger {
-    cursor: pointer;
-}
-
-:root[data-color-theme="rose"] input,
-:root[data-color-theme="rose"] textarea {
-    caret-color: #a8496a;
-}
-
-/* 减少动态效果时，气泡静止淡出，不做位移动画 */
-@media (prefers-reduced-motion: reduce) {
-    :root[data-color-theme="rose"] .dooz-bubbles span {
-        animation: none;
-        opacity: 0.35;
-        bottom: 10vh;
-    }
-}
-
-/* 选中文字也换成粉色 */
-:root[data-color-theme="rose"] ::selection {
-    background: #f7dde6;
-    color: #7d2c47;
-}
-
-/* ============================================================
- * 三角洲（delta）：战术夜色装饰
- * 只在 data-color-theme="delta" 下生效，不改其它配色的观感。
- * ============================================================ */
-
-/* 页面底色铺一层战术网格：正文与卡片仍是白底，网格只在页边留白露出 */
-:root[data-color-theme="delta"] body,
-:root[data-color-theme="delta"] body.has-background-light {
-    background-image:
-        linear-gradient(180deg, rgba(28, 43, 35, 0.07) 0%, rgba(28, 43, 35, 0) 440px),
-        repeating-linear-gradient(0deg, rgba(31, 46, 37, 0.05) 0 1px, transparent 1px 44px),
-        repeating-linear-gradient(90deg, rgba(31, 46, 37, 0.05) 0 1px, transparent 1px 44px);
-    background-attachment: fixed;
-}
-
-/* 页头压一条信号绿：像装备上的识别条 */
-:root[data-color-theme="delta"] .site-header {
-    border-top: 3px solid #c6f06a;
-}
-
-/* Hero 图叠一层极淡扫描线与顶部信号光，做出战术屏的质感；
-   底部渐隐仍交给 .hero-gradient 原有的 mask，不外扩 */
-:root[data-color-theme="delta"] .hero-gradient::after {
-    background-image:
-        repeating-linear-gradient(0deg, rgba(10, 18, 13, 0.16) 0 1px, transparent 1px 4px),
-        radial-gradient(120% 90% at 50% 0%, rgba(198, 240, 106, 0.12), transparent 60%),
-        var(--hero-image, none);
-}
-
-/* 选中文字用信号绿 */
-:root[data-color-theme="delta"] ::selection {
-    background: #dcf6ae;
-    color: #1f2d1a;
-}
-
-:root[data-color-theme="delta"] input,
-:root[data-color-theme="delta"] textarea {
-    caret-color: #3f6b2c;
-}
-
-/* ============================================================
- * 三角洲（delta）：战术 HUD 装饰层
- * Hero 内的四角括号/刻度/准星/雷达/扫描带，以及页面级 rail 与罗盘。
- * 全部 pointer-events:none，只在 delta 配色下出现。
- * ============================================================ */
-
-.hero-hud,
-.page-hud {
-    display: none;
-}
-
-:root[data-color-theme="delta"] .hero-hud {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    color: rgba(198, 240, 106, 0.62);
-}
-
-/* 四角括号：框住 Hero 区域（上沿避开导航），像取景框 */
-.hero-hud-corner {
-    position: absolute;
-    width: 34px;
-    height: 34px;
-    border: 0 solid currentColor;
-    opacity: 0.75;
-}
-
-.hero-hud-corner.is-tl {
-    top: 78px;
-    left: 14px;
-    border-width: 2px 0 0 2px;
-}
-
-.hero-hud-corner.is-tr {
-    top: 78px;
-    right: 14px;
-    border-width: 2px 2px 0 0;
-}
-
-.hero-hud-corner.is-bl {
-    bottom: 14px;
-    left: 14px;
-    border-width: 0 0 2px 2px;
-}
-
-.hero-hud-corner.is-br {
-    bottom: 14px;
-    right: 14px;
-    border-width: 0 2px 2px 0;
-}
-
-/* 上/下刻度尺 */
-.hero-hud-ticks {
-    position: absolute;
-    left: 60px;
-    right: 60px;
-    height: 8px;
-    opacity: 0.5;
-    background-image:
-        repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 24px);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-
-.hero-hud-ticks.is-top {
-    top: 74px;
-}
-
-.hero-hud-ticks.is-bottom {
-    bottom: 30px;
-    height: 6px;
-    background-image: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 12px);
-}
-
-/* 准星：圆环 + 十字 + 四向短刻 */
-.hero-hud-reticle {
-    position: absolute;
-    top: 31%;
-    right: 11%;
-    width: 132px;
-    height: 132px;
-    border: 1px solid currentColor;
-    border-radius: 50%;
-    opacity: 0.55;
-}
-
-.hero-hud-reticle::before,
-.hero-hud-reticle::after {
-    content: "";
-    position: absolute;
-    background: currentColor;
-}
-
-.hero-hud-reticle::before {
-    top: 50%;
-    left: -16px;
-    right: -16px;
-    height: 1px;
-    transform: translateY(-0.5px);
-}
-
-.hero-hud-reticle::after {
-    left: 50%;
-    top: -16px;
-    bottom: -16px;
-    width: 1px;
-    transform: translateX(-0.5px);
-}
-
-/* 目标标记：菱形 + 中心点 + 呼吸 */
-.hero-hud-marker {
-    position: absolute;
-    top: 28%;
-    left: 7%;
-    width: 30px;
-    height: 30px;
-    border: 1px solid currentColor;
-    transform: rotate(45deg);
-    opacity: 0.6;
-    animation: hudMarkerPulse 3.4s ease-in-out infinite;
-}
-
-.hero-hud-marker::after {
-    content: "";
-    position: absolute;
-    inset: 11px;
-    background: currentColor;
-}
-
-@keyframes hudMarkerPulse {
-    0%, 100% { opacity: 0.3; transform: rotate(45deg) scale(0.92); }
-    50% { opacity: 0.7; transform: rotate(45deg) scale(1.06); }
-}
-
-/* 雷达：虚线圈 + 旋转扫描扇 */
-.hero-hud-radar {
-    position: absolute;
-    left: 6%;
-    bottom: 12%;
-    width: 168px;
-    height: 168px;
-    border: 1px dashed currentColor;
-    border-radius: 50%;
-    opacity: 0.45;
-    overflow: hidden;
-}
-
-.hero-hud-radar::before {
-    content: "";
-    position: absolute;
-    inset: 26px;
-    border: 1px solid currentColor;
-    border-radius: 50%;
-    opacity: 0.6;
-}
-
-.hero-hud-radar::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: conic-gradient(from 0deg,
-        rgba(198, 240, 106, 0.42) 0deg,
-        rgba(198, 240, 106, 0.12) 26deg,
-        transparent 60deg,
-        transparent 360deg);
-    animation: hudRadarSpin 4.2s linear infinite;
-}
-
-@keyframes hudRadarSpin {
-    to { transform: rotate(360deg); }
-}
-
-
-
-/* 扫描光带：在 hero 内上下缓慢扫过 */
-.hero-hud-scan {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 74px;
-    height: 170px;
-    background: linear-gradient(180deg,
-        rgba(198, 240, 106, 0) 0%,
-        rgba(198, 240, 106, 0.14) 46%,
-        rgba(198, 240, 106, 0.2) 52%,
-        rgba(198, 240, 106, 0.12) 60%,
-        rgba(198, 240, 106, 0) 100%);
-    opacity: 0.7;
-    animation: hudSweep 9s ease-in-out infinite alternate;
-    will-change: transform;
-}
-
-@keyframes hudSweep {
-    from { transform: translateY(0); }
-    to { transform: translateY(240px); }
-}
-
-/* ---------- 页面级 HUD ---------- */
-
-:root[data-color-theme="delta"] .page-hud {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 15;
-    overflow: hidden;
-    pointer-events: none;
-    color: rgba(198, 240, 106, 0.5);
-}
-
-/* 左右竖刻度：像装备侧面的标尺 */
-.page-hud-rail {
-    position: absolute;
-    top: 130px;
-    bottom: 110px;
-    width: 9px;
-    opacity: 0.35;
-    background-image:
-        repeating-linear-gradient(180deg, currentColor 0 1px, transparent 1px 32px),
-        repeating-linear-gradient(180deg, currentColor 0 1px, transparent 1px 160px);
-    background-size: 5px 100%, 9px 100%;
-    background-repeat: no-repeat;
-    background-position: left top, left top;
-    -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
-    mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
-}
-
-.page-hud-rail.is-left {
-    left: 16px;
-}
-
-.page-hud-rail.is-right {
-    right: 16px;
-    background-position: right top, right top;
-}
-
-/* 左下角雷达残影：只留一个角，避免占满视野 */
-.page-hud-radar {
-    position: absolute;
-    left: -96px;
-    bottom: 46px;
-    width: 210px;
-    height: 210px;
-    border: 1px dashed currentColor;
-    border-radius: 50%;
-    opacity: 0.28;
-    overflow: hidden;
-}
-
-.page-hud-radar::before {
-    content: "";
-    position: absolute;
-    inset: 34px;
-    border: 1px solid currentColor;
-    border-radius: 50%;
-    opacity: 0.55;
-}
-
-.page-hud-radar::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: conic-gradient(from 90deg,
-        rgba(198, 240, 106, 0.3) 0deg,
-        rgba(198, 240, 106, 0.08) 24deg,
-        transparent 54deg,
-        transparent 360deg);
-    animation: hudRadarSpin 6.5s linear infinite;
-}
-
-/* 底部罗盘刻度：一条横向标尺 + 中心指针 */
-.page-hud-compass {
-    position: absolute;
-    left: 50%;
-    bottom: 12px;
-    width: min(520px, 46vw);
-    height: 16px;
-    transform: translateX(-50%);
-    opacity: 0.4;
-    background-image:
-        repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 16px),
-        repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 80px);
-    background-size: 100% 7px, 100% 13px;
-    background-repeat: no-repeat;
-    background-position: center bottom, center bottom;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
-}
-
-.page-hud-compass::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: 14px;
-    width: 9px;
-    height: 9px;
-    margin-left: -4.5px;
-    border: 1px solid currentColor;
-    transform: rotate(45deg);
-}
-
-/* 枪械水印：固定浮在页面上层（右下角）；pointer-events 由 .page-hud 统一关掉，
-   不影响选中文字、点击链接。黑色剪影叠在浅色正文上是很淡的一层灰 */
-.page-hud-gun {
-    position: absolute;
-    right: 4%;
-    top: 50%;
-    /* 垂直居中用独立的 translate，不参与 transform 的旋转变换链 */
-    translate: 0 -50%;
-    /* 约原尺寸的 2/3：440/760/50vw 按比例缩小 */
-    width: clamp(293px, 33.3vw, 507px);
-    aspect-ratio: 2.5 / 1;
-    background: var(--gun-image, none) center / contain no-repeat;
-    pointer-events: none;
-    opacity: 0.1;
-    /* 初始 0°（枪口水平朝左），跟随光标在 -90°~90° 之间摆动（值由 partial 里的脚本写入） */
-    transform: rotate(var(--aim, 0deg));
-    /* 圆心放在枪托、且对齐枪管轴线（图中约 37.5%），
-       这样旋转时枪口始终落在圆心到光标的射线上 */
-    transform-origin: 80% 37.5%;
-    will-change: transform;
-}
-
-@media screen and (max-width: 1279px) {
-    :root[data-color-theme="delta"] .hero-hud-radar,
-    :root[data-color-theme="delta"] .page-hud-gun,
-    :root[data-color-theme="delta"] .page-hud-rail,
-    :root[data-color-theme="delta"] .page-hud-compass {
-        display: none;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .hero-hud-marker,
-    .hero-hud-radar::after,
-    .hero-hud-scan,
-    .page-hud-radar::after {
-        animation: none;
-    }
-}
-
-/* ---------- 三角洲：靶心光标 ----------
-   28×28（Safari 上限 32 以内），热点 14 14 落在正中。
-   默认全站绿靶心；输入框用文本光标；可点元素换成红靶心。 */
-:root[data-color-theme="delta"] body {
-    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210.4%22%20stroke%3D%22rgba%2810%2C20%2C13%2C0.9%29%22%20stroke-width%3D%224.4%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210.4%22%20stroke%3D%22%23c6f06a%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M16%201.4v5.8M16%2024.8v5.8M1.4%2016h5.8M24.8%2016h5.8%22%20stroke%3D%22rgba%2810%2C20%2C13%2C0.9%29%22%20stroke-width%3D%223.8%22%2F%3E%3Cpath%20d%3D%22M16%201.4v5.8M16%2024.8v5.8M1.4%2016h5.8M24.8%2016h5.8%22%20stroke%3D%22%23c6f06a%22%20stroke-width%3D%221.8%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222.4%22%20fill%3D%22%230d1710%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%221.3%22%20fill%3D%22%23c6f06a%22%2F%3E%3C%2Fsvg%3E") 14 14, default;
-}
-
-/* 只有真的能输入的地方才用文本光标，其余保持靶心 */
-:root[data-color-theme="delta"] input,
-:root[data-color-theme="delta"] textarea,
-:root[data-color-theme="delta"] select,
-:root[data-color-theme="delta"] [contenteditable="true"] {
-    cursor: text;
-}
-
-:root[data-color-theme="delta"] a,
-:root[data-color-theme="delta"] button,
-:root[data-color-theme="delta"] summary,
-:root[data-color-theme="delta"] label[for],
-:root[data-color-theme="delta"] [role="button"],
-:root[data-color-theme="delta"] .navbar-item,
-:root[data-color-theme="delta"] .demo-theme-trigger {
-    /* 可点区域换成红色靶心，像扣扳机前的锁定 */
-    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210.4%22%20stroke%3D%22rgba%2828%2C6%2C6%2C0.92%29%22%20stroke-width%3D%224.4%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210.4%22%20stroke%3D%22%23ff3b30%22%20stroke-width%3D%222.2%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%224.6%22%20stroke%3D%22%23ff3b30%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M16%201.2v6M16%2024.8v6M1.2%2016h6M24.8%2016h6%22%20stroke%3D%22rgba%2828%2C6%2C6%2C0.92%29%22%20stroke-width%3D%223.8%22%2F%3E%3Cpath%20d%3D%22M16%201.2v6M16%2024.8v6M1.2%2016h6M24.8%2016h6%22%20stroke%3D%22%23ff3b30%22%20stroke-width%3D%221.8%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222.6%22%20fill%3D%22%231c0606%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%221.5%22%20fill%3D%22%23ff3b30%22%2F%3E%3C%2Fsvg%3E") 14 14, pointer;
-}
-
 
 /* ===== 个人中心（/author/）：玻璃资料卡 + 发丝线统计 + 分类 + 关于 ===== */
 .author-home {

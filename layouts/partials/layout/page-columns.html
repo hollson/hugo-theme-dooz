@@ -1,7 +1,9 @@
+{{- /* 页面两栏骨架：主区 partial + 统一侧栏
+       参数：page（必填）、mainPartial（主区模板路径）
+       侧栏左右由 front matter sidebar_position > 站点 sidebarPosition > left 决定 */ -}}
 {{- $page := .page -}}
 {{- $main := partial .mainPartial $page -}}
-{{- $sidebar := partial .sidebarPartial $page -}}
-{{- /* 优先级：文章 front matter sidebar_position > 站点 sidebarPosition > left */ -}}
+{{- $sidebar := partial "sidebar" $page -}}
 {{- $position := $page.Params.sidebar_position | default $page.Site.Params.sidebarPosition | default "left" | lower -}}
 {{- if ne $position "right" }}{{ $position = "left" }}{{ end -}}
 <div id="layout" class="columns content-columns page-layout sidebar-{{ $position }}">

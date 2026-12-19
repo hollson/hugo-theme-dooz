@@ -38,15 +38,23 @@
     <link rel="stylesheet" href="{{ $doozCSS.url }}" integrity="{{ $doozCSS.integrity }}" />
     {{ $themeCSS := partial "asset" (dict "path" "css/theme.css") }}
     <link rel="stylesheet" href="{{ $themeCSS.url }}" integrity="{{ $themeCSS.integrity }}" />
+    {{ $presetsCSS := partial "asset" (dict "path" "css/presets.css") }}
+    <link rel="stylesheet" href="{{ $presetsCSS.url }}" integrity="{{ $presetsCSS.integrity }}" />
     {{ $presetCSS := partial "asset" (dict "path" "css/color-themes.css") }}
     <link rel="stylesheet" href="{{ $presetCSS.url }}" integrity="{{ $presetCSS.integrity }}" />
     {{- if or .Params.mdTheme .Site.Params.markdownTheme .IsPage }}
     {{ $mdThemesCSS := partial "asset" (dict "path" "css/themes.wx.css") }}
     <link rel="stylesheet" href="{{ $mdThemesCSS.url }}" integrity="{{ $mdThemesCSS.integrity }}" />
     {{- end }}
+    {{ $switcherCSS := partial "asset" (dict "path" "css/theme-switcher.css") }}
+    <link rel="stylesheet" href="{{ $switcherCSS.url }}" integrity="{{ $switcherCSS.integrity }}" />
     {{ $overrideCSS := partial "asset" (dict "path" "css/dooz.override.css") }}
     <link rel="stylesheet" href="{{ $overrideCSS.url }}" integrity="{{ $overrideCSS.integrity }}" />
 
+    {{ $switcherJS := partial "asset" (dict "path" "js/theme-switcher.js") }}
+    <script src="{{ $switcherJS.url }}" integrity="{{ $switcherJS.integrity }}"></script>
+    {{ $navJS := partial "asset" (dict "path" "js/nav.js") }}
+    <script defer src="{{ $navJS.url }}" integrity="{{ $navJS.integrity }}"></script>
     {{ $searchJS := partial "asset" (dict "path" "js/search.js") }}
     <script defer src="{{ $searchJS.url }}" integrity="{{ $searchJS.integrity }}"></script>
 

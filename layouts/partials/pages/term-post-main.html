@@ -4,22 +4,7 @@
     <div class="content">
         {{ partial "list-intro.html" (dict "page" . "posts" $posts "kind" .Type "crumb" true) }}
         {{ range $paginator.Pages }}
-        <article class="media post-list-item">
-            <div class="media-content">
-                <div class="content">
-                    <div class="post-list-head">
-                        <p class="title is-4">
-                            <a href="{{ .RelPermalink }}" title="{{ .LinkTitle }}">{{ .LinkTitle }}</a>
-                        </p>
-                    </div>
-                    {{ $excerpt := "" }}
-                    {{ with .Description }}{{ $excerpt = . }}{{ else }}{{ $excerpt = .Plain }}{{ end }}
-                    <p class="summary">{{ $excerpt | plainify | htmlUnescape | replaceRE "\\[TOC\\]" "" | truncate 300 }}</p>
-                    {{ partial "post-list-meta" (dict "page" . "hideSeries" true) }}
-                </div>
-            </div>
-        </article>
-        <hr>
+        {{ partial "post-card.html" (dict "page" .) }}
         {{ end }}
     </div>
     {{ partial "pagination" . }}

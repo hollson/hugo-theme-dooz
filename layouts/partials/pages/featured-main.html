@@ -1,0 +1,16 @@
+{{ $posts := where .Site.RegularPages "Section" "post" }}
+{{ $featured := where $posts "Params.featured" true }}
+{{ $featured = partial "sorted-pages.html" $featured }}
+{{ $paginator := .Paginate $featured }}
+<div class="tile is-child box">
+    <div class="content">
+        {{ partial "list-intro.html" (dict "page" . "posts" $featured "kind" "featured") }}
+        {{ range $paginator.Pages }}
+        {{ partial "post-card.html" (dict "page" . "titleAttr" false) }}
+        {{ end }}
+        {{ if not $paginator.Pages }}
+        <p class="featured-empty">{{ i18n "noFeatured" }}</p>
+        {{ end }}
+    </div>
+    {{ partial "pagination" . }}
+</div>

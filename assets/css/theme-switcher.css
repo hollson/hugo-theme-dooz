@@ -1,0 +1,401 @@
+/* 导航「主题」下拉的样式。由 partials/theme-switcher.html 输出标记，
+ * 资源在 baseof.html 中统一加载，须位于 dooz.override.css 之前。 */
+
+.demo-theme-menu {
+    position: relative;
+    padding-right: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+}
+
+.demo-theme-trigger {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 2.5em 0 0;
+    border: 0;
+    background: none;
+    color: var(--site-nav-text, #ffffff);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.42em;
+    transition: transform 0.2s ease, color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.demo-theme-trigger::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 1.125em;
+    width: 0.625em;
+    height: 0.625em;
+    margin-top: -0.375em;
+    border-color: currentColor;
+    border-style: solid;
+    border-width: 0 0 1px 1px;
+    border-radius: 2px;
+    transform: rotate(-45deg);
+    transform-origin: center;
+}
+
+.demo-theme-menu:hover .demo-theme-trigger,
+.demo-theme-trigger:focus-visible {
+    color: var(--site-nav-text, #ffffff);
+    text-decoration-color: #ffffff;
+    transform: translateY(-1px);
+}
+
+@media screen and (min-width: 1024px) {
+    .demo-theme-panel {
+        box-shadow: 0 0 0 1px rgba(34, 34, 38, 0.04), 0 1px 2px rgba(16, 24, 32, 0.05),
+            0 16px 30px -22px rgba(16, 24, 32, 0.3);
+    }
+
+    .demo-theme-panel:not([hidden]) {
+        animation: demoPanelIn 0.16s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    @keyframes demoPanelIn {
+        from {
+            opacity: 0;
+            transform: translateY(-5px);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    .demo-theme-panel:not([hidden])::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -0.55rem;
+        height: 0.55rem;
+    }
+
+}
+
+.demo-theme-panel {
+    position: absolute;
+    top: calc(100% + 0.55rem);
+    right: 0;
+    z-index: 40;
+    width: 15rem;
+    padding: 0.5rem 0;
+    border-radius: 10px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    background: #ffffff;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+    isolation: isolate;
+    text-align: left;
+}
+
+.demo-theme-panel[hidden] {
+    display: none;
+}
+
+/* 关闭按钮只在移动端模态里出现 */
+.demo-theme-close {
+    display: none;
+}
+
+/* 当前主题名只在抽屉里显示，桌面下拉不需要 */
+.demo-theme-current {
+    display: none;
+}
+
+.demo-theme-title {
+    margin: 0.15rem 0 0.35rem;
+    padding: 0 0.9rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: #9aa6a3;
+}
+
+.demo-theme-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.42rem 0.9rem;
+    border: 0;
+    background: none;
+    color: #26312d;
+    font: inherit;
+    font-size: 0.88rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.demo-theme-option:hover,
+.demo-theme-option:focus-visible {
+    background: #f3f6f5;
+    color: #d97706;
+    outline: none;
+}
+
+.demo-theme-option[data-theme="default"] { --tint: #16211f; --tint-bg: rgba(22, 33, 31, 0.055); }
+.demo-theme-option[data-theme="purple"] { --tint: #560a76; --tint-bg: rgba(86, 10, 118, 0.07); }
+.demo-theme-option[data-theme="navy"] { --tint: #1e3a5f; --tint-bg: rgba(30, 58, 95, 0.07); }
+.demo-theme-option[data-theme="terracotta"] { --tint: #7c2d12; --tint-bg: rgba(124, 45, 18, 0.07); }
+.demo-theme-option[data-theme="delta"] { --tint: #46693a; --tint-bg: rgba(70, 105, 58, 0.075); }
+.demo-theme-option[data-theme="rose"] { --tint: #a8496a; --tint-bg: rgba(168, 73, 106, 0.075); }
+
+.demo-theme-option.is-current {
+    background: var(--tint-bg, rgba(217, 119, 6, 0.07));
+}
+
+.demo-theme-option.is-current .demo-theme-name {
+    color: var(--tint, #26312d);
+    font-weight: 600;
+}
+
+.demo-theme-option.is-current .demo-theme-name::after {
+    content: "";
+    display: inline-block;
+    width: 0.88rem;
+    height: 0.88rem;
+    margin-left: 0.4rem;
+    vertical-align: -0.11rem;
+    border-radius: 50%;
+    background-color: var(--tint, #d97706);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.4 6.2 4.9 8.7 9.6 3.6' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-position: center;
+    background-size: 0.56rem 0.56rem;
+    background-repeat: no-repeat;
+}
+
+.demo-theme-dot {
+    flex: none;
+    width: 0.68rem;
+    height: 0.68rem;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.demo-theme-dot--default { background: #16211f; }
+.demo-theme-dot--purple { background: #560a76; }
+.demo-theme-dot--navy { background: #1e3a5f; }
+.demo-theme-dot--terracotta { background: #7c2d12; }
+.demo-theme-dot--delta { background: #46693a; }
+.demo-theme-dot--rose { background: #a8496a; }
+
+.demo-theme-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.demo-theme-key,
+.demo-theme-state {
+    flex: none;
+    font-size: 0.72rem;
+    color: #9aa6a3;
+}
+
+.demo-theme-divider {
+    margin: 0.45rem 0;
+    border: 0;
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+/* themeSlim 的运行时演示：隐藏首屏 Hero，并把为 Hero 做的负边距一起撤掉 */
+html.demo-slim #hero {
+    display: none;
+}
+
+html.demo-slim body:has(#hero) > .container.page-container {
+    position: static;
+    z-index: auto;
+    margin-top: 1.625rem;
+}
+
+html.demo-slim .site-header:has(#hero)::after {
+    display: none;
+}
+
+/* ===== 移动端：底部弹层（sheet）=====
+   面板由脚本搬到 body，躲开抽屉的 transform，才能贴着视口底部铺开 */
+@media screen and (max-width: 1023px) {
+    .demo-theme-menu {
+        display: block;
+        width: 100%;
+        padding: 0;
+    }
+
+    .demo-theme-trigger {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 0.5rem 1.9rem 0.5rem 0.75rem;
+        text-decoration: none;
+        transform: none;
+    }
+
+    .demo-theme-trigger:hover,
+    .demo-theme-trigger:focus-visible {
+        transform: none;
+    }
+
+    .demo-theme-trigger::after {
+        right: 0.7rem;
+        margin-bottom: 0;
+        transform: rotate(-135deg);
+    }
+
+    .demo-theme-trigger[aria-expanded="true"]::after {
+        transform: rotate(-135deg);
+    }
+
+    /* 右侧当前主题：小胶囊，带主题色圆点，比裸文字更像“状态” */
+    .demo-theme-current {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin-left: auto;
+        padding: 0.12rem 0.55rem;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        font-size: 0.8rem;
+        line-height: 1.4;
+        color: #d7e0dd;
+        white-space: nowrap;
+    }
+
+
+    /* 页面居中的模态卡片：磨砂玻璃 */
+    .demo-theme-panel.is-modal {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        z-index: 70;
+        width: min(86vw, 360px);
+        height: fit-content;
+        max-height: 76vh;
+        padding: 0.6rem 0 0.9rem;
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        border-radius: 18px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(243, 247, 245, 0.7));
+        -webkit-backdrop-filter: blur(22px) saturate(180%);
+        backdrop-filter: blur(22px) saturate(180%);
+        box-shadow:
+            0 28px 70px rgba(4, 10, 8, 0.42),
+            0 2px 10px rgba(4, 10, 8, 0.16),
+            inset 0 1px 0 rgba(255, 255, 255, 0.85),
+            inset 0 -1px 0 rgba(255, 255, 255, 0.4);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        text-align: left;
+        animation: demoModalIn 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    /* 玻璃上的选中项：一层很淡的暖色渐变，像被点亮 */
+    .demo-theme-panel.is-modal .demo-theme-option.is-current {
+        background: linear-gradient(90deg, var(--tint-bg, rgba(217, 119, 6, 0.13)), transparent 82%);
+    }
+
+    .demo-theme-panel.is-modal .demo-theme-close {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.45rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        color: #6f7d79;
+        cursor: pointer;
+    }
+
+    .demo-theme-panel.is-modal .demo-theme-close:hover,
+    .demo-theme-panel.is-modal .demo-theme-close:focus-visible {
+        background: rgba(255, 255, 255, 0.85);
+        color: #b4620a;
+    }
+
+    .demo-theme-panel.is-modal .demo-theme-title {
+        padding: 0 1.1rem;
+        margin: 0.55rem 0 0.4rem;
+        color: #8b9894;
+    }
+
+    .demo-theme-panel.is-modal .demo-theme-option {
+        padding: 0.7rem 1.1rem;
+        border-radius: 0;
+        color: #26312d;
+        font-size: 0.92rem;
+    }
+
+    .demo-theme-panel.is-modal .demo-theme-option:hover,
+    .demo-theme-panel.is-modal .demo-theme-option:focus-visible {
+        background: rgba(255, 255, 255, 0.65);
+        color: #b4620a;
+    }
+
+    .demo-theme-panel.is-modal .demo-theme-key,
+    .demo-theme-panel.is-modal .demo-theme-state {
+        color: #9aa6a3;
+    }
+
+    /* Bulma 给 code 加了浅灰底，sheet 里去掉 */
+    .demo-theme-panel.is-modal code.demo-theme-key {
+        padding: 0;
+        background: transparent;
+        color: #9aa6a3;
+    }
+
+    /* 全局 hr 用 --c-line 上色，这里压成中性浅灰 */
+    .demo-theme-panel.is-modal .demo-theme-divider {
+        height: 1px;
+        border: 0;
+        background: rgba(15, 23, 42, 0.1);
+    }
+
+    .demo-theme-scrim {
+        position: fixed;
+        inset: 0;
+        z-index: 69;
+        background: rgba(8, 14, 11, 0.5);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+    }
+
+    .demo-theme-scrim.is-on {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* 弹层打开时锁住页面滚动，别让底下内容跟着跑 */
+    body.demo-modal-open {
+        overflow: hidden;
+    }
+}
+
+@keyframes demoModalIn {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}

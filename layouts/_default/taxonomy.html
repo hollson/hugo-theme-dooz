@@ -3,11 +3,12 @@
 {{ end }}
 
 {{ define "main" }}
-{{- if eq .Type "archives" -}}
-{{ partial "term-list-archives.html" . }}
-{{- else if eq .Type "tags" -}}
-{{ partial "term-list-tags.html" . }}
+{{- /* 分类总览页（/tags/、/archives/ 等）：标签与归档带侧栏，其他分类走独立的胶囊云 */ -}}
+{{- if or (eq .Type "tags") (eq .Type "archives") -}}
+    {{- $main := "pages/term-tags-main.html" -}}
+    {{- if eq .Type "archives" -}}{{- $main = "pages/term-archives-main.html" -}}{{- end -}}
+    {{ partial "layout/page-columns.html" (dict "page" . "mainPartial" $main) }}
 {{- else -}}
-{{ partial "term-list-default.html" . }}
+    {{ partial "pages/taxonomy-cloud.html" . }}
 {{- end -}}
 {{ end }}
