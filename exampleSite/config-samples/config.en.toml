@@ -88,6 +88,7 @@ enableEmoji = true                         # Enable :emoji: shorthand
   heroByTheme.rose = "assets/hero-rose-castle.webp"     # options:  hero-rose-castle.webp
   heroByTheme.beacon = "assets/hero-beacon.webp"          # beacon preset artwork
   heroByTheme.ocean = "assets/hero-ocean.webp"            # ocean preset artwork
+  heroByTheme.navy = "assets/hero-navy.webp"              # navy preset artwork
   heroTitle = "Dooz World"                              # Hero heading; empty falls back to the site title
   slogan = "Figuring out how things actually work — and writing it down."   # Hero subtitle
   # welcome = "Welcome to my blog!"                     # Line shown above the home post list

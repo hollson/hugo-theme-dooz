@@ -256,6 +256,12 @@
         var(--hero-image, none);
 }
 
+/* 正文区整体透明：与夜航同款，只给 #container 一个 opacity，
+ * 内部所有子元素作为一个整体一起变透 */
+:root[data-color-theme="ocean"] #container {
+    opacity: 0.85;
+}
+
 /* 气泡：复用 rose-bubbles 的 6 个 span，换成浅青上浮 */
 :root[data-color-theme="ocean"] .dooz-bubbles {
     display: block;
@@ -354,6 +360,204 @@
     }
     :root[data-color-theme="ocean"] .dooz-bubbles::after {
         opacity: 0.35;
+    }
+}
+
+/* ============================================================
+ * 夜航（themeName = "navy"）：夜空、航线与航行灯
+ * Hero 用 assets/hero-navy.webp（机翼 + 星轨）；航线由 navy-airway 的 SVG 输出，
+ * 星点、页脚跑道灯、光标都是纯 CSS，不加载额外图片。
+ * ============================================================ */
+:root[data-color-theme="navy"] {
+    --c-bg: #eef4fb;
+    --c-surface-soft: rgba(255, 255, 255, 0.72);
+    --c-line: #dbe7f4;
+    --c-border: rgba(30, 58, 95, 0.12);
+    --c-border-faint: rgba(30, 58, 95, 0.07);
+}
+
+/* 页头：底缘一条冷光边线，像仪表台边缘 */
+:root[data-color-theme="navy"] .site-header {
+    box-shadow: inset 0 -1px 0 rgba(125, 211, 252, 0.38);
+}
+
+/* Hero：机翼夜景 + 星点 + 上下加深，中间留出天空 */
+:root[data-color-theme="navy"] #hero.hero-gradient::after {
+    background-image:
+        radial-gradient(1.8px 1.8px at 12% 18%, rgba(232, 244, 255, 0.85), transparent),
+        radial-gradient(1.3px 1.3px at 27% 34%, rgba(232, 244, 255, 0.60), transparent),
+        radial-gradient(2px 2px at 41% 12%, rgba(232, 244, 255, 0.75), transparent),
+        radial-gradient(1.2px 1.2px at 55% 28%, rgba(232, 244, 255, 0.55), transparent),
+        radial-gradient(1.6px 1.6px at 68% 9%, rgba(232, 244, 255, 0.70), transparent),
+        radial-gradient(1.2px 1.2px at 81% 26%, rgba(232, 244, 255, 0.50), transparent),
+        radial-gradient(1.4px 1.4px at 94% 14%, rgba(232, 244, 255, 0.65), transparent),
+        linear-gradient(180deg,
+            rgba(4, 10, 26, 0.58) 0%,
+            rgba(4, 10, 26, 0.30) 40%,
+            rgba(4, 10, 26, 0.05) 62%,
+            rgba(4, 10, 26, 0.52) 100%),
+        var(--hero-image, none);
+}
+
+/* Hero 收口跟着新的冷白底色走，避免出现一条蓝白分界 */
+:root[data-color-theme="navy"] .hero-gradient::before {
+    background: linear-gradient(180deg,
+        rgba(238, 244, 251, 0) 0%,
+        rgba(238, 244, 251, 0) 46%,
+        rgba(238, 244, 251, 0.08) 58%,
+        rgba(238, 244, 251, 0.22) 70%,
+        rgba(238, 244, 251, 0.45) 80%,
+        rgba(238, 244, 251, 0.70) 88%,
+        rgba(238, 244, 251, 0.90) 94%,
+        #eef4fb 100%);
+}
+
+/* 航线：默认隐藏，navy 在 Hero 内铺一层 SVG 虚线，虚点缓慢前移 */
+.navy-airway {
+    display: none;
+}
+
+:root[data-color-theme="navy"] .navy-airway {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+:root[data-color-theme="navy"] .navy-airway svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+:root[data-color-theme="navy"] .navy-route {
+    stroke: rgba(125, 211, 252, 0.55);
+    stroke-width: 1.2;
+    stroke-dasharray: 8 10;
+    vector-effect: non-scaling-stroke;
+    animation: navyRouteMarch 26s linear infinite;
+}
+
+@keyframes navyRouteMarch {
+    from { stroke-dashoffset: 0; }
+    to   { stroke-dashoffset: -360; }
+}
+
+/* 航路点：三颗琥珀色节点，错相呼吸 */
+:root[data-color-theme="navy"] .navy-node {
+    fill: #f59e0b;
+    filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.75));
+    animation: navyNodePulse 5s ease-in-out infinite;
+}
+
+:root[data-color-theme="navy"] .navy-node--b { animation-delay: 1.6s; }
+:root[data-color-theme="navy"] .navy-node--c { animation-delay: 3.2s; }
+
+@keyframes navyNodePulse {
+    0%, 100% { opacity: 0.32; }
+    45%      { opacity: 1; }
+}
+
+/* 标题层压在航线之上 */
+:root[data-color-theme="navy"] #hero.hero-gradient .container {
+    position: relative;
+    z-index: 3;
+}
+
+/* 页脚：顶部一道地平线冷光，底缘一排琥珀跑道灯 */
+:root[data-color-theme="navy"] .site-footer {
+    position: relative;
+    background-image:
+        linear-gradient(180deg, rgba(125, 211, 252, 0.16) 0, rgba(125, 211, 252, 0) 2px),
+        repeating-linear-gradient(90deg, rgba(245, 158, 11, 0.55) 0 5px, rgba(245, 158, 11, 0) 5px 72px),
+        linear-gradient(180deg, #182b4d 0%, #0f1c3f 100%);
+    background-size: 100% 100%, 100% 3px, 100% 100%;
+    background-position: top, bottom, center;
+    background-repeat: no-repeat, repeat-x, no-repeat;
+}
+
+/* 航行灯：左红右绿，交替呼吸 */
+:root[data-color-theme="navy"] .site-footer::before,
+:root[data-color-theme="navy"] .site-footer::after {
+    content: "";
+    position: absolute;
+    top: 1.15rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+:root[data-color-theme="navy"] .site-footer::before {
+    left: 1.15rem;
+    background: #f87171;
+    box-shadow: 0 0 12px 3px rgba(248, 113, 113, 0.5);
+    animation: navyPortLight 9s ease-in-out infinite;
+}
+
+:root[data-color-theme="navy"] .site-footer::after {
+    right: 1.15rem;
+    background: #4ade80;
+    box-shadow: 0 0 12px 3px rgba(74, 222, 128, 0.45);
+    animation: navyPortLight 9s ease-in-out infinite;
+    animation-delay: 4.5s;
+}
+
+@keyframes navyPortLight {
+    0%, 100% { opacity: 0.95; }
+    46%      { opacity: 0.12; }
+}
+
+/* 正文区整体透明：只给 #container 一个 opacity，
+ * 内部所有子元素（正文、卡片、侧栏、图片）作为一个整体一起变透，
+ * 不再逐个改背景色，避免层层叠加后发灰。
+ */
+:root[data-color-theme="navy"] #container {
+    opacity: 0.85;
+}
+
+/* 卡片：悬停时冷蓝描边 + 轻微上浮投影 */
+:root[data-color-theme="navy"] .card:hover {
+    box-shadow: 0 14px 32px rgba(15, 35, 70, 0.10), 0 0 0 1px rgba(125, 211, 252, 0.35);
+}
+
+/* 光标：琥珀航行灯光标，交互元素仍是手型 */
+:root[data-color-theme="navy"] body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='6' fill='none' stroke='%23f59e0b' stroke-width='1.4' stroke-dasharray='3 2.2' opacity='.85'/%3E%3Ccircle cx='12' cy='12' r='1.8' fill='%23f59e0b' opacity='.95'/%3E%3C/svg%3E") 12 12, auto;
+}
+
+:root[data-color-theme="navy"] a,
+:root[data-color-theme="navy"] button,
+:root[data-color-theme="navy"] summary,
+:root[data-color-theme="navy"] label[for],
+:root[data-color-theme="navy"] [role="button"] {
+    cursor: pointer;
+}
+
+/* 选区：深夜蓝底 + 月白字 */
+:root[data-color-theme="navy"] ::selection {
+    background: rgba(37, 99, 235, 0.32);
+    color: #eaf2ff;
+}
+
+/* 窄屏：页脚灯让位，航线压到更低处 */
+@media (max-width: 768px) {
+    :root[data-color-theme="navy"] .site-footer::before,
+    :root[data-color-theme="navy"] .site-footer::after {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-color-theme="navy"] .navy-route,
+    :root[data-color-theme="navy"] .navy-node,
+    :root[data-color-theme="navy"] .site-footer::before,
+    :root[data-color-theme="navy"] .site-footer::after {
+        animation: none;
+    }
+    :root[data-color-theme="navy"] .navy-node {
+        opacity: 0.7;
     }
 }
 
