@@ -8,6 +8,13 @@
 {{- else -}}
 {{- $opts = printf "%s noClasses=false lineNos=false" $opts -}}
 {{- end -}}
+{{- else -}}
+{{- /* 行号与代码同处一个 pre：行号列宽随位数自适应，窄屏不挤压代码区 */ -}}
+{{- if reflect.IsMap $opts -}}
+{{- $opts = merge $opts (dict "lineNumbersInTable" false) -}}
+{{- else -}}
+{{- $opts = printf "%s lineNumbersInTable=false" $opts -}}
+{{- end -}}
 {{- end -}}
 <div class="code-block" data-lang="{{ $lang }}"
     data-copy-label="{{ i18n "codeCopy" }}"

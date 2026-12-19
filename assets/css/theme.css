@@ -231,15 +231,16 @@ pre code {
     max-width: 100%;
     overflow-x: auto;
 }
-.content .highlight > div {
-    max-width: 100%;
-}
-.content .highlight table {
-    margin: 0;
-    border: 0;
+/* 行号行内显示（lineNumbersInTable=false）：列宽随位数自适应，行号与代码留约 1 个字符 */
+.content .highlight span[style*="user-select:none"] {
+    padding: 0 0.3em !important;
+    margin-right: 0.3em !important;
 }
 .content .highlight pre {
     margin: 0;
+    white-space: pre;
+    word-break: normal;
+    overflow-wrap: normal;
     overflow-x: visible;
 }
 /* 栅格列默认 min-width:auto，会让长内容把整列撑宽 */
@@ -1216,10 +1217,37 @@ article.media:hover {
     background-color: transparent;
 }
 
+/* hero 尺寸随断点走：高度、上下留白、标题上移、正文叠压量成组调整，
+   免得只改高度让正文卡片与 hero 的叠压关系错位 */
+:root {
+    --hero-h: 490px;
+    --hero-pad: 7rem;
+    --hero-lift: -2.75rem;
+    --hero-pull: 260px;
+}
+
+@media screen and (max-width: 1024px) {
+    :root {
+        --hero-h: 380px;
+        --hero-pad: 5.5rem;
+        --hero-lift: -2rem;
+        --hero-pull: 200px;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    :root {
+        --hero-h: clamp(240px, 36vh, 320px);
+        --hero-pad: 4rem;
+        --hero-lift: -1.75rem;
+        --hero-pull: 160px;
+    }
+}
+
 /* hero 标题层压在背景图之上 */
 .site-header #hero {
     position: relative;
-    padding: 7rem 0 !important;
+    padding: var(--hero-pad) 0 !important;
 }
 
 /* 图片上直接压白字，用中性阴影增强可读性，不引入主题色 */
@@ -1231,7 +1259,7 @@ article.media:hover {
 .site-header #hero > .container {
     position: relative;
     z-index: 2;
-    transform: translateY(-2.75rem);
+    transform: translateY(var(--hero-lift));
     /* .hero 是 flex 列，.container 的 margin:auto 会令宽度按内容收缩（短标题竖排）；
        显式撑满并保持水平居中，让标题始终横排 */
     align-self: stretch;
@@ -3004,7 +3032,7 @@ body.page-404 {
 /* 导航已独立到 header 首层，hero 承担主要视觉高度（由原 326px 提高到约 1.5 倍）。
    定位保持 static：视觉伪元素以整个 header 为定位参照，背景图因此向上铺满 nav */
 .site-header #hero.hero-gradient {
-    min-height: 490px;
+    min-height: var(--hero-h);
     position: static;
 }
 
@@ -3111,7 +3139,7 @@ body > .container.page-container > .section.page-content {
 body:has(#hero) > .container.page-container {
     position: relative;
     z-index: 11;
-    margin-top: -16.25rem;
+    margin-top: calc(var(--hero-pull) * -1);
 }
 
 /* Hero 之后内容直接贴上来，形成参考页那种“卡片压着 Hero 下沿”的关系 */
@@ -5241,12 +5269,19 @@ article.post-list-item:hover {
     color: var(--c-accent);
     border-color: rgba(15, 118, 110, 0.45);
     border-color: rgb(from var(--c-accent) r g b / 0.45);
-    box-shadow: 0 5px 12px -8px rgba(16, 24, 32, 0.26);
+    background: linear-gradient(180deg, #fff, rgba(15, 118, 110, 0.07));
+    background: linear-gradient(180deg, #fff, rgb(from var(--c-accent) r g b / 0.07));
+    box-shadow: 0 6px 14px -9px rgba(15, 118, 110, 0.5);
+    box-shadow: 0 6px 14px -9px rgb(from var(--c-accent) r g b / 0.5);
     transform: translateY(-1px);
 }
 
 .author-home-link:hover .icon-svg {
     opacity: 1;
+}
+
+.author-home-link:active {
+    transform: translateY(0);
 }
 
 /* —— 底部两卡：微信 + 关于 —— */
@@ -5287,6 +5322,10 @@ article.post-list-item:hover {
     background: #fff;
 }
 
+.author-home-stat:hover b {
+    color: var(--c-accent);
+}
+
 .author-home-stat b {
     display: block;
     font-size: clamp(1.26rem, 4.8vw, 1.44rem);
@@ -5295,6 +5334,7 @@ article.post-list-item:hover {
     letter-spacing: -0.01em;
     font-variant-numeric: tabular-nums;
     color: var(--c-ink);
+    transition: color 0.18s ease;
 }
 
 .author-home-stat span {
@@ -5347,6 +5387,7 @@ article.post-list-item:hover {
 }
 
 .author-home-cat {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -5359,18 +5400,36 @@ article.post-list-item:hover {
     transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
 }
 
+.author-home-cat::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 3px;
+    height: 0;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--c-accent), var(--c-accent-warm));
+    transform: translateY(-50%);
+    transition: height 0.18s ease;
+}
+
 .author-home-cat:hover {
-    background: rgba(15, 118, 110, 0.07);
+    background: rgba(15, 118, 110, 0.08);
     background: rgb(from var(--c-accent) r g b / 0.08);
     color: var(--c-ink);
     transform: translateX(2px);
 }
 
+.author-home-cat:hover::before {
+    height: 15px;
+}
+
 .author-home-cat em {
     min-width: 30px;
     padding: 0.1rem 0.42rem;
+    border: 1px solid rgba(34, 34, 38, 0.07);
     border-radius: 999px;
-    background: rgba(34, 34, 38, 0.05);
+    background: rgba(255, 255, 255, 0.7);
     font-style: normal;
     font-size: 0.7rem;
     line-height: 1.4;
@@ -5381,8 +5440,10 @@ article.post-list-item:hover {
 }
 
 .author-home-cat:hover em {
+    border-color: rgba(15, 118, 110, 0.35);
+    border-color: rgb(from var(--c-accent) r g b / 0.35);
     background: rgba(15, 118, 110, 0.14);
-    background: rgb(from var(--c-accent) r g b / 0.15);
+    background: rgb(from var(--c-accent) r g b / 0.14);
     color: var(--c-accent);
 }
 
@@ -5489,6 +5550,8 @@ article.post-list-item:hover {
     color: var(--c-accent);
     border-color: rgba(15, 118, 110, 0.35);
     border-color: rgb(from var(--c-accent) r g b / 0.35);
+    background: linear-gradient(180deg, #fff, rgba(15, 118, 110, 0.06));
+    background: linear-gradient(180deg, #fff, rgb(from var(--c-accent) r g b / 0.06));
 }
 
 .author-home-about:hover .icon-svg,
