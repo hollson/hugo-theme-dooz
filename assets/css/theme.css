@@ -1,6 +1,6 @@
 /* ============================================================
  * theme.css — 配色与视觉层
- * 配色皮肤（rose / delta）的装饰细节在 presets.css
+ * 配色皮肤（rose / beacon）的装饰细节在 presets.css
  * 基础变量位于 @layer dooz-theme；dooz.override.css 为无层最终覆盖。
  * 改主题默认色只改下面 :root；站点定制请写 dooz.override.css。
  * ============================================================ */

@@ -242,11 +242,14 @@ other = "檀几"
 [presetNavy]
 other = "夜航"
 
-[presetTerracotta]
-other = "陶丘"
+[presetGreen]
+other = "竹露"
 
-[presetDelta]
-other = "三角洲"
+[presetOcean]
+other = "深海"
+
+[presetBeacon]
+other = "烽火"
 
 [presetRose]
 other = "樱雾"

@@ -1,7 +1,7 @@
 <div align="center">
 <img src="https://github.com/hollson/hugo-theme-dooz/blob/master/static/assets/logo2.png?raw=true" width="180" alt="Dooz Logo"><br/>
 <a href="https://gohugo.io/"><img src="https://img.shields.io/badge/Hugo-0.158%2B-ff4088?style=flat-square&logo=hugo&logoColor=white" alt="Hugo"></a>
-<a href="https://github.com/hollson/hugo-theme-dooz"><img src="https://img.shields.io/badge/Hugo%20Theme-Dooz-07c160?style=flat-square" alt="Hugo Theme"></a>
+<a href="https://themes.gohugo.io/themes/hugo-theme-dooz/"><img src="https://img.shields.io/badge/Hugo%20Themes-hugo--theme--dooz-07c160?style=flat-square&logo=hugo&logoColor=white" alt="Hugo Themes"></a>
 <a href="https://commonmark.org/"><img src="https://img.shields.io/badge/Markdown-supported-000000?style=flat-square&logo=markdown&logoColor=white" alt="Markdown"></a>
 <a href="https://github.com/hollson/hugo-theme-dooz/tree/master/exampleSite/content/post"><img src="https://img.shields.io/badge/Typography-10%20themes-6f42c1?style=flat-square" alt="Typography"></a>
 <a href="https://github.com/hollson/hugo-theme-dooz/blob/master/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License"></a>
@@ -16,7 +16,7 @@
 Dooz is a [Hugo](https://gohugo.io) blog theme focused on reading and writing: typography switches per article, while colours, sidebar and page blocks stay replaceable, so a personal blog can be set up quickly.
 
 - **Typography**: per-article switching; technical docs, WeChat-style posts, essays and meetup notes each get their own layout, all visible in the example site.
-- **Colour presets**: default, purple, navy, terracotta, delta, rose, switchable from the navbar.
+- **Colour presets**: default, purple, navy, green, ocean, beacon, rose, switchable from the navbar.
 - **Reading**: built-in search, table of contents, code-block toolbar (copy, long-code folding), sidebar recommendations and related posts.
 - **Content**: syntax highlighting, footnotes and task lists out of the box; Mermaid diagrams and KaTeX math on demand.
 - **Foundations**: bilingual, responsive on desktop/tablet/mobile, Giscus or Waline comments, RSS and SEO fields.
@@ -25,7 +25,9 @@ Dooz is a [Hugo](https://gohugo.io) blog theme focused on reading and writing: t
 
 ---
 
-![Home page preview](https://github.com/hollson/hugo-theme-dooz/blob/master/images/screenshot.jpg?raw=true)
+![Home page preview](images/screenshot.jpg?raw=true)
+
+![Theme style examples](images/themes.jpg?raw=true)
 
 <br/>
 
@@ -100,7 +102,7 @@ title   = "My Blog"
   aphorism  = "Write code. Live life."          # author one-liner
   city      = "BeiJing"                         # shown on the author card
   avatar    = "assets/avatar.jpg"               # author avatar
-  themeName = "default"                         # preset: default/purple/navy/terracotta/delta/rose
+  themeName = "default"                         # preset: default/purple/navy/green/ocean/beacon/rose
   hero      = "assets/hero.jpg"                 # home hero image, each preset ships its own
   slogan    = "Share small notes, warm every path."   # hero subtitle
   repo      = "https://github.com/you/repo"     # GitHub button in the navbar
@@ -184,12 +186,6 @@ _See `archetypes/post.md` for the full list._
 How do you get a finished site onto GitHub Pages or your own server? See the [**Hugo static blog build and deploy guide →**](exampleSite/content/post/hugo-static-blog-guide.md)
 
 _GitHub Pages, Vercel and Netlify all work; free tiers are usually enough for a personal blog._
-
-<br/>
-
-## Theme showcase
-
-![Theme style examples](https://github.com/hollson/hugo-theme-dooz/blob/master/images/themes.jpg?raw=true)
 
 <br/>
 

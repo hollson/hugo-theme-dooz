@@ -210,7 +210,7 @@ sidebarArticle = ["toc", "related", "recommended"]
 
 Category ordering is driven by `categoriesOrder`; anything not listed is appended at the end.
 
-Colour presets are selected through `themeName`: `default`, `purple`, `navy`, `terracotta`, `delta` and `rose`. To hide the home hero and keep only the navigation, set `themeSlim` to `true`.
+Colour presets are selected through `themeName`: `default`, `purple`, `navy`, `green`, `ocean`, `beacon` and `rose`. To hide the home hero and keep only the navigation, set `themeSlim` to `true`.
 
 <br/>
 

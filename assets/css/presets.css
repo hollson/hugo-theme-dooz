@@ -1,6 +1,6 @@
 /* ============================================================
- * presets.css — 配色皮肤（rose / delta）的装饰细节
- * 只作用于 :root[data-color-theme="rose"|"delta"]，其它配色不受影响。
+ * presets.css — 配色皮肤（rose / beacon）的装饰细节
+ * 只作用于 :root[data-color-theme="rose"|"beacon"]，其它配色不受影响。
  * 加载顺序：theme.css 之后、color-themes.css 之前，保持与拆分前一致。
  * ============================================================ */
 
@@ -236,13 +236,13 @@
 }
 
 /* ============================================================
- * 三角洲（delta）：战术夜色装饰
- * 只在 data-color-theme="delta" 下生效，不改其它配色的观感。
+ * 烽火（beacon）：战术夜色装饰
+ * 只在 data-color-theme="beacon" 下生效，不改其它配色的观感。
  * ============================================================ */
 
 /* 页面底色铺一层战术网格：正文与卡片仍是白底，网格只在页边留白露出 */
-:root[data-color-theme="delta"] body,
-:root[data-color-theme="delta"] body.has-background-light {
+:root[data-color-theme="beacon"] body,
+:root[data-color-theme="beacon"] body.has-background-light {
     background-image:
         linear-gradient(180deg, rgba(28, 43, 35, 0.07) 0%, rgba(28, 43, 35, 0) 440px),
         repeating-linear-gradient(0deg, rgba(31, 46, 37, 0.05) 0 1px, transparent 1px 44px),
@@ -251,13 +251,13 @@
 }
 
 /* 页头压一条信号绿：像装备上的识别条 */
-:root[data-color-theme="delta"] .site-header {
+:root[data-color-theme="beacon"] .site-header {
     border-top: 3px solid #c6f06a;
 }
 
 /* Hero 图叠一层极淡扫描线与顶部信号光，做出战术屏的质感；
    底部渐隐仍交给 .hero-gradient 原有的 mask，不外扩 */
-:root[data-color-theme="delta"] .hero-gradient::after {
+:root[data-color-theme="beacon"] .hero-gradient::after {
     background-image:
         repeating-linear-gradient(0deg, rgba(10, 18, 13, 0.16) 0 1px, transparent 1px 4px),
         radial-gradient(120% 90% at 50% 0%, rgba(198, 240, 106, 0.12), transparent 60%),
@@ -265,20 +265,20 @@
 }
 
 /* 选中文字用信号绿 */
-:root[data-color-theme="delta"] ::selection {
+:root[data-color-theme="beacon"] ::selection {
     background: #dcf6ae;
     color: #1f2d1a;
 }
 
-:root[data-color-theme="delta"] input,
-:root[data-color-theme="delta"] textarea {
+:root[data-color-theme="beacon"] input,
+:root[data-color-theme="beacon"] textarea {
     caret-color: #3f6b2c;
 }
 
 /* ============================================================
- * 三角洲（delta）：战术 HUD 装饰层
+ * 烽火（beacon）：战术 HUD 装饰层
  * Hero 内的四角括号/刻度/准星/雷达/扫描带，以及页面级 rail 与罗盘。
- * 全部 pointer-events:none，只在 delta 配色下出现。
+ * 全部 pointer-events:none，只在 beacon 配色下出现。
  * ============================================================ */
 
 .hero-hud,
@@ -286,7 +286,7 @@
     display: none;
 }
 
-:root[data-color-theme="delta"] .hero-hud {
+:root[data-color-theme="beacon"] .hero-hud {
     display: block;
     position: absolute;
     inset: 0;
@@ -476,7 +476,7 @@
 
 /* ---------- 页面级 HUD ---------- */
 
-:root[data-color-theme="delta"] .page-hud {
+:root[data-color-theme="beacon"] .page-hud {
     display: block;
     position: fixed;
     inset: 0;
@@ -600,10 +600,10 @@
 }
 
 @media screen and (max-width: 1279px) {
-    :root[data-color-theme="delta"] .hero-hud-radar,
-    :root[data-color-theme="delta"] .page-hud-gun,
-    :root[data-color-theme="delta"] .page-hud-rail,
-    :root[data-color-theme="delta"] .page-hud-compass {
+    :root[data-color-theme="beacon"] .hero-hud-radar,
+    :root[data-color-theme="beacon"] .page-hud-gun,
+    :root[data-color-theme="beacon"] .page-hud-rail,
+    :root[data-color-theme="beacon"] .page-hud-compass {
         display: none;
     }
 }
@@ -617,28 +617,28 @@
     }
 }
 
-/* ---------- 三角洲：靶心光标 ----------
+/* ---------- 烽火：靶心光标 ----------
    28×28（Safari 上限 32 以内），热点 14 14 落在正中。
    默认全站绿靶心；输入框用文本光标；可点元素换成红靶心。 */
-:root[data-color-theme="delta"] body {
+:root[data-color-theme="beacon"] body {
     cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210.4%22%20stroke%3D%22rgba%2810%2C20%2C13%2C0.9%29%22%20stroke-width%3D%224.4%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210.4%22%20stroke%3D%22%23c6f06a%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M16%201.4v5.8M16%2024.8v5.8M1.4%2016h5.8M24.8%2016h5.8%22%20stroke%3D%22rgba%2810%2C20%2C13%2C0.9%29%22%20stroke-width%3D%223.8%22%2F%3E%3Cpath%20d%3D%22M16%201.4v5.8M16%2024.8v5.8M1.4%2016h5.8M24.8%2016h5.8%22%20stroke%3D%22%23c6f06a%22%20stroke-width%3D%221.8%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222.4%22%20fill%3D%22%230d1710%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%221.3%22%20fill%3D%22%23c6f06a%22%2F%3E%3C%2Fsvg%3E") 14 14, default;
 }
 
 /* 只有真的能输入的地方才用文本光标，其余保持靶心 */
-:root[data-color-theme="delta"] input,
-:root[data-color-theme="delta"] textarea,
-:root[data-color-theme="delta"] select,
-:root[data-color-theme="delta"] [contenteditable="true"] {
+:root[data-color-theme="beacon"] input,
+:root[data-color-theme="beacon"] textarea,
+:root[data-color-theme="beacon"] select,
+:root[data-color-theme="beacon"] [contenteditable="true"] {
     cursor: text;
 }
 
-:root[data-color-theme="delta"] a,
-:root[data-color-theme="delta"] button,
-:root[data-color-theme="delta"] summary,
-:root[data-color-theme="delta"] label[for],
-:root[data-color-theme="delta"] [role="button"],
-:root[data-color-theme="delta"] .navbar-item,
-:root[data-color-theme="delta"] .demo-theme-trigger {
+:root[data-color-theme="beacon"] a,
+:root[data-color-theme="beacon"] button,
+:root[data-color-theme="beacon"] summary,
+:root[data-color-theme="beacon"] label[for],
+:root[data-color-theme="beacon"] [role="button"],
+:root[data-color-theme="beacon"] .navbar-item,
+:root[data-color-theme="beacon"] .demo-theme-trigger {
     /* 可点区域换成红色靶心，像扣扳机前的锁定 */
     cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210.4%22%20stroke%3D%22rgba%2828%2C6%2C6%2C0.92%29%22%20stroke-width%3D%224.4%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210.4%22%20stroke%3D%22%23ff3b30%22%20stroke-width%3D%222.2%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%224.6%22%20stroke%3D%22%23ff3b30%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M16%201.2v6M16%2024.8v6M1.2%2016h6M24.8%2016h6%22%20stroke%3D%22rgba%2828%2C6%2C6%2C0.92%29%22%20stroke-width%3D%223.8%22%2F%3E%3Cpath%20d%3D%22M16%201.2v6M16%2024.8v6M1.2%2016h6M24.8%2016h6%22%20stroke%3D%22%23ff3b30%22%20stroke-width%3D%221.8%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222.6%22%20fill%3D%22%231c0606%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%221.5%22%20fill%3D%22%23ff3b30%22%2F%3E%3C%2Fsvg%3E") 14 14, pointer;
 }

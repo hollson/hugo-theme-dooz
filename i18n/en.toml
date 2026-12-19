@@ -247,11 +247,14 @@ other = "Sandalwood"
 [presetNavy]
 other = "Night Voyage"
 
-[presetTerracotta]
-other = "Clay Hill"
+[presetGreen]
+other = "Bamboo Dew"
 
-[presetDelta]
-other = "Delta"
+[presetOcean]
+other = "Deep Sea"
+
+[presetBeacon]
+other = "Signal Fire"
 
 [presetRose]
 other = "Cherry Mist"

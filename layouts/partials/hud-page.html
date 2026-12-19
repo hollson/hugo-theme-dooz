@@ -1,11 +1,11 @@
-{{- /* 三角洲配色的页面级 HUD：左右竖向刻度 + 右下角雷达 + 左下角罗盘刻度弧 + 枪械水印。
-   只在 delta 下显示，fixed 覆盖层、pointer-events:none，不拦截交互。 */ -}}
+{{- /* 烽火配色的页面级 HUD：左右竖向刻度 + 右下角雷达 + 左下角罗盘刻度弧 + 枪械水印。
+   只在 beacon 下显示，fixed 覆盖层、pointer-events:none，不拦截交互。 */ -}}
 <div class="page-hud" aria-hidden="true" focusable="false">
     <span class="page-hud-rail is-left"></span>
     <span class="page-hud-rail is-right"></span>
     <span class="page-hud-radar"></span>
     <span class="page-hud-compass"></span>
-    <span class="page-hud-gun" style="--gun-image: url('{{ "assets/delta-gun.webp" | relURL }}')"></span>
+    <span class="page-hud-gun" style="--gun-image: url('{{ "assets/beacon-gun.webp" | relURL }}')"></span>
 </div>
 <script>
     /* 枪口跟随靶心：以枪托为圆心指向光标方位，只允许落在左半平面
@@ -23,7 +23,7 @@
         var raf = null;
 
         function enabled() {
-            return root.getAttribute('data-color-theme') === 'delta'
+            return root.getAttribute('data-color-theme') === 'beacon'
                 && !reduce.matches && fine.matches && window.innerWidth > 1279;
         }
 

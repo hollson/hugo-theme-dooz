@@ -1,22 +1,22 @@
 ---
-title: "关于作者"
+title: "About the Author"
 date: 2020-03-20
 archives: ""
-author: "作者"
-weight: 1  # 按权重排序
+author: "Demo Author"
+weight: 1  # sorted by weight
 ---
 
-[![示例作者](/assets/avatar.jpg "示例作者")](https://github.com/example)
+[![Demo author](/assets/avatar.jpg "Demo author")](https://github.com/example)
 
-**_示例作者_**
+**_Demo Author_**
 
-这是 Dooz 示例站的个人介绍页。搭建自己的博客时，可以把它替换成你的简介、项目经历和联系方式。
+This is the profile page of the Dooz example site. When you build your own blog, replace it with your introduction, project history and contact details.
 
-这里可以放一段简短的个人介绍、技术兴趣，以及你平时喜欢做的工作。版式刻意保持简单，让文字成为页面的重点。
+Use it for a short bio, your technical interests, and the kind of work you enjoy. The layout is deliberately plain so the text stays the focus of the page.
 
-也可以列出开源项目、写作方向，或者任何希望访问者了解的内容。这里的头像和链接都是示例数据，不包含真实个人信息。
+You can also list open-source projects, writing topics, or anything else you want visitors to know. The avatar and links here are sample data and contain no real personal information.
 
-如果你想联系我，可以使用下面的示例邮箱：
+If you would like to get in touch, use the sample email below:
 
 hello@example.com
 

@@ -48,7 +48,7 @@ enableEmoji = true                         # 支持 :emoji: 简写
   logoFontWeight = 980                     # 字重,即字体加粗
   repo = "https://github.com/hollson/hugo-theme-dooz"   # 导航栏主题按钮
 
-  # 主题色预设：default（松烟） | purple（檀几） | navy（夜航） | terracotta（陶丘） | delta（三角洲） | rose（樱雾）
+  # 主题色预设：default（松烟） | purple（檀几） | navy（夜航） | green（竹露） | ocean（深海） | beacon（烽火） | rose（樱雾）
   # 优先级从高到低：dooz.override.css > themeName > 主题默认色。
   themeName = "default"
   # themeSlim = true      # 精简模式
@@ -85,7 +85,7 @@ enableEmoji = true                         # 支持 :emoji: 简写
   hero = "assets/hero.jpg"                             # Hero 背景图
   # 按配色覆盖 Hero：不配则沿用上面的 hero；主题内置了 rose（樱雾）的两张童话图
   heroByTheme.rose = "assets/hero-rose-castle.webp"     # assets/hero-rose-castle.webp
-  heroByTheme.delta = "assets/hero-delta.webp"          # 三角洲：直升机绳降 + 绿色信号烟
+  heroByTheme.beacon = "assets/hero-beacon.webp"          # 烽火：直升机绳降 + 绿色信号烟
   heroTitle = ""        # 首页 hero 大标题；留空回退站点 title
   slogan = "分享点滴心得，温暖每一段探索之路。"             # 首页副标题
   # welcome = "欢迎来到我的博客！"                       # 首页文章列表上方欢迎语

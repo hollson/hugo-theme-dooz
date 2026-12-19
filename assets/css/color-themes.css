@@ -45,26 +45,44 @@
         --c-accent-warm: #f59e0b;
     }
 
-    /* 陶丘 */
-    :root[data-color-theme="terracotta"] {
-        --site-header-bg: #7c2d12;
+    /* 竹露（清透草绿） */
+    :root[data-color-theme="green"] {
+        --site-header-bg: #0b5d34;
         --site-header-bg-image: none;
-        --site-footer-bg: #7c2d12;
+        --site-footer-bg: #084a29;
         --site-footer-bg-image: none;
-        --site-nav-text: #fff7ed;
-        --site-nav-hover: #fdba74;
-        --site-footer-text: #fff9f4;
+        --site-nav-text: #eafbf1;
+        --site-nav-hover: #b6f2cd;
+        --site-footer-text: #f2fbf6;
         --site-footer-link: #ffffff;
-        --site-footer-muted: #f6e3d6;
+        --site-footer-muted: #cfe9db;
         --site-footer-strong: #ffffff;
-        --site-footer-hover: #fdba74;
-        --c-accent: #c2410c;
-        --c-accent-strong: #9a3412;
-        --c-accent-warm: #d97706;
+        --site-footer-hover: #b6f2cd;
+        --c-accent: #07c160;
+        --c-accent-strong: #06a854;
+        --c-accent-warm: #f5a623;
     }
 
-    /* 三角洲（战术夜色：墨绿底 + 荧光绿信号色 + 战术橙） */
-    :root[data-color-theme="delta"] {
+    /* 深海（洋流蓝绿） */
+    :root[data-color-theme="ocean"] {
+        --site-header-bg: #0e4a63;
+        --site-header-bg-image: radial-gradient(120% 80% at 50% -20%, rgba(127, 227, 224, 0.18), transparent 62%), linear-gradient(180deg, #12576f 0%, #0a3a52 100%);
+        --site-footer-bg: #072c42;
+        --site-footer-bg-image: linear-gradient(180deg, #0a3a52 0%, #04222f 100%);
+        --site-nav-text: #e9f6fb;
+        --site-nav-hover: #7fe3e0;
+        --site-footer-text: #eff9fc;
+        --site-footer-link: #ffffff;
+        --site-footer-muted: #c6e2ec;
+        --site-footer-strong: #ffffff;
+        --site-footer-hover: #7fe3e0;
+        --c-accent: #0e7490;
+        --c-accent-strong: #0b5c73;
+        --c-accent-warm: #f0a24b;
+    }
+
+    /* 烽火（战术夜色：墨绿底 + 荧光绿信号色 + 战术橙） */
+    :root[data-color-theme="beacon"] {
         --site-header-bg: #1c2b23;
         --site-header-bg-image:
             linear-gradient(180deg, rgba(198, 240, 106, 0.10) 0%, rgba(198, 240, 106, 0) 52%),
