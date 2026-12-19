@@ -13,142 +13,183 @@
 </div>
 <br/>
 
-Dooz 是一款专注阅读与写作的 [Hugo](https://gohugo.io) 博客主题：文章用 Markdown 写，多套排版样式可按篇切换，搜索、目录与评论开箱即用。
+Dooz 是一款专注阅读与写作的 [Hugo](https://gohugo.io) 博客主题。提供多套正文排版，可按文章切换；配色、侧栏与页面区块都能替换，可快速打造个性化的专属博客站点。
+
+- **多套正文排版**：按篇切换，技术文档、公众号、随笔、会议记录各有版式，示例站里能直接看到效果。
+- **多套配色**：default、purple、navy、terracotta、delta、rose，导航栏一键切换。
+- **阅读体验**：站内搜索、目录、代码块工具栏（一键复制、长代码折叠）、侧栏推荐与相关阅读。
+- **内容能力**：代码高亮、脚注、任务清单开箱即用，Mermaid 流程图与 KaTeX 公式按需加载。
+- **站点基础**：中英双语、桌面/平板/手机自适应、Giscus 或 Waline 评论、RSS 与 SEO 字段。
+
+**预览图：**
 
 ---
 
-![首页预览](https://github.com/hollson/hugo-theme-dooz/blob/master/images/screenshot-zh.png?raw=true)
-
+![首页预览](https://github.com/hollson/hugo-theme-dooz/blob/master/images/screenshot.jpg?raw=true)
 
 <br/>
 
-## 快速上手
+## 快速体验
 
-> 只需 Hugo 0.158 或更高版本。
-
-**1. 安装 Hugo**：按[官方文档](https://gohugo.io/installation/)选择对应系统的安装方式。安装完成后执行 `hugo version`，能输出版本号即表示安装成功。
-
-**2. 体验示例站**：先看效果再决定怎么搭，示例站包含近二十篇文章，覆盖全部多套正文样式。
+**1. 安装 Hugo**：按 [官方文档](https://gohugo.io/installation/) 安装对应平台的 Hugo（0.158 及以上）。
 
 ```bash
-git clone --depth 1 https://github.com/hollson/hugo-theme-dooz.git
-cd hugo-theme-dooz
-
-# 快捷方式：启动示例站（端口 1314）
-make run
+# 检查版本
+$ hugo version
+hugo v0.169.0
 ```
 
-没有安装 make，或想手动启动时，进入示例站目录执行：
+**2. 体验示例站**
+
+> 示例站带有多篇示例文章，覆盖 Markdown 语法与各种正文排版。
 
 ```bash
-cd exampleSite
-hugo server --themesDir ../.. -p 1314
+$ git clone --depth 1 https://github.com/hollson/hugo-theme-dooz.git
+$ cd hugo-theme-dooz
+
+# 快捷运行（启动示例站，端口 1314）
+$ make run
+
+# 手动运行（没有 make 的环境，直接用 hugo 原生命令）
+$ cd exampleSite
+$ hugo server --themesDir ../.. -p 1314
 ```
 
-访问 `http://localhost:1314` 即可浏览首页、文章页、分类、标签、搜索与侧栏。体验完可直接删除该目录。
+访问 `http://localhost:1314` 即可浏览完整站点。
 
-**3. 创建自己的站点并引入主题**
+<br/>
+
+## 快速建站
+
+### 创建站点
+
+从零建一个 Hugo 站点，把示例站的内容复刻过来，命令照抄即可。
 
 ```bash
-hugo new site my-blog
-cd my-blog
-git init
+# 新建站点并初始化仓库
+$ hugo new site my-blog
+$ cd my-blog
+$ git init
 
 # 引入 Dooz 主题
-git submodule add https://github.com/hollson/hugo-theme-dooz themes/hugo-theme-dooz
+$ git submodule add https://github.com/hollson/hugo-theme-dooz themes/hugo-theme-dooz
 
-# 使用已配置好的示例配置
-cp themes/hugo-theme-dooz/exampleSite/config.toml .
+# 用示例站内容初始化自己的站点（配置、示例文章、Makefile 一次到位）
+$ ./themes/hugo-theme-dooz/website_init.sh
 
-# 本地预览
-hugo server -D
+# 用 make 启动（端口 1313）
+$ make run
+
+# 手动启动
+$ hugo server -D
 ```
 
-再次访问 `http://localhost:1313`，看到的就是你自己的站点，配置、文章与样式都可以逐步替换。
+访问 `http://localhost:1313`，站点已经是你的了，接下来只需改配置。
+
+### 配置站点
+
+站点配置集中在根目录的 `config.toml`，示例站的每一项都带注释；不用逐项研究，先改下面这几项就够用。
+
+```toml
+# 站点基本信息
+baseURL = "https://your-domain.com/"
+title   = "我的博客"
+
+[params]
+  author    = "你的名字"                        # 作者名，显示在作者卡与文章署名
+  aphorism  = "写代码，也写生活"                 # 作者格言
+  city      = "BeiJing"                        # 所在城市，显示在作者卡
+  avatar    = "assets/avatar.jpg"              # 头像
+  themeName = "default"                        # 配色：default/purple/navy/terracotta/delta/rose
+  hero      = "assets/hero.jpg"                # 首页头图，每套配色都有配套图可换
+  slogan    = "分享点滴心得，温暖每一段探索之路。"   # 首页副标题
+  repo      = "https://github.com/you/repo"    # 导航栏 GitHub 按钮
+
+  # 导航栏的配色/简洁模式切换按钮，默认关闭
+  themeSwitcher = true
+
+  # 社交链接：作者卡图标与页脚链接，留空即隐藏
+  github = "https://github.com/you"
+  authorLinks = [
+    { name = "GitHub", url = "https://github.com/you" },
+    { name = "RSS",    url = "/index.xml" },
+  ]
+
+  # 品牌与页脚
+  logo          = "assets/logo.png"      # 导航栏图片 Logo，不填则用 logoText 文字
+  favicon       = "assets/favicon.ico"   # 站点图标
+  email         = "you@example.com"      # 联系方式，显示在作者卡
+  footerTagline = "写代码，也写生活"        # 页脚标语
+  footerGroups  = [
+    { title = "技术", items = [ { name = "GitHub", url = "https://github.com/you" } ] },
+    { title = "社区", items = [ { name = "Mastodon", url = "https://mastodon.social" } ] },
+  ]
+
+  # 首页文案与侧栏组件（featured/recent/categories/tags/archives/toc/related/recommended）
+  heroTitle      = "我的博客"
+  welcome        = "欢迎来到我的博客！"
+  sidebarHome    = ["featured", "categories", "tags"]
+  sidebarArticle = ["toc", "related", "categories", "tags"]
+
+  # 评论：Giscus 或 Waline，填上 ID 后自动出现在文章页
+  [params.comments]
+    provider = "giscus"
+    [params.comments.giscus]
+      repo       = "you/your-repo"
+      repoId     = "R_xxxxxxxx"
+      category   = "Comments"
+      categoryId = "DIC_xxxxxxxx"
+```
+
+分页、SEO、统计（百度 / GA4）、多语言菜单等其余配置同样写在 `config.toml` 注释里；中文和英文的完整样例在 `exampleSite/config-samples/`。
 
 <br/>
 
-## 写作与排版
+## 创建文章
 
-![文章页预览](https://github.com/hollson/hugo-theme-dooz/blob/master/images/preview-article-zh.png?raw=true)
-
-文章放在 `content/post/` 目录下。执行下面的命令会按主题模板生成一篇带注释的新文章，填写 front matter 后即可写作：
+执行下面的命令会按主题模板生成一篇带注释的新文章，填写 front matter 后即可写作：
 
 ```bash
-hugo new post/hello.md
+$ make new hello.md               # 默认 post 模板
+$ make new hello.md kind=guide    # 换 guide 模板（还有 note / design / mood / wxchat）
 ```
+
+等价于 `hugo new content post/hello.md`（带 `kind=` 时追加 `--kind`），文章统一放在 `content/post/`。
 
 ```yaml
 ---
 title: "我的第一篇文章"
 date: 2026-01-01T10:00:00+08:00
 description: "一句话概括文章内容，用于列表展示与搜索结果。"
-tags: ["随笔"]
-cover_image: "/post/cover.jpg"   # 列表缩略图，可省略
-mdTheme: "essay-songyan"         # 本篇正文样式，可省略
-pinned: false                    # 置顶
-weight: 100                      # 数值越小越靠前
+categories: ["技术"]              # 一级分类
+tags: ["Hugo", "教程"]            # 标签
+series: "Hugo 入门"               # 系列，同系列文章互为相关阅读
+cover_image: "/post/cover.jpg"    # 列表缩略图，可省略
+hero_image: "/assets/blog.jpg"    # 文章头图，可省略
+mdTheme: "essay-songyan"          # 本篇正文样式，可省略
+pinned: false                     # 置顶
+weight: 100                       # 数值越小越靠前
+draft: false                      # true 为草稿，不参与发布
 ---
 ```
 
-常用字段的作用：
+_更多内容，参考 `archetypes/post.md`_
 
-| 字段 | 作用 |
-| :--- | :--- |
-| `title` / `date` | 标题与发布时间，列表按时间倒序排列 |
-| `description` | 摘要，显示在列表与搜索结果中 |
-| `tags` / `categories` | 标签与分类，自动生成归档页 |
-| `cover_image` | 列表缩略图，不填则显示纯文字卡片 |
-| `mdTheme` | 本篇使用的正文样式，优先于全站默认 |
-| `pinned` / `weight` | 置顶与排序，`weight` 不写时按 100 处理 |
-
-正文使用标准 Markdown：标题、列表、表格、图片、引用、任务清单、代码块均可直接书写。代码块自动识别语言、支持一键复制与长代码折叠；需要流程图或公式时，在 front matter 加 `libraries: ["mermaid"]` 或 `["katex"]` 按需加载。
-
-<br/>
-
-## 样式外观
-
-**正文样式**可按文章切换，也可设置全站默认：
-
-```yaml
-mdTheme: "dev-linear"
-```
-
-```toml
-# config.toml
-[params]
-  markdownTheme = "dev-linear"
-```
-
-样式按适用场景划分：
-
-- 产品评论、行业长文：`editorial-sspai`、`editorial-latepost`
-- 散文、随笔、书评：`essay-songyan`
-- 技术文档、接口说明、教程：`dev-linear`、`dev-tech-blue`、`dev-wechat-green`
-- 活动通知、工作坊招募：`meetup-vibrant`、`meetup-aurora`
-- 节日公告、年末总结：`daily-festive-red`
-- 说明文档、配置手册：`plain-github`
-
-**主题色**可选，改一个参数即可整站生效：
-
-```toml
-[params]
-  themeName = "navy"   # default / delta / navy / purple / terracotta / rose
-```
-
-**站点信息**：标题、作者、头像、标语、页脚与社交账号均在 `config.toml` 中，每项附有中文注释。搜索、目录、评论与远程公告默认已配置，评论填入自己的仓库信息后即可启用。
-
-**导航「主题」切换器**默认关闭；需要运行时切换配色 / 精简模式时，在 `[params]` 里加 `themeSwitcher = true`（示例站已开启）。
-
-**打赏**属于站点个性化内容：在站点 `layouts/partials/widget-reward.html` 放置自己的实现，并设置 `[params] reward = true`，主题会在文章正文后自动渲染。
+**重要提醒**：我们主张对文章仅做一级或二级分类，`content/post` 下的目录结构就是分类结构，更深目录的文章都会视作二级分类。
 
 <br/>
 
 ## 发布上线
 
-从本地写作到域名绑定与自动部署，完整步骤见示例站中的这篇文章：[**Hugo 静态博客搭建与发布指南 →**](exampleSite/content/post/hugo-static-blog-guide.md)
+站点建好后，如何发布到 GitHub Pages 或个人服务器？可参考 [**Hugo 静态博客搭建与发布指南 →**](exampleSite/content/post/hugo-static-blog-guide.md)
 
-GitHub Pages、Vercel 与 Netlify 均可用于托管，免费额度通常可以满足个人博客的需求。
+_GitHub Pages、Vercel 与 Netlify 均可用于托管，免费额度通常可以满足个人博客的需求。_
+
+<br/>
+
+## 主题演示
+
+![主题风格示例](https://github.com/hollson/hugo-theme-dooz/blob/master/images/themes.jpg?raw=true)
 
 <br/>
 

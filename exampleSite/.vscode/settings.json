@@ -1,0 +1,133 @@
+{
+  // ============================================================
+  // General editor settings (Hugo static blog)
+  // ============================================================
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": true,
+  "editor.formatOnSave": false,
+  "editor.formatOnType": false,
+  "files.eol": "\n",
+  "editor.unicodeHighlight.ambiguousCharacters": false,
+
+
+
+  // ============================================================
+  // Hugo content and templates
+  // ============================================================
+  // Match goldmark settings in config.toml: hardWraps / linkify / typographer
+  "markdown.preview.breaks": true,
+  "markdown.preview.linkify": true,
+  "markdown.preview.typographer": true,
+  "markdown.preview.frontMatter": "hide",
+
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.formatOnSave": false
+  },
+  // layouts/*.html contains Go template syntax, so skip format-on-save
+  "[html]": {
+    "editor.tabSize": 4,
+    "editor.wordWrap": "on",
+    "editor.formatOnSave": false
+  },
+  // .go files under content are post samples; follow the Go convention and use tabs
+  "[go]": {
+    "editor.insertSpaces": false,
+    "editor.detectIndentation": false,
+    "editor.tabSize": 4
+  },
+  // Makefile recipes must be indented with tabs
+  "[makefile]": {
+    "editor.insertSpaces": false,
+    "editor.detectIndentation": false,
+    "editor.tabSize": 4
+  },
+  // Let the installed Prettier format editor config files
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+
+  // ============================================================
+  // Exclude Hugo build output and third-party static assets
+  // ============================================================
+  "search.useIgnoreFiles": true,
+  "files.exclude": {
+    // ============================================================
+    // Scope: project root only; the themes/ submodule is not affected
+    //   VS Code anchors glob patterns against the full relative path (^...$):
+    //     "layouts"     -> ^layouts$    matches the root-level layouts only
+    //     "**/layouts"  -> ^.*layouts$  matches at any depth (hits themes too)
+    //     "/layouts"    -> ^[/\\]layouts$  never matches; do not use
+    //   So never prefix with "**/" here: bare paths relative to the
+    //   workspace root are all you need
+    // ============================================================
+
+    // Always hidden (project root)
+    ".github": true,
+    ".env": true,
+    ".playwright-cli": true,
+    ".publisher": true,
+    ".qoder": true,
+    ".trash": true,
+    "_gen": true,
+    "archetypes": true,
+    "layouts": true,
+    "mafool-asset": true,
+    "node_modules": true,
+    "public": true,
+    "resources": true,
+    "scripts": true,
+
+    // Rarely used
+    "content/about": true,
+
+    // Occasionally checked
+    // ".vscode": true,
+    "static/assets": true,
+    // "themes": true,
+    "config": true,
+    ".agent": true,
+
+    // OS junk files: hidden at any depth (same-named files inside themes are
+    // hidden too; source files stay visible)
+    "**/.DS_Store": true,
+    "**/.hugo_build.lock": true,
+    "**/*.tar.gz": true,
+
+    // Exception: the whole themes/ subtree is exempt from the rules above
+    // (silently ignored on VS Code < 1.87, other rules keep working)
+    "!themes": true,
+  },
+  "search.exclude": {
+    "**/public/**": true,
+    "**/.publisher/**": true,
+    "**/resources/**": true,
+    "**/themes/**/exampleSite/**": true,
+    "**/*.min.js": true,
+    "**/*.min.css": true,
+    "**/*.map": true
+  },
+  "files.watcherExclude": {
+    "**/.publisher/**": true,
+    "**/public/**": true,
+    "**/resources/**": true,
+    "**/.git/objects/**": true
+  },
+
+  // ============================================================
+  // Explorer
+  // ============================================================
+  "explorer.compactFolders": false,
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    // "config.toml": "hugo.toml,hugo.yaml,hugo.json,.gitmodules",
+    "README.md": "README*.md,.resource-whitelist.txt,LICENSE,Makefile,config.toml,CHANGELOG.md,.gitignore,hugo.toml,hugo.yaml,hugo.json,.gitmodules"
+  }
+}

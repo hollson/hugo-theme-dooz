@@ -6,155 +6,196 @@
 <a href="https://github.com/hollson/hugo-theme-dooz/tree/master/exampleSite/content/post"><img src="https://img.shields.io/badge/Typography-10%20themes-6f42c1?style=flat-square" alt="Typography"></a>
 <a href="https://github.com/hollson/hugo-theme-dooz/blob/master/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License"></a>
 <br/>
-<b>A Hugo blog theme built for reading and free to customize</b>
+<b>A Hugo blog theme built for reading, free to customize</b>
 <br/>
 <a href="README.md">English</a> | <a href="README.zh.md">中文</a>
 <br/><br/>
 </div>
 <br/>
 
-Dooz is a [Hugo](https://gohugo.io) blog theme built for reading and writing: posts in Markdown, typography switchable per article, and search, table of contents and comments ready out of the box.
+Dooz is a [Hugo](https://gohugo.io) blog theme focused on reading and writing: typography switches per article, while colours, sidebar and page blocks stay replaceable, so a personal blog can be set up quickly.
+
+- **Typography**: per-article switching; technical docs, WeChat-style posts, essays and meetup notes each get their own layout, all visible in the example site.
+- **Colour presets**: default, purple, navy, terracotta, delta, rose, switchable from the navbar.
+- **Reading**: built-in search, table of contents, code-block toolbar (copy, long-code folding), sidebar recommendations and related posts.
+- **Content**: syntax highlighting, footnotes and task lists out of the box; Mermaid diagrams and KaTeX math on demand.
+- **Foundations**: bilingual, responsive on desktop/tablet/mobile, Giscus or Waline comments, RSS and SEO fields.
+
+**Preview:**
 
 ---
 
-![Home page preview](https://github.com/hollson/hugo-theme-dooz/blob/master/images/screenshot.png?raw=true)
-
+![Home page preview](https://github.com/hollson/hugo-theme-dooz/blob/master/images/screenshot.jpg?raw=true)
 
 <br/>
 
 ## Quick start
 
-> Requires Hugo 0.158 or newer.
-
-**1. Install Hugo**: follow the [official guide](https://gohugo.io/installation/) for your platform. Run `hugo version` afterwards; a version number means it is ready.
-
-**2. Try the example site**: see the result before building your own. It contains nearly twenty posts and covers every typography style.
+**1. Install Hugo**: follow the [official guide](https://gohugo.io/installation/) for your platform (0.158 or newer).
 
 ```bash
-git clone --depth 1 https://github.com/hollson/hugo-theme-dooz.git
-cd hugo-theme-dooz
-
-# Shortcut: start the example site (port 1314)
-make run
+# check the version
+$ hugo version
+hugo v0.169.0
 ```
 
-Without make, or to start it manually:
+**2. Try the example site**
+
+> Several sample posts cover Markdown syntax and every typography style.
 
 ```bash
-cd exampleSite
-hugo server --themesDir ../.. -p 1314
+$ git clone --depth 1 https://github.com/hollson/hugo-theme-dooz.git
+$ cd hugo-theme-dooz
+
+# quick run (example site on port 1314)
+$ make run
+
+# manual run (no make? use hugo directly)
+$ cd exampleSite
+$ hugo server --themesDir ../.. -p 1314
 ```
 
-Open `http://localhost:1314` to browse the home page, article page, categories, tags, search and sidebar. Delete the folder when you are done.
-
-**3. Create your site and add the theme**
-
-```bash
-hugo new site my-blog
-cd my-blog
-git init
-
-# Add the Dooz theme
-git submodule add https://github.com/hollson/hugo-theme-dooz themes/hugo-theme-dooz
-
-# Use the prepared example configuration
-cp themes/hugo-theme-dooz/exampleSite/config.toml .
-
-# Preview locally
-hugo server -D
-```
-
-Open `http://localhost:1313` again: this is now your own site. Configuration, posts and styles can be replaced step by step.
+Open `http://localhost:1314` to browse the full site.
 
 <br/>
 
-## Writing and formatting
+## Build your site
 
-![Article page preview](https://github.com/hollson/hugo-theme-dooz/blob/master/images/preview-article.png?raw=true)
+### Create the site
 
-Posts live in `content/post/`. The command below creates a post from the theme's archetype, with comments explaining each field:
+Create a Hugo site from scratch and copy the example site into it; the commands run as-is.
 
 ```bash
-hugo new post/hello.md
+# create the site and initialise the repository
+$ hugo new site my-blog
+$ cd my-blog
+$ git init
+
+# add the Dooz theme
+$ git submodule add https://github.com/hollson/hugo-theme-dooz themes/hugo-theme-dooz
+
+# initialise the site from the example site (config, sample posts, Makefile)
+$ ./themes/hugo-theme-dooz/website_init.sh
+
+# start with make (port 1313)
+$ make run
+
+# or start manually
+$ hugo server -D
 ```
+
+Open `http://localhost:1313`: the site is yours, and only the configuration is left to change.
+
+### Configure the site
+
+All configuration lives in `config.toml` at the site root, and every option is commented in the example site. No need to read it all; the items below are enough to get going.
+
+```toml
+# site basics
+baseURL = "https://your-domain.com/"
+title   = "My Blog"
+
+[params]
+  author    = "Your Name"                       # shown on the author card and bylines
+  aphorism  = "Write code. Live life."          # author one-liner
+  city      = "BeiJing"                         # shown on the author card
+  avatar    = "assets/avatar.jpg"               # author avatar
+  themeName = "default"                         # preset: default/purple/navy/terracotta/delta/rose
+  hero      = "assets/hero.jpg"                 # home hero image, each preset ships its own
+  slogan    = "Share small notes, warm every path."   # hero subtitle
+  repo      = "https://github.com/you/repo"     # GitHub button in the navbar
+
+  # navbar colour / slim mode switcher, off by default
+  themeSwitcher = true
+
+  # social links: author-card icons and footer links; leave empty to hide
+  github = "https://github.com/you"
+  authorLinks = [
+    { name = "GitHub", url = "https://github.com/you" },
+    { name = "RSS",    url = "/index.xml" },
+  ]
+
+  # brand and footer
+  logo          = "assets/logo.png"      # navbar image logo, falls back to logoText
+  favicon       = "assets/favicon.ico"   # site icon
+  email         = "you@example.com"      # contact on the author card
+  footerTagline = "Write code. Live life."   # footer tagline
+  footerGroups  = [
+    { title = "Technical", items = [ { name = "GitHub", url = "https://github.com/you" } ] },
+    { title = "Community", items = [ { name = "Mastodon", url = "https://mastodon.social" } ] },
+  ]
+
+  # home copy and sidebar widgets (featured/recent/categories/tags/archives/toc/related/recommended)
+  heroTitle      = "My Blog"
+  welcome        = "Welcome to my blog!"
+  sidebarHome    = ["featured", "categories", "tags"]
+  sidebarArticle = ["toc", "related", "categories", "tags"]
+
+  # comments: Giscus or Waline, shown on posts once the IDs are filled in
+  [params.comments]
+    provider = "giscus"
+    [params.comments.giscus]
+      repo       = "you/your-repo"
+      repoId     = "R_xxxxxxxx"
+      category   = "Comments"
+      categoryId = "DIC_xxxxxxxx"
+```
+
+Pagination, SEO, analytics (Baidu / GA4), multilingual menus and more are documented in the `config.toml` comments; full Chinese and English samples live in `exampleSite/config-samples/`.
+
+<br/>
+
+## Create a post
+
+The command below creates a post from the theme archetype, with every field commented; fill in the front matter and start writing.
+
+```bash
+$ make new hello.md               # default post archetype
+$ make new hello.md kind=guide    # guide archetype (also note / design / mood / wxchat)
+```
+
+Equivalent to `hugo new content post/hello.md` (`--kind` is appended when `kind=` is given); posts live in `content/post/`.
 
 ```yaml
 ---
 title: "My first post"
 date: 2026-01-01T10:00:00+08:00
 description: "One sentence summarising the post, used in lists and search results."
-tags: ["Notes"]
-cover_image: "/post/cover.jpg"   # list thumbnail, optional
-mdTheme: "essay-songyan"         # typography for this post, optional
-pinned: false                    # pin to top
-weight: 100                      # lower value ranks higher
+categories: ["Tech"]                      # first-level category
+tags: ["Hugo", "Tutorial"]                # tags
+series: "Getting Started with Hugo"       # posts in one series become related reading
+cover_image: "/post/cover.jpg"            # list thumbnail, optional
+hero_image: "/assets/blog.jpg"            # post hero image, optional
+mdTheme: "essay-songyan"                  # typography for this post, optional
+pinned: false                             # pin to top
+weight: 100                               # lower value ranks higher
+draft: false                              # true marks a draft, never published
 ---
 ```
 
-What the common fields do:
+_See `archetypes/post.md` for the full list._
 
-| Field | Purpose |
-| :--- | :--- |
-| `title` / `date` | Title and publish time; lists are ordered newest first |
-| `description` | Summary shown in lists and search results |
-| `tags` / `categories` | Tags and categories; archive pages are generated automatically |
-| `cover_image` | List thumbnail; without it the card is text only |
-| `mdTheme` | Typography for this post, overriding the site default |
-| `pinned` / `weight` | Pinning and ordering; `weight` defaults to 100 when omitted |
-
-Body text uses standard Markdown: headings, lists, tables, images, blockquotes, task lists and code blocks all work directly. Code blocks detect the language and support one-click copy and long-code folding; for diagrams or formulas, add `libraries: ["mermaid"]` or `["katex"]` to load them on demand.
+**Note**: one- or two-level categories only. The directory layout under `content/post` is the category structure, and posts in deeper directories count as the second level.
 
 <br/>
 
-## Styles
+## Publish
 
-**Typography** can be set per post or as a site-wide default:
+How do you get a finished site onto GitHub Pages or your own server? See the [**Hugo static blog build and deploy guide →**](exampleSite/content/post/hugo-static-blog-guide.md)
 
-```yaml
-mdTheme: "dev-linear"
-```
-
-```toml
-# config.toml
-[params]
-  markdownTheme = "dev-linear"
-```
-
-Styles by use case:
-
-- Product reviews and long-form analysis: `editorial-sspai`, `editorial-latepost`
-- Essays, notes and book reviews: `essay-songyan`
-- Technical docs, API references and tutorials: `dev-linear`, `dev-tech-blue`, `dev-wechat-green`
-- Event notices and workshop invitations: `meetup-vibrant`, `meetup-aurora`
-- Holiday announcements and year-end reviews: `daily-festive-red`
-- Manuals and configuration guides: `plain-github`
-
-**Color themes** are optional; one parameter changes the whole site:
-
-```toml
-[params]
-  themeName = "navy"   # default / delta / navy / purple / terracotta / rose
-```
-
-**Site details**: title, author, avatar, slogan, footer and social accounts are set in `config.toml`, each field annotated. Search, table of contents, comments and the remote announcement are preconfigured; comments start working once your own repository details are filled in.
-
-**Nav theme switcher** is off by default. Add `themeSwitcher = true` under `[params]` to toggle color presets and slim mode at runtime (enabled in the demo site).
-
-**Reward (打赏)** is site-specific content: drop your own `layouts/partials/widget-reward.html` into the site and set `[params] reward = true`; the theme renders it after the article body.
+_GitHub Pages, Vercel and Netlify all work; free tiers are usually enough for a personal blog._
 
 <br/>
 
-## Publishing
+## Theme showcase
 
-From local writing to domain binding and automated deployment, the full steps are in this example post: [**Building and publishing a Hugo blog →**](exampleSite/content/post/hugo-static-blog-guide.md)
-
-GitHub Pages, Vercel and Netlify all work; free tiers usually cover a personal blog.
+![Theme style examples](https://github.com/hollson/hugo-theme-dooz/blob/master/images/themes.jpg?raw=true)
 
 <br/>
 
 ## Feedback
 
-Found a problem or have a suggestion? [Open an issue](https://github.com/hollson/hugo-theme-dooz/issues). If the theme helps you, a **Star** is appreciated.
+Questions and suggestions are welcome in the [issue tracker](https://github.com/hollson/hugo-theme-dooz/issues). If the theme helps you, a **Star** is appreciated.
 
 <br/>
 
