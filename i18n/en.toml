@@ -299,3 +299,19 @@ other = "About me"
 
 [authorAboutSub]
 other = "Bio · Contact"
+
+[moreFeatured]
+other = "More featured"
+
+[noFeatured]
+other = "No featured posts yet"
+
+[listPostsUnit]
+other = "posts"
+
+[listWordsUnit]
+other = "words"
+
+[listSpan]
+other = "time span"
+

@@ -293,3 +293,19 @@ other = "关于我"
 
 [authorAboutSub]
 other = "履历 · 联系方式"
+
+[moreFeatured]
+other = "更多精选"
+
+[noFeatured]
+other = "还没有精选文章"
+
+[listPostsUnit]
+other = "篇文章"
+
+[listWordsUnit]
+other = "字"
+
+[listSpan]
+other = "时间跨度"
+

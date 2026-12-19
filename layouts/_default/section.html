@@ -1,0 +1,11 @@
+{{ define "header" }}
+{{ partial "header-norm" . }}
+{{ end }}
+
+{{ define "main" }}
+{{ partial "layout/page-columns.html" (dict
+    "page" .
+    "mainPartial" "pages/section-main.html"
+    "sidebarPartial" "pages/list-sidebar.html"
+) }}
+{{ end }}

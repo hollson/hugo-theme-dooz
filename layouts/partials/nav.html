@@ -75,6 +75,8 @@
                 </div>
             </div>
             {{ end }}
+            {{ $featuredURL := "featured/" | relURL }}
+            <a class="navbar-item{{ if hasPrefix $currentRel $featuredURL }} is-current{{ end }}" href='{{ "featured/" | relURL }}'{{ if hasPrefix $currentRel $featuredURL }} aria-current="page"{{ end }}>{{ i18n "featured" }}</a>
             <a class="navbar-item{{ if hasPrefix $currentRel $tagsURL }} is-current{{ end }}" href='{{ "tags/" | relURL }}'{{ if hasPrefix $currentRel $tagsURL }} aria-current="page"{{ end }}>{{i18n "tags"}}</a>
             <a class="navbar-item{{ if hasPrefix $currentRel $archivesURL }} is-current{{ end }}" href='{{ "archives" | relURL }}'{{ if hasPrefix $currentRel $archivesURL }} aria-current="page"{{ end }}>{{i18n "archives"}} </a>
             <a class="navbar-item{{ if hasPrefix $currentRel $aboutURL }} is-current{{ end }}" href='{{ "about" | relURL }}'{{ if hasPrefix $currentRel $aboutURL }} aria-current="page"{{ end }}>{{i18n "about"}}</a>
@@ -87,7 +89,7 @@
                 </a>
             </span>
             {{ end }}
-            <a class="navbar-item nav-author" href='{{ "author/" | relURL }}'>
+            <a class="navbar-item nav-author" href='{{ "about/" | relURL }}'>
                 {{ with .Site.Params.avatar }}<img class="nav-author-avatar" src="{{ . | relURL }}" alt="{{ i18n "authorAvatar" }}">{{ end }}
                 <span class="nav-author-name">{{ .Site.Params.author }}</span>
             </a>

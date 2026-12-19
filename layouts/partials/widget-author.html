@@ -2,8 +2,10 @@
     <div class="card-content container has-text-centered">
         <div class="container">
             {{ with .Site.Params.avatar }}
-            <figure class="image  container has-text-centered" style="width: 66%;">
-                <img src="{{ . | relURL }}" alt="{{ i18n "authorAvatar" }}" style="border-radius: 50%; object-fit: cover;">
+            <figure class="image container has-text-centered author-card-figure" style="width: 66%;">
+                <a class="author-card-avatar-link" href='{{ "about/" | relURL }}' aria-label="{{ i18n "about" }}" title="{{ i18n "about" }}">
+                    <img src="{{ . | relURL }}" alt="{{ i18n "authorAvatar" }}" style="border-radius: 50%; object-fit: cover;">
+                </a>
             </figure>
             {{ end }}
         </div>

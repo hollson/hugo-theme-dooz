@@ -2,9 +2,7 @@
 {{ $paginator := .Paginate $posts }}
 <div class="tile is-child box">
     <div class="content">
-        <h3 class="term-title">{{ if eq .Type "tags" }}#{{ end }}{{ .Title }}</h3>
-        <p class="term-count">{{ i18n "termPostCount" (len $posts) }}</p>
-        <hr>
+        {{ partial "list-intro.html" (dict "page" . "posts" $posts "kind" .Type "crumb" true) }}
         {{ range $paginator.Pages }}
         <article class="media post-list-item">
             <div class="media-content">
