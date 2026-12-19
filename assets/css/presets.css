@@ -236,6 +236,128 @@
 }
 
 /* ============================================================
+ * 深海（themeName = "ocean"）：海底氛围
+ * Hero 用 assets/hero-ocean.webp（由 heroByTheme.ocean 注入），其余气泡、游鱼、光标
+ * 仍是纯 CSS + 内联 SVG；动效克制，均提供 prefers-reduced-motion 降级。
+ * ============================================================ */
+:root[data-color-theme="ocean"] {
+    --c-bg: #f5fafc;
+    --c-surface-soft: rgba(255, 255, 255, 0.66);
+    --c-line: #e2f0f5;
+    --c-border: rgba(14, 116, 144, 0.10);
+    --c-border-faint: rgba(14, 116, 144, 0.06);
+}
+
+/* Hero：图片由 heroByTheme.ocean 提供（assets/hero-ocean.webp），
+   这里只压一层极淡的深水色，让照片更贴近配色的青绿基调 */
+:root[data-color-theme="ocean"] #hero.hero-gradient::after {
+    background-image:
+        linear-gradient(180deg, rgba(8, 48, 68, 0.16), rgba(8, 48, 68, 0.24)),
+        var(--hero-image, none);
+}
+
+/* 气泡：复用 rose-bubbles 的 6 个 span，换成浅青上浮 */
+:root[data-color-theme="ocean"] .dooz-bubbles {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 68%, rgba(0, 0, 0, 0.4) 90%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 68%, rgba(0, 0, 0, 0.4) 90%, transparent 100%);
+}
+
+:root[data-color-theme="ocean"] .dooz-bubbles span {
+    position: absolute;
+    bottom: -14vmax;
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 30%,
+        rgba(255, 255, 255, 0.92) 0%,
+        rgba(198, 236, 250, 0.44) 34%,
+        rgba(96, 178, 208, 0.22) 64%,
+        rgba(14, 116, 144, 0.08) 100%);
+    box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.72), 0 6px 22px rgba(10, 80, 110, 0.06);
+    opacity: 0;
+    animation: oceanBubbleRise 34s linear infinite;
+    will-change: transform, opacity;
+}
+
+:root[data-color-theme="ocean"] .dooz-bubbles span:nth-child(1) { left: 8%;  width: 4.2vmax; height: 4.2vmax; animation-delay: 0s;   animation-duration: 34s; }
+:root[data-color-theme="ocean"] .dooz-bubbles span:nth-child(2) { left: 22%; width: 2.6vmax; height: 2.6vmax; animation-delay: 6s;   animation-duration: 28s; }
+:root[data-color-theme="ocean"] .dooz-bubbles span:nth-child(3) { left: 38%; width: 3.4vmax; height: 3.4vmax; animation-delay: 13s;  animation-duration: 40s; }
+:root[data-color-theme="ocean"] .dooz-bubbles span:nth-child(4) { left: 56%; width: 2.2vmax; height: 2.2vmax; animation-delay: 3s;   animation-duration: 30s; }
+:root[data-color-theme="ocean"] .dooz-bubbles span:nth-child(5) { left: 74%; width: 3.6vmax; height: 3.6vmax; animation-delay: 19s;  animation-duration: 38s; }
+:root[data-color-theme="ocean"] .dooz-bubbles span:nth-child(6) { left: 89%; width: 2.8vmax; height: 2.8vmax; animation-delay: 9s;   animation-duration: 32s; }
+
+@keyframes oceanBubbleRise {
+    0%   { transform: translate3d(0, 0, 0) scale(0.9); opacity: 0; }
+    10%  { opacity: 0.85; }
+    72%  { opacity: 0.5; }
+    100% { transform: translate3d(3vmax, -112vh, 0) scale(1.06); opacity: 0; }
+}
+
+/* 一条小鱼：内联 SVG，慢速横穿底部，淡到不抢阅读 */
+:root[data-color-theme="ocean"] .dooz-bubbles::after {
+    content: "";
+    position: absolute;
+    left: -14vmax;
+    bottom: 14vh;
+    width: 7vmax;
+    height: 3.2vmax;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'%3E%3Cpath d='M7 12c6-6.4 17.5-7.6 25.4-3.8 3 1.2 6 2.9 8.1 3.8-2.1.9-5.1 2.6-8.1 3.8C24.5 19.6 13 18.4 7 12Z' fill='%237fd3e8' opacity='.5'/%3E%3Cpath d='M3 12 11.5 6.2v11.6Z' fill='%237fd3e8' opacity='.38'/%3E%3C/svg%3E") no-repeat center / contain;
+    opacity: 0;
+    animation: oceanFishSwim 58s linear infinite;
+    will-change: transform, opacity;
+}
+
+@keyframes oceanFishSwim {
+    0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+    6%   { opacity: 0.5; }
+    48%  { transform: translate3d(112vw, -4vh, 0); opacity: 0.5; }
+    54%  { opacity: 0; }
+    100% { transform: translate3d(112vw, -4vh, 0); opacity: 0; }
+}
+
+/* 光标：一个水色小圆环，交互元素仍是手型 */
+:root[data-color-theme="ocean"] body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='6.2' fill='none' stroke='%230e7490' stroke-width='1.5' opacity='.75'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='%230e7490' opacity='.9'/%3E%3C/svg%3E") 12 12, auto;
+}
+
+:root[data-color-theme="ocean"] a,
+:root[data-color-theme="ocean"] button,
+:root[data-color-theme="ocean"] summary,
+:root[data-color-theme="ocean"] label[for],
+:root[data-color-theme="ocean"] [role="button"] {
+    cursor: pointer;
+}
+
+/* 选区与细部：水色高亮，链接下划线带一点青 */
+:root[data-color-theme="ocean"] ::selection {
+    background: #d5f0f7;
+    color: #0a3550;
+}
+
+:root[data-color-theme="ocean"] .post-content a:not(.button):not(.tag),
+:root[data-color-theme="ocean"] .summary a {
+    text-decoration-color: rgba(14, 116, 144, 0.32);
+    text-underline-offset: 0.18em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-color-theme="ocean"] .dooz-bubbles span,
+    :root[data-color-theme="ocean"] .dooz-bubbles::after {
+        animation: none;
+    }
+    :root[data-color-theme="ocean"] .dooz-bubbles span {
+        opacity: 0.45;
+    }
+    :root[data-color-theme="ocean"] .dooz-bubbles::after {
+        opacity: 0.35;
+    }
+}
+
+/* ============================================================
  * 烽火（beacon）：战术夜色装饰
  * 只在 data-color-theme="beacon" 下生效，不改其它配色的观感。
  * ============================================================ */
