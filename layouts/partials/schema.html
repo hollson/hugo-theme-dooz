@@ -1,0 +1,40 @@
+{{- /* 结构化数据：让搜索引擎与 AI 知道这是谁写的、什么时候发的。只输出 JSON-LD，不产生可见内容 */ -}}
+{{- $author := .Site.Params.author | default .Site.Title -}}
+{{- $siteURL := .Site.BaseURL -}}
+{{- $desc := .Description | default .Summary | default .Site.Params.description -}}
+{{- $image := "" -}}
+{{- with .Params.images }}{{ $image = index . 0 | absURL }}{{ end -}}
+{{- if and (not $image) .Params.hero_image }}{{ $image = .Params.hero_image | absURL }}{{ end -}}
+{{- if not $image }}{{ with .Site.Params.avatar }}{{ $image = . | absURL }}{{ end }}{{ end -}}
+{{- if .IsHome -}}
+<script type="application/ld+json">
+{{- dict
+    "@context" "https://schema.org"
+    "@type" "WebSite"
+    "name" .Site.Title
+    "url" $siteURL
+    "description" .Site.Params.description
+    "inLanguage" .Site.Language.Locale
+    "publisher" (dict "@type" "Person" "name" $author "url" (.Site.Params.github | default $siteURL))
+    | jsonify | safeJS }}
+</script>
+{{- else if .IsPage -}}
+<script type="application/ld+json">
+{{- dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" .Title
+    "description" ($desc | plainify | truncate 200 "")
+    "url" .Permalink
+    "datePublished" (.Date.Format "2006-01-02T15:04:05-07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")
+    "inLanguage" .Site.Language.Locale
+    "author" (dict "@type" "Person" "name" $author "url" (.Site.Params.github | default $siteURL))
+    "publisher" (dict "@type" "Person" "name" $author)
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+    "image" ($image | default "")
+    "keywords" (delimit (.Params.tags | default slice) ", ")
+    "wordCount" .WordCount
+    | jsonify | safeJS }}
+</script>
+{{- end -}}
