@@ -6,8 +6,7 @@
 <a href="https://github.com/hollson/hugo-theme-dooz/tree/master/exampleSite/content/post"><img src="https://img.shields.io/badge/Typography-per%20article-6f42c1?style=flat-square" alt="Typography"></a>
 <a href="https://github.com/hollson/hugo-theme-dooz/blob/master/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License"></a>
 <br/>
-<b>一款注重阅读体验、可自由定制的 Hugo 博客主题</b>
-<br/>
+<b>一款注重阅读体验、可自由定制的 Hugo 博客主题</b><br/><br/>
 <a href="README.md">English</a> | <a href="README.zh.md">中文</a>
 <br/><br/>
 </div>
@@ -22,9 +21,10 @@ Dooz 是一款专注阅读与写作的 [Hugo](https://gohugo.io) 博客主题。
 - **内容能力**：代码高亮、脚注、任务清单开箱即用，Mermaid 流程图与 KaTeX 公式按需加载。
 - **站点基础**：中英双语、桌面/平板/手机自适应、Giscus 或 Waline 评论、RSS 与 SEO 字段。
 
-**预览图：**
 
 ---
+
+<p align="center"><em>排版跟着文章走，配色跟着心情走。</em></p>
 
 ![排版跟着文章走，配色跟着心情走](images/screenshot.jpg?raw=true)
 

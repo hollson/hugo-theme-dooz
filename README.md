@@ -6,12 +6,10 @@
 <a href="https://github.com/hollson/hugo-theme-dooz/tree/master/exampleSite/content/post"><img src="https://img.shields.io/badge/Typography-per%20article-6f42c1?style=flat-square" alt="Typography"></a>
 <a href="https://github.com/hollson/hugo-theme-dooz/blob/master/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License"></a>
 <br/>
-<b>A Hugo blog theme built for reading, free to customize</b>
-<br/>
+<b>A Hugo blog theme built for reading, free to customize</b><br/><br/>
 <a href="README.md">English</a> | <a href="README.zh.md">中文</a>
 <br/><br/>
 </div>
-
 <br/>
 
 Dooz is a [Hugo](https://gohugo.io) blog theme focused on reading and writing: typography switches per article, while colours, sidebar and page blocks stay replaceable, so a personal blog can be set up quickly.
@@ -22,11 +20,11 @@ Dooz is a [Hugo](https://gohugo.io) blog theme focused on reading and writing: t
 - **Content**: syntax highlighting, footnotes and task lists out of the box; Mermaid diagrams and KaTeX math on demand.
 - **Foundations**: bilingual, responsive on desktop/tablet/mobile, Giscus or Waline comments, RSS and SEO fields.
 
-**Preview:**
-
 ---
 
-![排版跟着文章走，配色跟着心情走](images/screenshot.jpg?raw=true)
+<p align="center"><em>Let the words set the type. Let the mood set the colour.</em></p>
+
+![Typography follows the words, colour follows the mood](images/screenshot.jpg?raw=true)
 
 ![Theme style examples](images/themes.jpg?raw=true)
 

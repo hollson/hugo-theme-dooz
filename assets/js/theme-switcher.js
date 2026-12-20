@@ -15,6 +15,17 @@
             var trigger = menu.querySelector('.demo-theme-trigger');
             var panel = menu.querySelector('.demo-theme-panel');
             var defaultTheme = menu.getAttribute('data-default-theme') || 'default';
+            var known = Array.prototype.map.call(
+                document.querySelectorAll('.demo-theme-option[data-theme]'),
+                function (btn) { return btn.getAttribute('data-theme'); }
+            );
+            /* 兜底：配置值有效就用配置值；没配置、或配置值已不存在（配色改名、手误），退回内建 default */
+            var safeDefault = known.indexOf(defaultTheme) !== -1 ? defaultTheme
+                : (known.indexOf('default') !== -1 ? 'default' : (known[0] || 'default'));
+            if (known.length && known.indexOf(root.getAttribute('data-color-theme')) === -1) {
+                root.setAttribute('data-color-theme', safeDefault);
+                try { localStorage.setItem('dooz-demo-theme', safeDefault); } catch (err) { }
+            }
             var home = panel.parentNode;
             var scrim = null;
 
@@ -150,7 +161,7 @@
                     root.classList.toggle('demo-slim');
                     try { localStorage.setItem('dooz-demo-slim', isSlim() ? '1' : '0'); } catch (err) { }
                 } else if (btn.hasAttribute('data-reset')) {
-                    root.setAttribute('data-color-theme', defaultTheme);
+                    root.setAttribute('data-color-theme', safeDefault);
                     root.classList.remove('demo-slim');
                     try {
                         localStorage.removeItem('dooz-demo-theme');
