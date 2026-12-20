@@ -29,6 +29,7 @@
 {{- $footerLogo := .Site.Params.logoFooter | default .Site.Params.logo -}}
 
 <footer id="footer" class="footer site-footer">
+    {{ partial "ocean-kelp" . }}
     <div class="container">
         <div class="footer-main">
             <div class="footer-brand">

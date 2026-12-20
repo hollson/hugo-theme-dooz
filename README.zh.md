@@ -28,8 +28,6 @@ Dooz 是一款专注阅读与写作的 [Hugo](https://gohugo.io) 博客主题。
 
 ![排版跟着文章走，配色跟着心情走](images/screenshot.jpg?raw=true)
 
-![主题风格示例](images/themes.jpg?raw=true)
-
 <br/>
 
 ## 快速体验

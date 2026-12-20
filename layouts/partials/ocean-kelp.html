@@ -1,0 +1,33 @@
+{{- /* 装饰层：深海配色的页脚海草与小鱼。全站输出、默认隐藏，仅 ocean 在页脚内显示 */ -}}
+<div class="dooz-kelp" aria-hidden="true" focusable="false">
+    <svg class="dooz-kelp__defs" width="0" height="0" aria-hidden="true" focusable="false">
+        {{- /* preserveAspectRatio=none：叶宽与叶高解耦，才能拉成又高又细 */ -}}
+        <symbol id="doozKelpBlade" viewBox="0 0 30 120" preserveAspectRatio="none">
+            <path d="M10 120 C4 100 20 86 12 66 C4 46 20 30 14 6 C24 30 12 46 20 66 C28 86 12 100 18 120 Z" />
+        </symbol>
+        <symbol id="doozKelpFish" viewBox="0 0 48 24">
+            <path d="M7 12c6-6.4 17.5-7.6 25.4-3.8 3 1.2 6 2.9 8.1 3.8-2.1.9-5.1 2.6-8.1 3.8C24.5 19.6 13 18.4 7 12Z" />
+            <path d="M3 12 11.5 6.2v11.6Z" />
+        </symbol>
+    </svg>
+
+    {{- /* 后层：矮一些、淡一些，压在最里面 */ -}}
+    <span class="dooz-kelp__blade is-back" style="--x:13.5%;--h:132px;--w:19px;--c:#1fa88a;--o:.16;--dur:12s;--delay:-5.4s;"><svg><use href="#doozKelpBlade" /></svg></span>
+    <span class="dooz-kelp__blade is-back" style="--x:84.5%;--h:148px;--w:21px;--c:#1fa88a;--o:.16;--dur:13.5s;--delay:-2.1s;"><svg><use href="#doozKelpBlade" /></svg></span>
+    <span class="dooz-kelp__blade is-back" style="--x:29%;--h:78px;--w:12px;--c:#23b394;--o:.13;--dur:10s;--delay:-6.8s;"><svg><use href="#doozKelpBlade" /></svg></span>
+    <span class="dooz-kelp__blade is-back" style="--x:64%;--h:68px;--w:11px;--c:#23b394;--o:.12;--dur:9.4s;--delay:-3.2s;"><svg><use href="#doozKelpBlade" /></svg></span>
+    <span class="dooz-kelp__blade is-back" style="--x:74.5%;--h:90px;--w:13px;--c:#23b394;--o:.13;--dur:11.2s;--delay:-7.6s;"><svg><use href="#doozKelpBlade" /></svg></span>
+
+    {{- /* 前层：页脚两侧的主丛，细长、高度错落 */ -}}
+    <span class="dooz-kelp__blade" style="--x:1.8%;--h:162px;--w:24px;--c:#34d399;--o:.3;--dur:8.4s;--delay:-1.2s;"><svg><use href="#doozKelpBlade" /></svg></span>
+    <span class="dooz-kelp__blade" style="--x:5.2%;--h:248px;--w:34px;--c:#2ec9a8;--o:.26;--dur:10.8s;--delay:-4.3s;"><svg><use href="#doozKelpBlade" /></svg></span>
+    <span class="dooz-kelp__blade" style="--x:9.4%;--h:126px;--w:20px;--c:#4ade80;--o:.32;--dur:6.9s;--delay:-2.4s;"><svg><use href="#doozKelpBlade" /></svg></span>
+    <span class="dooz-kelp__blade" style="--x:88.2%;--h:214px;--w:30px;--c:#2ec9a8;--o:.26;--dur:11.6s;--delay:-3.7s;"><svg><use href="#doozKelpBlade" /></svg></span>
+    <span class="dooz-kelp__blade" style="--x:92.6%;--h:156px;--w:24px;--c:#34d399;--o:.32;--dur:7.6s;--delay:-5.1s;"><svg><use href="#doozKelpBlade" /></svg></span>
+    <span class="dooz-kelp__blade" style="--x:96.2%;--h:258px;--w:36px;--c:#4ade80;--o:.24;--dur:9.8s;--delay:-0.9s;"><svg><use href="#doozKelpBlade" /></svg></span>
+
+    {{- /* 小鱼：贴着页脚底部横穿，慢到只当环境 */ -}}
+    <span class="dooz-kelp__fish" style="--y:26px;--s:15px;--c:#7fe3e0;--o:.28;--dur:54s;--delay:-16s;"><svg><use href="#doozKelpFish" /></svg></span>
+    <span class="dooz-kelp__fish is-reverse" style="--y:52px;--s:11px;--c:#9cf0ec;--o:.22;--dur:72s;--delay:-38s;"><svg><use href="#doozKelpFish" /></svg></span>
+    <span class="dooz-kelp__fish" style="--y:14px;--s:9px;--c:#7fe3e0;--o:.2;--dur:64s;--delay:-6s;"><svg><use href="#doozKelpFish" /></svg></span>
+</div>

@@ -26,8 +26,6 @@ Dooz is a [Hugo](https://gohugo.io) blog theme focused on reading and writing: t
 
 ![Typography follows the words, colour follows the mood](images/screenshot.jpg?raw=true)
 
-![Theme style examples](images/themes.jpg?raw=true)
-
 <br/>
 
 ## Quick start

@@ -490,6 +490,140 @@
     }
 }
 
+/* 页脚海草与小鱼的定位上下文；只在深海生效，别把页脚裁切带给其它配色 */
+:root[data-color-theme="ocean"] .site-footer {
+    position: relative;
+    overflow: hidden;
+}
+
+:root[data-color-theme="ocean"] .site-footer .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* 海草丛：一排摆动的叶片贴住页脚底边，前后两层做出景深 */
+.dooz-kelp {
+    display: none;
+}
+
+:root[data-color-theme="ocean"] .dooz-kelp {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 272px;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.dooz-kelp__defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.dooz-kelp__blade {
+    position: absolute;
+    left: var(--x, 0%);
+    bottom: 0;
+    width: var(--w, 26px);
+    height: var(--h, 120px);
+    transform-origin: 50% 100%;
+    animation: oceanKelpSway var(--dur, 9s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+    will-change: transform;
+}
+
+.dooz-kelp__blade svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: var(--c, #0e7490);
+    opacity: var(--o, 0.28);
+}
+
+/* 后层矮丛稍作模糊，拉开前后关系；仍在纯合成层，不动布局 */
+.dooz-kelp__blade.is-back svg {
+    filter: blur(0.6px);
+}
+
+@keyframes oceanKelpSway {
+    0%   { transform: rotate(-2.4deg) skewX(1.6deg); }
+    50%  { transform: rotate(2deg) skewX(-1.6deg); }
+    100% { transform: rotate(-2.4deg) skewX(1.6deg); }
+}
+
+/* 小鱼：贴底横穿，速度拉得很慢，只当环境音 */
+.dooz-kelp__fish {
+    position: absolute;
+    left: -12vw;
+    bottom: var(--y, 24px);
+    width: calc(var(--s, 14px) * 2);
+    height: var(--s, 14px);
+    animation: oceanKelpFish var(--dur, 60s) linear infinite;
+    animation-delay: var(--delay, 0s);
+    will-change: transform;
+}
+
+.dooz-kelp__fish.is-reverse {
+    animation-direction: reverse;
+}
+
+.dooz-kelp__fish svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: var(--c, #12809a);
+    opacity: var(--o, 0.25);
+}
+
+@keyframes oceanKelpFish {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(124vw, 0, 0); }
+}
+
+/* 整页游鱼：canvas 铺满视口，压在正文之上但极淡，不拦交互 */
+.dooz-sea {
+    display: none;
+}
+
+:root[data-color-theme="ocean"] .dooz-sea {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 18;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    :root[data-color-theme="ocean"] .dooz-kelp {
+        height: 190px;
+    }
+    /* 窄屏只留两侧主丛，中间几丛让位给文字 */
+    :root[data-color-theme="ocean"] .dooz-kelp__blade.is-back {
+        display: none;
+    }
+    /* 窄屏整体缩小，别让高叶盖住页脚文字 */
+    .dooz-kelp__blade {
+        scale: 0.66;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dooz-kelp__blade {
+        animation: none;
+        transform: rotate(-1.2deg);
+    }
+    .dooz-kelp__fish {
+        display: none;
+    }
+}
+
 /* ============================================================
  * 竹露（themeName = "green"）：竹林晨雾与露水
  * Hero 用 assets/hero-green.webp；露珠与竹叶由 bamboo-deco 的 DOM 提供，

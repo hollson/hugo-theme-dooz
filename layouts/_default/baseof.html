@@ -71,6 +71,8 @@
     {{ $themeAnnouncementJS := partial "asset" (dict "path" "js/theme-announcement.js") }}
     <script defer src="{{ $themeAnnouncementJS.url }}" integrity="{{ $themeAnnouncementJS.integrity }}"></script>
     {{ end }}
+    {{ $oceanLifeJS := partial "asset" (dict "path" "js/ocean-life.js") }}
+    <script defer src="{{ $oceanLifeJS.url }}" integrity="{{ $oceanLifeJS.integrity }}"></script>
     {{ partial "console-banner" . }}
     {{ partial "analytics" . }}
 </head>
@@ -78,6 +80,8 @@
 <body{{ block "bodyclass" . }}{{ end }}>
     {{ partial "theme-announcement" . }}
     {{ partial "rose-bubbles" . }}
+    {{- /* 深海配色：整页游鱼的画布，由 js/ocean-life.js 驱动；其它配色由 CSS 隐藏 */ -}}
+    <canvas id="doozSeaFish" class="dooz-sea" aria-hidden="true" focusable="false"></canvas>
     {{ partial "hud-page" . }}
 
     <!--Header-->
