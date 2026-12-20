@@ -1,5 +1,5 @@
 <div align="center">
-<img src="static/assets/logo2.png?raw=true" width="180" alt="Dooz Logo"><br/>
+<img src="static/assets/logo-cat-light.png?raw=true" width="360" alt="Dooz Logo"><br/>
 <a href="https://gohugo.io/"><img src="https://img.shields.io/badge/Built%20for-Hugo-ff4088?style=flat-square&logo=hugo&logoColor=white" alt="Hugo"></a>
 <a href="https://themes.gohugo.io/themes/hugo-theme-dooz/"><img src="https://img.shields.io/badge/Hugo%20Themes-hugo--theme--dooz-07c160?style=flat-square&logo=hugo&logoColor=white" alt="Hugo Themes"></a>
 <a href="https://commonmark.org/"><img src="https://img.shields.io/badge/Markdown-supported-000000?style=flat-square&logo=markdown&logoColor=white" alt="Markdown"></a>
@@ -26,10 +26,9 @@ Dooz 是一款专注阅读与写作的 [Hugo](https://gohugo.io) 博客主题。
 
 ---
 
-![首页预览](images/screenshot.jpg?raw=true)
+![排版跟着文章走，配色跟着心情走](images/screenshot.jpg?raw=true)
 
 ![主题风格示例](images/themes.jpg?raw=true)
-
 
 <br/>
 
@@ -121,6 +120,7 @@ title   = "我的博客"
 
   # 品牌与页脚
   logo          = "assets/logo.png"      # 导航栏图片 Logo，不填则用 logoText 文字
+  logoFooter    = ""                     # 页脚图片 Logo，留空则沿用 logo
   favicon       = "assets/favicon.ico"   # 站点图标
   email         = "you@example.com"      # 联系方式，显示在作者卡
   footerTagline = "写代码，也写生活"        # 页脚标语

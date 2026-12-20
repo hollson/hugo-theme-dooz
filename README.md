@@ -1,5 +1,5 @@
 <div align="center">
-<img src="static/assets/logo2.png?raw=true" width="180" alt="Dooz Logo"><br/>
+<img src="static/assets/logo-cat-light.png?raw=true" width="360" alt="Dooz Logo"><br/>
 <a href="https://gohugo.io/"><img src="https://img.shields.io/badge/Built%20for-Hugo-ff4088?style=flat-square&logo=hugo&logoColor=white" alt="Hugo"></a>
 <a href="https://themes.gohugo.io/themes/hugo-theme-dooz/"><img src="https://img.shields.io/badge/Hugo%20Themes-hugo--theme--dooz-07c160?style=flat-square&logo=hugo&logoColor=white" alt="Hugo Themes"></a>
 <a href="https://commonmark.org/"><img src="https://img.shields.io/badge/Markdown-supported-000000?style=flat-square&logo=markdown&logoColor=white" alt="Markdown"></a>
@@ -26,7 +26,7 @@ Dooz is a [Hugo](https://gohugo.io) blog theme focused on reading and writing: t
 
 ---
 
-![Home page preview](images/screenshot.jpg?raw=true)
+![排版跟着文章走，配色跟着心情走](images/screenshot.jpg?raw=true)
 
 ![Theme style examples](images/themes.jpg?raw=true)
 
@@ -120,6 +120,7 @@ title   = "My Blog"
 
   # brand and footer
   logo          = "assets/logo.png"      # navbar image logo, falls back to logoText
+  logoFooter    = ""                     # footer image logo, empty = reuse logo
   favicon       = "assets/favicon.ico"   # site icon
   email         = "you@example.com"      # contact on the author card
   footerTagline = "Write code. Live life."   # footer tagline

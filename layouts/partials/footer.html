@@ -26,11 +26,13 @@
 -}}
 {{- end -}}
 
+{{- $footerLogo := .Site.Params.logoFooter | default .Site.Params.logo -}}
+
 <footer id="footer" class="footer site-footer">
     <div class="container">
         <div class="footer-main">
             <div class="footer-brand">
-                <a class="footer-logo" href="{{ .Site.BaseURL | relLangURL }}" aria-label="{{ .Site.Params.logoText | default .Site.Title }}">{{ with .Site.Params.logo }}<img src="{{ . | relURL }}" alt="{{ $.Site.Params.logoText | default $.Site.Title }}">{{ else }}{{ $.Site.Params.logoText | default $.Site.Title }}{{ end }}</a>
+                <a class="footer-logo" href="{{ .Site.BaseURL | relLangURL }}" aria-label="{{ .Site.Params.logoText | default .Site.Title }}">{{ with $footerLogo }}<img src="{{ . | relURL }}" alt="{{ $.Site.Params.logoText | default $.Site.Title }}">{{ else }}{{ $.Site.Params.logoText | default $.Site.Title }}{{ end }}</a>
                 <p class="footer-tagline">{{ $tagline }}</p>
 
                 <ul class="footer-social">
