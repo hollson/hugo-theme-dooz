@@ -5,7 +5,7 @@ min_version = "0.158.0"
 description = "Typography follows the words. Colour follows the mood. One blog, many voices."
 homepage = "https://github.com/hollson/hugo-theme-dooz"
 demosite = "https://mafool.com"
-tags = ["blog", "personal", "typography", "color-schemes", "multilingual", "search", "table-of-contents", "syntax-highlighting", "responsive", "light"]
+tags = ["blog", "personal", "typography", "color-schemes", "multilingual", "search", "table-of-contents", "syntax-highlighting", "responsive", "light", "dark"]
 features = ["typography", "colour-presets", "search", "multilingual", "flexible"]
 
 [author]

@@ -19,6 +19,7 @@ the theme, and a flattened template tree.
 - **`green` preset** with bamboo decorations on the hero and bamboo-node dividers.
 - **Per-preset signature details** for `purple` (wood-grain footer, gold hairlines, seal mark) and translucent panels for `ocean` and `navy`.
 - **Built-in theme switcher**: the navbar lists every colour preset plus `themeSlim`, remembers the visitor's choice and is enabled with `themeSwitcher`.
+- **Autumn hero artwork** (`hero-autumn.webp`): layered hills with a maple branch, mapped through `heroByTheme`.
 - **`logoFooter`** so the footer can show a logo different from the header.
 - **Featured page** and a unified list header shared by all list pages.
 - **Author profile page** with a mobile drawer navigation.
@@ -31,9 +32,12 @@ the theme, and a flattened template tree.
 - Mobile navigation drawer reworked: explicit close button, category accordion, rounded panels; footer link groups now follow the same layout as footer social icons.
 - Home hero image can be overridden per preset through `heroByTheme`.
 - Screenshot and thumbnail regenerated; README badges and `theme.toml` metadata refreshed.
+- README logo and screenshot now use absolute raw URLs, so the Hugo Themes gallery can render them.
+- `theme.toml` tags gain `dark` now that navy, ocean and beacon ship.
 
 ### Removed
 
+- The unused `images/themes.jpg`.
 - The `delta` and `terracotta` preset keys. Their decoration routes live on as `beacon` and `green`; sites still pointing at the old keys fall back to the default palette, so switch `themeName` after upgrading.
 
 ### Fixed

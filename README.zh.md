@@ -1,5 +1,5 @@
 <div align="center">
-<img src="static/assets/logo-cat-light.png?raw=true" width="360" alt="Dooz Logo"><br/>
+<img src="https://raw.githubusercontent.com/hollson/hugo-theme-dooz/master/static/assets/logo-cat-light.png" width="360" alt="Dooz Logo"><br/>
 <a href="https://gohugo.io/"><img src="https://img.shields.io/badge/Built%20for-Hugo-ff4088?style=flat-square&logo=hugo&logoColor=white" alt="Hugo"></a>
 <a href="https://themes.gohugo.io/themes/hugo-theme-dooz/"><img src="https://img.shields.io/badge/Hugo%20Themes-hugo--theme--dooz-07c160?style=flat-square&logo=hugo&logoColor=white" alt="Hugo Themes"></a>
 <a href="https://commonmark.org/"><img src="https://img.shields.io/badge/Markdown-supported-000000?style=flat-square&logo=markdown&logoColor=white" alt="Markdown"></a>
@@ -26,7 +26,7 @@ Dooz 是一款专注阅读与写作的 [Hugo](https://gohugo.io) 博客主题。
 
 <p align="center"><em>排版跟着文章走，配色跟着心情走。</em></p>
 
-![排版跟着文章走，配色跟着心情走](images/screenshot.jpg?raw=true)
+![排版跟着文章走，配色跟着心情走](https://raw.githubusercontent.com/hollson/hugo-theme-dooz/master/images/screenshot.jpg)
 
 <br/>
 

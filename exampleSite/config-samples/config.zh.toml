@@ -91,6 +91,7 @@ enableEmoji = true                         # 支持 :emoji: 简写
   heroByTheme.navy = "assets/hero-navy.webp"              # 夜航：星轨与海平线
   heroByTheme.green = "assets/hero-green.webp"            # 竹露：竹林晨雾逆光
   heroByTheme.purple = "assets/hero-purple.webp"          # 檀几：紫檀书案与青烟
+  heroByTheme.autumn = "assets/hero-autumn.webp"          # 金秋：夕照麦田与红枫
   heroTitle = ""        # 首页 hero 大标题；留空回退站点 title
   slogan = "分享点滴心得，温暖每一段探索之路。"             # 首页副标题
   # welcome = "欢迎来到我的博客！"                       # 首页文章列表上方欢迎语
