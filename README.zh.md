@@ -1,9 +1,9 @@
 <div align="center">
-<img src="https://github.com/hollson/hugo-theme-dooz/blob/master/static/assets/logo2.png?raw=true" width="180" alt="Dooz Logo"><br/>
-<a href="https://gohugo.io/"><img src="https://img.shields.io/badge/Hugo-0.158%2B-ff4088?style=flat-square&logo=hugo&logoColor=white" alt="Hugo"></a>
+<img src="static/assets/logo2.png?raw=true" width="180" alt="Dooz Logo"><br/>
+<a href="https://gohugo.io/"><img src="https://img.shields.io/badge/Built%20for-Hugo-ff4088?style=flat-square&logo=hugo&logoColor=white" alt="Hugo"></a>
 <a href="https://themes.gohugo.io/themes/hugo-theme-dooz/"><img src="https://img.shields.io/badge/Hugo%20Themes-hugo--theme--dooz-07c160?style=flat-square&logo=hugo&logoColor=white" alt="Hugo Themes"></a>
 <a href="https://commonmark.org/"><img src="https://img.shields.io/badge/Markdown-supported-000000?style=flat-square&logo=markdown&logoColor=white" alt="Markdown"></a>
-<a href="https://github.com/hollson/hugo-theme-dooz/tree/master/exampleSite/content/post"><img src="https://img.shields.io/badge/Typography-10%20themes-6f42c1?style=flat-square" alt="Typography"></a>
+<a href="https://github.com/hollson/hugo-theme-dooz/tree/master/exampleSite/content/post"><img src="https://img.shields.io/badge/Typography-per%20article-6f42c1?style=flat-square" alt="Typography"></a>
 <a href="https://github.com/hollson/hugo-theme-dooz/blob/master/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License"></a>
 <br/>
 <b>一款注重阅读体验、可自由定制的 Hugo 博客主题</b>
@@ -11,6 +11,7 @@
 <a href="README.md">English</a> | <a href="README.zh.md">中文</a>
 <br/><br/>
 </div>
+
 <br/>
 
 Dooz 是一款专注阅读与写作的 [Hugo](https://gohugo.io) 博客主题。提供多套正文排版，可按文章切换；配色、侧栏与页面区块都能替换，可快速打造个性化的专属博客站点。
@@ -34,7 +35,7 @@ Dooz 是一款专注阅读与写作的 [Hugo](https://gohugo.io) 博客主题。
 
 ## 快速体验
 
-**1. 安装 Hugo**：按 [官方文档](https://gohugo.io/installation/) 安装对应平台的 Hugo（0.158 及以上）。
+**1. 安装 Hugo**：按 [官方文档](https://gohugo.io/installation/) 安装对应平台的 Hugo。
 
 ```bash
 # 检查版本
@@ -184,7 +185,7 @@ _更多内容，参考 `archetypes/post.md`_
 
 ## 发布上线
 
-站点建好后，如何发布到 GitHub Pages 或个人服务器？可参考 [**Hugo 静态博客搭建与发布指南 →**](exampleSite/content/post/hugo-static-blog-guide.md)
+站点建好后，如何发布到 GitHub Pages 或个人服务器？可参考 [**Hugo 静态博客搭建与发布指南 →**](https://mafool.com/tags/hugo/)
 
 _GitHub Pages、Vercel 与 Netlify 均可用于托管，免费额度通常可以满足个人博客的需求。_
 
