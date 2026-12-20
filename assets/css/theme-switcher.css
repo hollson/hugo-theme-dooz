@@ -150,6 +150,7 @@
 .demo-theme-option[data-theme="ocean"] { --tint: #0e4a63; --tint-bg: rgba(14, 74, 99, 0.08); }
 .demo-theme-option[data-theme="beacon"] { --tint: #46693a; --tint-bg: rgba(70, 105, 58, 0.075); }
 .demo-theme-option[data-theme="rose"] { --tint: #a8496a; --tint-bg: rgba(168, 73, 106, 0.075); }
+.demo-theme-option[data-theme="autumn"] { --tint: #8d4b21; --tint-bg: rgba(141, 75, 33, 0.08); }
 
 .demo-theme-option.is-current {
     background: var(--tint-bg, rgba(217, 119, 6, 0.07));
@@ -190,6 +191,7 @@
 .demo-theme-dot--ocean { background: #0e4a63; }
 .demo-theme-dot--beacon { background: #46693a; }
 .demo-theme-dot--rose { background: #a8496a; }
+.demo-theme-dot--autumn { background: #8d4b21; }
 
 .demo-theme-name {
     flex: 1;

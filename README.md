@@ -15,7 +15,7 @@
 Dooz is a [Hugo](https://gohugo.io) blog theme focused on reading and writing: typography switches per article, while colours, sidebar and page blocks stay replaceable, so a personal blog can be set up quickly.
 
 - **Typography**: per-article switching; technical docs, WeChat-style posts, essays and meetup notes each get their own layout, all visible in the example site.
-- **Colour presets**: default, purple, navy, green, ocean, beacon, rose, switchable from the navbar.
+- **Colour presets**: default, purple, navy, green, ocean, beacon, rose, autumn, switchable from the navbar.
 - **Reading**: built-in search, table of contents, code-block toolbar (copy, long-code folding), sidebar recommendations and related posts.
 - **Content**: syntax highlighting, footnotes and task lists out of the box; Mermaid diagrams and KaTeX math on demand.
 - **Foundations**: bilingual, responsive on desktop/tablet/mobile, Giscus or Waline comments, RSS and SEO fields.
@@ -99,7 +99,7 @@ title   = "My Blog"
   aphorism  = "Write code. Live life."          # author one-liner
   city      = "BeiJing"                         # shown on the author card
   avatar    = "assets/avatar.jpg"               # author avatar
-  themeName = "default"                         # preset: default/purple/navy/green/ocean/beacon/rose
+  themeName = "default"                         # preset: default/purple/navy/green/ocean/beacon/rose/autumn
   hero      = "assets/hero.jpg"                 # home hero image, each preset ships its own
   slogan    = "Share small notes, warm every path."   # hero subtitle
   repo      = "https://github.com/you/repo"     # GitHub button in the navbar

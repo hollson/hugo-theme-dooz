@@ -123,4 +123,22 @@
         --c-accent-warm: #c97b93;
     }
 
+    /* 金秋（麦浪与风车：金黄页眉、麦穗强调） */
+    :root[data-color-theme="autumn"] {
+        --site-header-bg: #a8721c;
+        --site-header-bg-image: radial-gradient(120% 80% at 50% -20%, rgba(255, 238, 182, 0.30), transparent 62%), linear-gradient(180deg, #bb7f22 0%, #94600f 100%);
+        --site-footer-bg: #14101f;
+        --site-footer-bg-image: radial-gradient(120% 80% at 50% 114%, rgba(240, 164, 70, 0.42), rgba(240, 164, 70, 0) 66%), radial-gradient(90% 50% at 76% 96%, rgba(255, 206, 138, 0.16), rgba(255, 206, 138, 0) 70%), linear-gradient(180deg, #171225 0%, #1d1730 34%, #291d2c 68%, #3a2721 100%);
+        --site-nav-text: #fff9ea;
+        --site-nav-hover: #ffe9a8;
+        --site-footer-text: #f7ead2;
+        --site-footer-link: #ffdfa6;
+        --site-footer-muted: #c9ae8e;
+        --site-footer-strong: #fff7e6;
+        --site-footer-hover: #ffc266;
+        --c-accent: #b87c20;
+        --c-accent-strong: #96600f;
+        --c-accent-warm: #e0a33a;
+    }
+
 }

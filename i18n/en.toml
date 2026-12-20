@@ -256,6 +256,9 @@ other = "Deep Sea"
 [presetBeacon]
 other = "Signal Fire"
 
+[presetAutumn]
+other = "Golden Autumn"
+
 [presetRose]
 other = "Cherry Mist"
 

@@ -16,7 +16,7 @@
 Dooz 是一款专注阅读与写作的 [Hugo](https://gohugo.io) 博客主题。提供多套正文排版，可按文章切换；配色、侧栏与页面区块都能替换，可快速打造个性化的专属博客站点。
 
 - **多套正文排版**：按篇切换，技术文档、公众号、随笔、会议记录各有版式，示例站里能直接看到效果。
-- **多套配色**：default、purple、navy、green、ocean、beacon、rose，导航栏一键切换。
+- **多套配色**：default、purple、navy、green、ocean、beacon、rose、autumn，导航栏一键切换。
 - **阅读体验**：站内搜索、目录、代码块工具栏（一键复制、长代码折叠）、侧栏推荐与相关阅读。
 - **内容能力**：代码高亮、脚注、任务清单开箱即用，Mermaid 流程图与 KaTeX 公式按需加载。
 - **站点基础**：中英双语、桌面/平板/手机自适应、Giscus 或 Waline 评论、RSS 与 SEO 字段。
@@ -101,7 +101,7 @@ title   = "我的博客"
   aphorism  = "写代码，也写生活"                 # 作者格言
   city      = "BeiJing"                        # 所在城市，显示在作者卡
   avatar    = "assets/avatar.jpg"              # 头像
-  themeName = "default"                        # 配色：default/purple/navy/green/ocean/beacon/rose
+  themeName = "default"                        # 配色：default/purple/navy/green/ocean/beacon/rose/autumn
   hero      = "assets/hero.jpg"                # 首页头图，每套配色都有配套图可换
   slogan    = "分享点滴心得，温暖每一段探索之路。"   # 首页副标题
   repo      = "https://github.com/you/repo"    # 导航栏 GitHub 按钮

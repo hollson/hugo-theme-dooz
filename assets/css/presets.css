@@ -1512,3 +1512,329 @@
 }
 
 
+
+/* ============================================================
+ * 金秋（themeName = "autumn"）：麦茬、枫叶与斜阳
+ * 落叶由 autumn-leaves 的 DOM 提供（CSS mask 出三种叶形），
+ * 页脚麦茬、暖色纸底都是纯 CSS + 内联 SVG。
+ * ============================================================ */
+:root[data-color-theme="autumn"] {
+    --c-bg: #ffffff;
+    --c-surface-soft: rgba(255, 255, 255, 0.72);
+    --c-line: #f0e8dc;
+    --c-border: rgba(146, 64, 14, 0.10);
+    --c-border-faint: rgba(146, 64, 14, 0.06);
+    --c-surface: rgba(255, 255, 255, 0.86);
+}
+
+/* Hero：照片保持原色，只在底部薄薄收一层暖，和纸底接住 */
+:root[data-color-theme="autumn"] #hero.hero-gradient::after {
+    background-image:
+        linear-gradient(180deg, rgba(72, 44, 10, 0) 0%, rgba(72, 44, 10, 0.04) 62%, rgba(92, 58, 14, 0.16) 100%),
+        var(--hero-image, none);
+}
+
+/* 落叶：整页缓缓飘落的枫叶与银杏 */
+.dooz-leaves {
+    display: none;
+}
+
+:root[data-color-theme="autumn"] .dooz-leaves {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 17;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.dooz-leaves span {
+    position: absolute;
+    left: var(--x, 50%);
+    top: -10vh;
+    width: var(--s, 14px);
+    height: var(--s, 14px);
+    background-color: var(--c, #e8912f);
+    -webkit-mask-image: var(--leaf);
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-image: var(--leaf);
+    mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    opacity: var(--o, 0.55);
+    animation: autumnLeafFall var(--dur, 24s) linear infinite;
+    animation-delay: var(--delay, 0s);
+    will-change: transform;
+}
+
+/* 三种叶形：枫叶、银杏、椭圆叶，用 mask 上色，一个元素一片 */
+.dooz-leaves .is-maple { --leaf: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3E%3Cpath%20d='M24.0%202.0%20L28.8%2010.4%20L37.6%209.5%20L34.6%2017.8%20L45.6%2019.6%20L37.6%2026.6%20L41.6%2036.3%20L32.8%2033.7%20L30.2%2042.9%20L24.0%2037.6%20L17.8%2042.9%20L15.2%2033.7%20L6.4%2036.3%20L10.4%2026.6%20L2.4%2019.6%20L13.4%2017.8%20L10.4%209.5%20L19.2%2010.4%20Z'/%3E%3C/svg%3E"); }
+.dooz-leaves .is-ginkgo { --leaf: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3E%3Cpath%20d='M24%2044%20Q1%2028%204.4%2010.4%20Q17.4%2020%2024%2017.4%20Q30.6%2020%2043.6%2010.4%20Q47%2028%2024%2044%20Z'/%3E%3C/svg%3E"); }
+.dooz-leaves .is-oval { --leaf: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3E%3Cpath%20d='M24%202%20C41%2013.4%2037.6%2037.4%2024%2046%20C10.4%2037.4%207%2013.4%2024%202%20Z'/%3E%3C/svg%3E"); }
+
+@keyframes autumnLeafFall {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+    22%  { transform: translate3d(2.2vw, 24vh, 0) rotate(84deg); }
+    48%  { transform: translate3d(-1.8vw, 54vh, 0) rotate(176deg); }
+    74%  { transform: translate3d(2vw, 84vh, 0) rotate(268deg); }
+    100% { transform: translate3d(-0.8vw, 122vh, 0) rotate(360deg); }
+}
+
+/* 页脚：金色麦浪与风车。页脚裁切只在本配色生效，别带给其它配色 */
+:root[data-color-theme="autumn"] .site-footer {
+    position: relative;
+    overflow: hidden;
+    background-image: var(--site-footer-bg-image);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+}
+
+:root[data-color-theme="autumn"] .site-footer .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* 夜里：上沿留一道暖光，和上面的纸色页面收个口 */
+:root[data-color-theme="autumn"] .site-footer {
+    border-top-color: rgba(255, 196, 120, 0.18);
+}
+
+:root[data-color-theme="autumn"] .footer-bottom {
+    border-top-color: rgba(255, 226, 176, 0.14);
+}
+
+/* 订阅按钮：夜色里化成一层薄月白 */
+:root[data-color-theme="autumn"] .footer-subscribe {
+    background-color: rgba(255, 226, 176, 0.10);
+    border-color: rgba(255, 226, 176, 0.28);
+}
+
+/* 麦田层：一排摆动的麦穗 + 一座转动的风车 */
+.dooz-field {
+    display: none;
+}
+
+:root[data-color-theme="autumn"] .dooz-field {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 262px;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.dooz-field__defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.dooz-field__stalk {
+    position: absolute;
+    left: var(--x, 0%);
+    bottom: 0;
+    width: var(--w, 16px);
+    height: var(--h, 120px);
+    transform-origin: 50% 100%;
+    animation: autumnWheatSway var(--dur, 10s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+    will-change: transform;
+}
+
+.dooz-field__stalk svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: var(--c, #e9c37c);
+    opacity: var(--o, 0.32);
+}
+
+.dooz-field__stalk.is-back svg {
+    filter: blur(0.6px);
+}
+
+/* 风摆：麦穗整体倾一点，比海草再柔一些 */
+@keyframes autumnWheatSway {
+    0%   { transform: rotate(-2.6deg) skewX(1.8deg); }
+    50%  { transform: rotate(2.2deg) skewX(-1.8deg); }
+    100% { transform: rotate(-2.6deg) skewX(1.8deg); }
+}
+
+/* 月亮：低悬在麦田上方，暖光晕把地平线照亮一点 */
+.dooz-field__moon {
+    position: absolute;
+    right: 31%;
+    bottom: 200px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 34%, #fff8e2, #f6d79c 56%, #e5b164 100%);
+    box-shadow: 0 0 26px 8px rgba(255, 214, 150, 0.26), 0 0 80px 26px rgba(255, 190, 110, 0.13);
+}
+
+/* 星子：几点就够，别抢戏 */
+.dooz-field__star {
+    position: absolute;
+    left: var(--x, 20%);
+    top: var(--y, 40px);
+    width: var(--s, 2px);
+    height: var(--s, 2px);
+    border-radius: 50%;
+    background: #ffeecb;
+    box-shadow: 0 0 6px 1px rgba(255, 216, 156, 0.35);
+    animation: autumnTwinkle 6.4s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+}
+
+@keyframes autumnTwinkle {
+    0%, 100% { opacity: 0.26; }
+    50%      { opacity: 0.7; }
+}
+
+/* 远山：两层山脊压在麦田后面，浅的在远、深的在近 */
+.dooz-field__hills {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 46px;
+    width: 100%;
+    height: 150px;
+}
+
+.dooz-field__hills path {
+    fill: #120c1c;
+    opacity: 0.94;
+}
+
+.dooz-field__hills path.is-back {
+    fill: #241a33;
+    opacity: 0.88;
+}
+
+/* 风车：站在前一层山脊上，底部被麦穗挡住一截 */
+.dooz-field__mill {
+    position: absolute;
+    right: var(--mill-x, 13%);
+    bottom: 80px;
+    width: 120px;
+    height: 158px;
+    transform-origin: 50% 100%;
+}
+
+/* 脚边的草：细细一把，比麦子摆得更快 */
+.dooz-field__grass {
+    position: absolute;
+    left: var(--x, 0%);
+    bottom: 0;
+    width: var(--w, 7px);
+    height: var(--h, 40px);
+    background-color: var(--c, #c08b3e);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2012%2060'%3E%3Cpath%20d='M5.2%2060%20C4.6%2044%206.8%2026%205.4%202%20L6.9%202%20C8%2026%206.1%2044%206.9%2060%20Z'/%3E%3C/svg%3E");
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2012%2060'%3E%3Cpath%20d='M5.2%2060%20C4.6%2044%206.8%2026%205.4%202%20L6.9%202%20C8%2026%206.1%2044%206.9%2060%20Z'/%3E%3C/svg%3E");
+    mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    opacity: var(--o, 0.3);
+    transform-origin: 50% 100%;
+    animation: autumnGrassSway var(--dur, 5.2s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+    will-change: transform;
+}
+
+@keyframes autumnGrassSway {
+    0%   { transform: rotate(-3.4deg) skewX(2deg); }
+    50%  { transform: rotate(3deg) skewX(-2deg); }
+    100% { transform: rotate(-3.4deg) skewX(2deg); }
+}
+
+.dooz-field__tower {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: #d9ab6b;
+    opacity: 0.30;
+}
+
+/* 四叶风帆：以轮毂为轴慢转（塔身 120×158，轮毂在 60,30） */
+.dooz-field__sails {
+    position: absolute;
+    left: -35px;
+    top: -65px;
+    width: 190px;
+    height: 190px;
+    fill: #e6bb78;
+    opacity: 0.34;
+    transform-origin: 50% 50%;
+    animation: autumnMillSpin 22s linear infinite;
+}
+
+@keyframes autumnMillSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+/* 选区与链接下划线：柿红 */
+:root[data-color-theme="autumn"] ::selection {
+    background: #fbe3c4;
+    color: #5a2d0d;
+}
+
+:root[data-color-theme="autumn"] .post-content a:not(.button):not(.tag),
+:root[data-color-theme="autumn"] .summary a {
+    text-decoration-color: rgba(180, 83, 31, 0.34);
+    text-underline-offset: 0.18em;
+}
+
+@media (max-width: 768px) {
+    :root[data-color-theme="autumn"] .dooz-field {
+        height: 196px;
+    }
+    /* 窄屏麦子与草整体缩小，别把页脚文字淹了 */
+    .dooz-field__stalk {
+        scale: 0.62;
+    }
+    .dooz-field__grass {
+        scale: 0.7;
+    }
+    .dooz-field__hills {
+        bottom: 34px;
+        height: 104px;
+    }
+    /* 风车整体缩小，右留 9% 免得风帆被页脚边缘切掉 */
+    .dooz-field__mill {
+        right: 9%;
+        bottom: 54px;
+        scale: 0.6;
+    }
+    .dooz-field__moon {
+        right: 27%;
+        bottom: 148px;
+        width: 26px;
+        height: 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* 不飘叶，麦穗和风车也定住，留一张干净的秋色 */
+    .dooz-leaves span,
+    .dooz-field__stalk,
+    .dooz-field__grass,
+    .dooz-field__star,
+    .dooz-field__sails {
+        animation: none;
+    }
+    :root[data-color-theme="autumn"] .dooz-leaves {
+        display: none;
+    }
+}
