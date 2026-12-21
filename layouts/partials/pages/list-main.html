@@ -2,7 +2,7 @@
 <div class="tile is-child box">
     <div class="content">
         {{ range $paginator.Pages }}
-        {{ partial "post-card.html" (dict "page" . "titleAttr" false) }}
+        {{ partial "post-card.html" (dict "page" . "withCover" true "titleAttr" false) }}
         {{ end }}
     </div>
     {{ partial "pagination" . }}

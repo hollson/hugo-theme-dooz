@@ -18,7 +18,7 @@
         {{ if ne .RelPermalink $root }}{{ partial "list-intro.html" (dict "page" . "posts" $pages "kind" .Type "eyebrow" $eyebrow "path" $isPath "parent" $parent "crumb" true) }}{{ end }}
         {{ with .Content }}{{ . }}{{ end }}
         {{ range $paginator.Pages }}
-        {{ partial "post-card.html" (dict "page" .) }}
+        {{ partial "post-card.html" (dict "page" . "withCover" true) }}
         {{ end }}
     </div>
     {{ partial "pagination" . }}

@@ -6,7 +6,7 @@
     <div class="content">
         {{ partial "list-intro.html" (dict "page" . "posts" $featured "kind" "featured") }}
         {{ range $paginator.Pages }}
-        {{ partial "post-card.html" (dict "page" . "titleAttr" false) }}
+        {{ partial "post-card.html" (dict "page" . "withCover" true "titleAttr" false) }}
         {{ end }}
         {{ if not $paginator.Pages }}
         <p class="featured-empty">{{ i18n "noFeatured" }}</p>
