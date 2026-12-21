@@ -89,7 +89,7 @@
                 </a>
             </span>
             {{ end }}
-            <a class="navbar-item nav-author" href='{{ "about/" | relURL }}'>
+            <a class="navbar-item nav-author" href='{{ "author/" | relURL }}'>
                 {{ with .Site.Params.avatar }}<img class="nav-author-avatar" src="{{ . | relURL }}" alt="{{ i18n "authorAvatar" }}">{{ end }}
                 <span class="nav-author-name">{{ .Site.Params.author }}</span>
             </a>
