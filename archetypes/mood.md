@@ -10,7 +10,7 @@ tags: []                             # 标签，如 ["生活", "随笔"]
 categories: []                       # 一级分类，只填一个，如 ["技术"]（数组形式）
 
 # ===== 可选字段（按需取消注释）=====
-hero_image: "/post/zgn2.jpg"         # 配图，放在 static/post/ 下，发布前换成自己的
+hero_image: "/post/zhagana.jpg"      # 配图，放在 static/post/ 下，发布前换成自己的
 ---
 
 
@@ -18,7 +18,7 @@ hero_image: "/post/zgn2.jpg"         # 配图，放在 static/post/ 下，发布
 
 今天是{{ now.Format "2006-01-02" }}，天气不错，想记下此刻的心情。
 
-![扎尕那的晨光](/post/zgn2.jpg)
+![扎尕那的晨光](/post/zhagana.jpg)
 
 <br/>
 
@@ -46,7 +46,7 @@ hero_image: "/post/zgn2.jpg"         # 配图，放在 static/post/ 下，发布
 
 如果愿意，放几张照片，让记忆有迹可循。图片放在 `static/post/` 下，正文用 `/post/文件名` 引用：
 
-![洛克之路的起点](/post/zgn1.jpg)
+![洛克之路的起点](/post/luokezhilu.jpg)
 
 *配图说明写在图片下方，用斜体，简短即可。*
 
