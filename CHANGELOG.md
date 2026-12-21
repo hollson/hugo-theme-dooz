@@ -4,6 +4,18 @@ All notable changes to Dooz are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **Category index page**: `/categories/` now renders a card grid of categories with post counts instead of redirecting home. Order follows `categoriesOrder`; the page reuses the standard list skeleton, sidebar included.
+- **Microsoft Clarity**: `params.analytics.clarity_project_id` loads Clarity alongside Baidu Tongji and GA4, sharing the same switch and local-preview skip.
+- **`noCategories`** i18n key for the empty state.
+
+### Changed
+
+- **Taxonomy page titles** resolve through i18n (`categories`, `tags`, `archives`), so Chinese sites no longer show English plural names in `<title>` and `og:title`.
+
 ## [0.3.0] - 2026-12-20
 
 Eight colour presets with their own scenery, a theme switcher that ships with

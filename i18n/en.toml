@@ -11,6 +11,9 @@ other="Categories"
 one = "{{.Count}} category"
 other = "{{.Count}} categories"
 
+[noCategories]
+other = "No categories yet"
+
 [expandButton]
 other = "Expand or collapse"
 

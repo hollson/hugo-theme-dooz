@@ -211,6 +211,7 @@ enableEmoji = true                         # 支持 :emoji: 简写
     enable = true                           # 总开关；没有填写任何 ID 时不会发请求
     baidu_site_id = ""                      # 百度统计站点 ID；留空不加载
     google_measurement_id = ""              # GA4 Measurement ID，如 G-XXXXXXXXXX；留空不加载
+    clarity_project_id = ""                 # Microsoft Clarity 项目 ID；留空不加载
 
 
 # ==============================================================

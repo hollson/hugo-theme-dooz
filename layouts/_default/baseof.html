@@ -6,15 +6,22 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    {{- /* 分类法列表页（/categories/、/tags/、/archives/）的标题取 i18n，
+           避免 .Title 回落到 Hugo 的英文复数名 */ -}}
+    {{- $pageTitle := .Title -}}
+    {{- if eq .Kind "taxonomy" -}}
+        {{- with i18n .Type -}}{{- $pageTitle = . -}}{{- end -}}
+    {{- end -}}
+
     <!--SEO Meta-->
-    <title>{{ .Site.Title }} | {{if .IsHome}}{{ $.Site.Params.homeTitle }}{{else}}{{.Title}}{{end}}</title>
+    <title>{{ .Site.Title }} | {{if .IsHome}}{{ $.Site.Params.homeTitle }}{{else}}{{$pageTitle}}{{end}}</title>
     <meta name="keywords"
         content='{{ if .Keywords }}{{delimit .Keywords ","}}{{ else }}{{.Site.Params.keywords}}{{ end }}'>
     <meta name="description" content="{{if .IsHome}}{{ $.Site.Params.description }}{{else}}{{.Description}}{{end}}" />
 
     <!--Open Graph / Twitter-->
     <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
-    <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
+    <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ $pageTitle }}{{ end }}">
     <meta property="og:description" content="{{ if .IsHome }}{{ .Site.Params.description }}{{ else }}{{ .Description }}{{ end }}">
     <meta property="og:url" content="{{ .Permalink }}">
     <link rel="canonical" href="{{ .Permalink }}">

@@ -10,6 +10,9 @@ other="分类"
 [categoryCount]
 other = "{{.Count}} 个分类"
 
+[noCategories]
+other = "暂无分类"
+
 [expandButton]
 other = "展开或收起"
 

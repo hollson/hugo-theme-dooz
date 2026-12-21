@@ -212,6 +212,7 @@ enableEmoji = true                         # Enable :emoji: shorthand
     enable = true                           # Master switch; no request is sent without an ID
     baidu_site_id = ""                      # Baidu Tongji site ID; empty disables it
     google_measurement_id = ""              # GA4 Measurement ID, e.g. G-XXXXXXXXXX
+    clarity_project_id = ""                 # Microsoft Clarity project ID; empty disables it
 
 
 # ==============================================================

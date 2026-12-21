@@ -1,0 +1,32 @@
+{{- /* 分类总览页：只列分类名与篇数。
+       排序沿用站点参数 categoriesOrder，篇数取分类法页面自身的文章数，
+       不依赖任何额外的分类元数据文件。 */ -}}
+{{- $order := site.Params.categoriesOrder | default (slice) -}}
+{{- $terms := .Pages -}}
+{{- $sorted := slice -}}
+{{- range $name := $order -}}
+    {{- range $terms -}}
+        {{- if eq .Title $name -}}{{- $sorted = $sorted | append . -}}{{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- range $terms -}}
+    {{- if not (in $order .Title) -}}{{- $sorted = $sorted | append . -}}{{- end -}}
+{{- end -}}
+{{- $total := len (where site.RegularPages "Type" "post") -}}
+<div class="tile is-child box">
+    <div class="content category-index">
+        {{- if $sorted }}
+        <p class="category-index-lead">{{ i18n "categoryCount" (dict "Count" (len $sorted)) }} · {{ i18n "postCount" (dict "Count" $total) }}</p>
+        <div class="category-grid">
+            {{- range $sorted }}
+            <a class="category-card" href="{{ .RelPermalink }}">
+                <span class="category-card-title">{{ .Title }}</span>
+                <span class="category-card-count">{{ i18n "postCountShort" (dict "Count" (len .Pages)) }}</span>
+            </a>
+            {{- end }}
+        </div>
+        {{- else }}
+        <p>{{ i18n "noCategories" | default "暂无分类" }}</p>
+        {{- end }}
+    </div>
+</div>

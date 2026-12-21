@@ -5075,3 +5075,59 @@ article.post-list-item:hover {
         transition: none;
     }
 }
+
+/* 分类总览 /categories/ */
+.category-index-lead {
+    margin: 0 0 1.1rem;
+    color: var(--c-meta);
+    font-size: var(--fs-aux);
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 0.85rem;
+    margin: 0;
+}
+
+.content a.category-card {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.8rem 1.05rem;
+    border: 1px solid var(--c-border);
+    border-radius: 10px;
+    background: var(--c-surface);
+    color: var(--c-ink);
+    text-decoration: none;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.content a.category-card:hover,
+.content a.category-card:focus-visible {
+    border-color: var(--c-accent);
+    transform: translateY(-2px);
+}
+
+.category-card-title {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.category-card-count {
+    color: var(--c-meta);
+    font-size: var(--fs-aux);
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .content a.category-card {
+        transition: none;
+    }
+
+    .content a.category-card:hover,
+    .content a.category-card:focus-visible {
+        transform: none;
+    }
+}
