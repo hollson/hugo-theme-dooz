@@ -25,7 +25,7 @@
                 {{ with .Params.tags }}
                 <div id="hero_tags" class="hero-tag-list" aria-label="{{ i18n "tags" }}">
                     {{ range . }}
-                    <span><a class="bar_tag" href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/" title="{{ . }}">{{ . }}</a></span>
+                    <span><a class="bar_tag" href="{{ partial "taxonomy-url.html" (dict "kind" "tags" "term" .) }}" title="{{ . }}">{{ . }}</a></span>
                     {{ end }}
                 </div>
                 {{ end }}

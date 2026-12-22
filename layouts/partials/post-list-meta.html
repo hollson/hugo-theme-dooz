@@ -8,14 +8,14 @@
         {{ with $page.Params.categories }}
         <span class="post-list-category-group" aria-label="{{ i18n "categories" }}">
             {{ range . }}
-            <a class="post-category-link" href="{{ "/categories/" | relLangURL }}{{ . | urlize }}/">{{ . }}</a>
+            <a class="post-category-link" href="{{ partial "taxonomy-url.html" (dict "kind" "categories" "term" .) }}">{{ . }}</a>
             {{ end }}
         </span>
         {{ end }}
         {{ with $page.Params.tags }}
         <span class="post-list-tag-group" aria-label="{{ i18n "tags" }}">
             {{ range . }}
-            <a class="post-tag-link" href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/"><span class="post-tag-hash" aria-hidden="true">#</span>{{ . }}</a>
+            <a class="post-tag-link" href="{{ partial "taxonomy-url.html" (dict "kind" "tags" "term" .) }}"><span class="post-tag-hash" aria-hidden="true">#</span>{{ . }}</a>
             {{ end }}
         </span>
         {{ end }}

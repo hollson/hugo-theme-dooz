@@ -1,0 +1,8 @@
+{{- /* 词条链接地址：优先取词条页自身 RelPermalink，使 `content/tags|categories/<中文词>/_index.md` 的 url 覆盖生效；取不到再按 kind + urlize 拼接兜底 */ -}}
+{{- $kind := .kind -}}
+{{- $term := .term -}}
+{{- $href := printf "/%s/%s/" $kind ($term | urlize) -}}
+{{- with site.GetPage (printf "/%s/%s" $kind $term) -}}
+    {{- $href = .RelPermalink -}}
+{{- end -}}
+{{- return $href -}}
