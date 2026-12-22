@@ -179,6 +179,8 @@ enableEmoji = true                         # Enable :emoji: shorthand
   homeTitle = "A clean, elegant and flexible Hugo theme"          # Home browser title suffix
   keywords = "Hugo, theme, blog, developer, static site"
   description = "Dooz is a clean, elegant Hugo theme with built-in search, a code-block toolbar, table of contents and a responsive layout."
+  # Optional brand aliases for the JSON-LD alternateName field
+  # alternateName = ["Short name", "English name"]
 
   # ------------------------------------------------------------
   # 2.9 Comments (Giscus or Waline; leave IDs empty until configured)

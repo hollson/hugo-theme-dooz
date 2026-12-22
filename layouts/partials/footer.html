@@ -73,7 +73,7 @@
 
         <div class="footer-bottom{{ with .Site.Params.footerCredit }} has-credit{{ end }}">
             <div class="footer-legal">
-                <span class="footer-copy">Copyright &copy; {{ now.Format "2006" }} {{ .Site.Params.copyright | default "Mafool" }}</span>
+                <span class="footer-copy">Copyright &copy; {{ now.Format "2006" }} {{ .Site.Params.copyright | default .Site.Title }}</span>
                 {{ with .Site.Params.icp }}<a class="footer-icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{ . }}</a>{{ end }}
             </div>
             {{ with .Site.Params.footerCredit }}

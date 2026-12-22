@@ -15,11 +15,17 @@
     <title>{{ .Site.Title }} | {{if .IsHome}}{{ $.Site.Params.homeTitle }}{{else}}{{$pageTitle}}{{end}}</title>
     <meta name="keywords"
         content='{{ if .Keywords }}{{delimit .Keywords ","}}{{ else }}{{.Site.Params.keywords}}{{ end }}'>
-    <meta name="description" content="{{if .IsHome}}{{ $.Site.Params.description }}{{else}}{{.Description}}{{end}}" />
+    {{- /* Meta description: front matter first, then the summary, then the site default. */ -}}
+    {{- $metaDesc := .Description -}}
+    {{- if not $metaDesc -}}{{- $metaDesc = .Summary | plainify | truncate 120 "" -}}{{- end -}}
+    {{- if not $metaDesc -}}{{- $metaDesc = .Site.Params.description -}}{{- end -}}
+    <meta name="description" content="{{ $metaDesc }}">
 
+    <meta property="og:site_name" content="{{ .Site.Title }}">
+    <meta property="og:locale" content="{{ replace (.Site.Language.Locale | default "zh-CN") "-" "_" }}">
     <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
     <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ $pageTitle }}{{ end }}">
-    <meta property="og:description" content="{{ if .IsHome }}{{ .Site.Params.description }}{{ else }}{{ .Description }}{{ end }}">
+    <meta property="og:description" content="{{ $metaDesc }}">
     <meta property="og:url" content="{{ .Permalink }}">
     <link rel="canonical" href="{{ .Permalink }}">
     {{ with .Params.images }}<meta property="og:image" content="{{ index . 0 | absURL }}">{{ end }}

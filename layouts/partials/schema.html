@@ -1,22 +1,29 @@
 {{- /* JSON-LD author and date for search engines; nothing visible */ -}}
 {{- $author := .Site.Params.author | default .Site.Title -}}
 {{- $siteURL := .Site.BaseURL -}}
+{{- $sameAs := slice -}}
+{{- range (slice .Site.Params.github .Site.Params.csdn .Site.Params.cnblog) -}}
+{{- with . }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+{{- end -}}
 {{- $desc := .Description | default .Summary | default .Site.Params.description -}}
 {{- $image := "" -}}
 {{- with .Params.images }}{{ $image = index . 0 | absURL }}{{ end -}}
 {{- if and (not $image) .Params.hero_image }}{{ $image = .Params.hero_image | absURL }}{{ end -}}
 {{- if not $image }}{{ with .Site.Params.avatar }}{{ $image = . | absURL }}{{ end }}{{ end -}}
 {{- if .IsHome -}}
-<script type="application/ld+json">
-{{- dict
+{{- $site := dict
     "@context" "https://schema.org"
     "@type" "WebSite"
     "name" .Site.Title
     "url" $siteURL
     "description" .Site.Params.description
     "inLanguage" .Site.Language.Locale
-    "publisher" (dict "@type" "Person" "name" $author "url" (.Site.Params.github | default $siteURL))
-    | jsonify | safeJS }}
+    "publisher" (dict "@type" "Person" "name" $author "url" (.Site.Params.github | default $siteURL)) -}}
+{{- /* Brand aliases and profiles stay site-side: alternateName from params, sameAs from social links. */ -}}
+{{- with .Site.Params.alternateName }}{{ $site = merge $site (dict "alternateName" .) }}{{ end -}}
+{{- with $sameAs }}{{ $site = merge $site (dict "sameAs" .) }}{{ end -}}
+<script type="application/ld+json">
+{{- $site | jsonify | safeJS }}
 </script>
 {{- else if .IsPage -}}
 <script type="application/ld+json">
