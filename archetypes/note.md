@@ -1,39 +1,39 @@
 ---
-# ===== 基础信息（必填）=====
+# ===== Basics (required) =====
 title: "{{ .Name }}"
-slug: "{{ now.Unix }}"                 # URL 标识，生成 /post/<slug>
-description: "一句话说清这条笔记的结论"
-keywords: ""                           # 搜索关键词，多个用逗号分隔
+slug: "{{ now.Unix }}"                 # URL id, yields /post/<slug>
+description: "The conclusion of this note in one line"
+keywords: ""                           # Search keywords, comma separated
 date: {{ now.Format "2006-01-02T15:04:05Z07:00" }}
-draft: true                          # 📢 设为 false 才会发布
-tags: []                             # 标签，如 ["随笔", "效率"]
-categories: []                       # 一级分类，只填一个，如 ["技术"]（数组形式）
+draft: true                          # set to false to publish
+tags: []                             # e.g. ["Notes", "Productivity"]
+categories: []                       # exactly one top-level category, e.g. ["Tech"]
 
-# ===== 可选字段（按需取消注释）=====
-# cover_image: "/post/cover.jpg"      # 列表缩略图
-# libraries: ["mermaid", "katex"]    # 流程图 / 数学公式
+# ===== Optional (uncomment as needed) =====
+# cover_image: "/post/cover.jpg"      # List thumbnail
+# libraries: ["mermaid", "katex"]    # Diagrams / math
 ---
 
 
-一条好笔记，**结论先行、要点清晰**。下面的示例文字在正式发布前替换掉即可。
+A good note leads with the answer. Replace the sample text before publishing.
 
 <br/>
 
-## 💡 一. 结论
+## 💡 1. Conclusion
 
-> 用一句话给出结论，让读者 10 秒内知道这条笔记讲什么。
+> State the conclusion in one line so readers know within ten seconds what this note is about.
 
-例如：Hugo 的 archetype 是**文章模板**，新建文章时自动套用，能省去重复的 front matter 配置。
+e.g. Hugo archetypes are content templates applied by `hugo new`, saving the repeated front matter.
 
 <br/>
 
-## 📌 二. 要点
+## 📌 2. Key points
 
-- **结论一句话**：先写结论，再写依据，别让读者猜。
-- **关键细节**：补充一个容易被忽略的点，用 `行内代码` 标注命令或参数。
-- **延伸思考**：留一个开放问题或后续方向。
+- **Conclusion first**: answer, then evidence; never make readers guess.
+- **Key detail**: add one easily missed point, using `inline code` for commands or flags.
+- **Open question**: leave one follow-up direction.
 
-顺手记下当时用到的命令，方便日后回看：
+Keep the commands used along the way:
 
 ```bash
 hugo new content --kind note content/note/your-note.md
@@ -41,17 +41,17 @@ hugo new content --kind note content/note/your-note.md
 
 <br/>
 
-## 🔗 三. 补充
+## 🔗 3. References
 
-可以是一段延伸阅读、一个参考链接，或一点个人感悟：
+Further reading, links, or a short reflection:
 
-| 资源 | 说明 |
+| Resource | About |
 | --- | --- |
-| [Hugo Archetypes](https://gohugo.io/content-management/archetypes/) | 官方文档，讲模板机制 |
-| [Hugo Commands](https://gohugo.io/commands/) | 命令速查 |
+| [Hugo Archetypes](https://gohugo.io/content-management/archetypes/) | Official docs on templates |
+| [Hugo Commands](https://gohugo.io/commands/) | Command reference |
 
-> 好的笔记不是写给别人看的，是写给未来的自己看的。
+> A good note is written for your future self, not for an audience.
 
 ---
 
-*随手记录，仅供参考。*
+*Quick notes, for reference only.*

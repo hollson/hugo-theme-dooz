@@ -1,23 +1,23 @@
 /* ============================================================
- * 站点样式级覆盖文件：dooz.override.css
- * 不修改布局、卡片、Hero、文章列表等结构样式。
+ * Site-level style override: dooz.override.css
+ * Structural styles (layout, cards, hero, post lists) stay untouched.
  *
- * 需要改回默认色时，直接清空本文件即可。
+ * To restore the defaults, empty this file.
  * ============================================================ */
 
 :root {
-    /* 微信后台的强调色：链接、标签、hover 等 */
+    /* Accent colour from the WeChat editor: links, tags, hovers */
     --c-accent: #1aad19;
     --c-accent-strong: #149614;
     --c-accent-warm: #1aad19;
 
-    /* 顶栏 */
+    /* Top bar */
     --site-header-bg: #2b2b2b;
     --site-header-bg-image: none;
     --site-nav-text: #f5f5f5;
     --site-nav-hover: #1aad19;
 
-    /* 页脚 */
+    /* Footer */
     --site-footer-bg: #2b2b2b;
     --site-footer-bg-image: none;
     --site-footer-text: #f5f5f5;

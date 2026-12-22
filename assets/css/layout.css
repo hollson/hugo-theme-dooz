@@ -1,13 +1,13 @@
 /* ============================================================
- * layout.css — 框架与版心
- * 版心容器、导航、页头 Hero、页脚结构。不放视觉装饰细节。
- * 由 theme.css 按职责拆出，规则按原顺序搬迁，未改任何数值。
+ * layout.css — frame and measure
+ * Page container, nav, hero and footer structure. Visual decoration lives elsewhere.
+ * Split from theme.css by responsibility; no values changed.
  * ============================================================ */
 
 /* ============================================================
- * 分类下拉：左一级 + 右二级的联动面板
- * 结构：panel > (l1 一级列 + l2 二级列 + 全部分类)
- * 悬浮/点击一级时由 nav 脚本给对应二级加 .is-active
+ * Category menu: two linked columns, level 1 left, level 2 right.
+ * Structure: panel > (l1 column + l2 column + "all categories")
+ * nav.js adds .is-active to the matching level-2 group on hover or click.
  * ============================================================ */
 .nav-catmenu .nav-catmenu-panel {
     position: absolute;
@@ -37,9 +37,9 @@
     }
 }
 
-/* 压过主题 #nav .navbar-dropdown 的 max-height / overflow / 内边距 */
+/* Overrides #nav .navbar-dropdown max-height, overflow and padding */
 .site-header #nav .nav-catmenu .nav-catmenu-panel {
-    /* 面板里先放「移动端顶栏」再放两栏 body，桌面顶栏隐藏，纵向排布不影响两栏 */
+    /* Panel holds the mobile top bar first, then the two-column body; the bar is hidden on desktop */
     flex-direction: column;
     max-height: none;
     overflow: visible;
@@ -50,7 +50,7 @@
     box-shadow: none;
 }
 
-/* 移动端分类层的顶栏与双栏容器：桌面不显示顶栏、body 直接横排 */
+/* Mobile top bar and column container; on desktop the bar is hidden and the body lays out horizontally */
 .nav-catmenu-mhead {
     display: none;
 }
@@ -61,8 +61,8 @@
     min-height: 0;
 }
 
-/* Bulma 的 .navbar-item.is-hoverable:hover .navbar-dropdown{display:block} 特异性更高，
-   会把面板压成 block，一级/二级就上下堆叠。这里用 ID 前缀提权，确保左右两栏 */
+/* Bulma's .navbar-item.is-hoverable:hover .navbar-dropdown{display:block} is more specific
+      and would flatten the panel into a stack; the ID prefix below restores two columns */
 .site-header #nav .nav-catmenu:hover .nav-catmenu-panel,
 .site-header #nav .nav-catmenu:focus-within .nav-catmenu-panel {
     display: flex;
@@ -71,7 +71,7 @@
     transform: none;
 }
 
-/* 触屏/平板没有 hover：点“分类”也能展开面板（移动端另有 is-open 规则） */
+/* No hover on touch devices: tapping the category trigger opens the panel too (mobile has its own .is-open rule) */
 .site-header #nav .nav-catmenu.is-open .nav-catmenu-panel {
     display: flex;
     opacity: 1;
@@ -79,7 +79,7 @@
     transform: none;
 }
 
-/* 左列：一级 */
+/* Left column: level 1 */
 .nav-catmenu-l1 {
     display: flex;
     flex-direction: column;
@@ -92,7 +92,7 @@
     transition: border-radius 0.12s ease;
 }
 
-/* 右列容器：没有二级时不占宽度，展开后 187px */
+/* Right column wrapper: zero width until expanded, then 187px */
 .nav-catmenu-l2 {
     position: relative;
     flex: none;
@@ -103,7 +103,7 @@
     width: 187px;
 }
 
-/* 展开二级时，左列右侧改成直角，与右栏拼成一整块 */
+/* Expanded: the left column squares its right edge so both read as one panel */
 .nav-catmenu-panel.has-subs .nav-catmenu-l1 {
     border-right-color: transparent;
     border-radius: 10px 0 0 10px;
@@ -132,7 +132,7 @@
     text-decoration: none;
 }
 
-/* 右列：二级，覆盖在右列容器上；比一级高时自然向下长 */
+/* Right column: level 2, overlaid on the wrapper and free to grow past level 1 */
 .nav-catmenu-subs {
     display: none;
     position: absolute;
@@ -151,7 +151,7 @@
     flex-direction: column;
 }
 
-/* 二级面板比一级高时（下方没有一级可以拼），左下角单独收成圆角 */
+/* When level 2 is taller than level 1, its bottom-left corner rounds on its own */
 .nav-catmenu-subs.subs-taller {
     border-bottom-left-radius: 10px;
 }
@@ -225,16 +225,16 @@
     display: none;
 }
 
-/* 移动端：抽屉分层。导航层点「分类」→ 抽屉加宽成左右双栏（左一级 / 右二级） */
+/* Mobile: drawer levels. Tapping categories widens the drawer into two columns */
 @media screen and (max-width: 1023px) {
-    /* 面板默认收起，且只认点击态（移动端没有 hover 预览） */
+    /* Collapsed by default and click-only: no hover preview on touch */
     .site-header #nav .nav-catmenu .nav-catmenu-panel,
     .site-header #nav .nav-catmenu:hover .nav-catmenu-panel {
         display: none;
     }
 
-    /* 进「分类」层：抽屉加宽（宽屏封顶 420px，避免平板/横屏拉太宽），
-       导航菜单让位，面板铺满整块抽屉 */
+    /* Entering the category level: the drawer widens (capped at 420px so tablets stay sane),
+          the nav menu steps aside and the panel fills the drawer */
     .site-header #nav-menu.is-cat {
         width: min(92vw, 420px);
     }
@@ -270,7 +270,7 @@
         overflow: hidden;
     }
 
-    /* 分类层顶栏：‹ 返回 + 标题 + ✕ 关闭抽屉 */
+    /* Category top bar: back chevron, title, drawer close */
     .nav-catmenu-mhead {
         flex: 0 0 54px;
         display: flex;
@@ -296,7 +296,7 @@
         cursor: pointer;
     }
 
-    /* 返回 / 关闭都用同一套 SVG 图标（20px、2px 描边），视觉大小一致 */
+    /* Back and close share one SVG set (20px, 2px stroke) so they read as equal */
     .nav-catmenu-mhead .icon-svg {
         display: block;
         width: 20px;
@@ -319,7 +319,7 @@
         margin-left: auto;
     }
 
-    /* 双栏：左一级固定 106px，右二级自适应，各自滚动 */
+    /* Two columns: level 1 fixed at 106px, level 2 fluid, each scrolls on its own */
     .nav-catmenu-body {
         flex: 1;
         display: flex;
@@ -361,7 +361,7 @@
         border-right: 0;
     }
 
-    /* 一级：竖排整行 */
+    /* Level 1: full-width rows */
     .nav-catmenu-group {
         min-width: 0;
     }
@@ -373,14 +373,14 @@
         margin: 0;
         padding: 0.8rem 0.7rem 0.8rem 1.05rem;
         border-radius: 0;
-        /* 与右栏二级同一套字号与颜色，只用字重区分选中 */
+        /* Same size and colour as level 2; weight alone marks the active row */
         color: var(--site-nav-text, #ffffff);
         font-size: 0.86rem;
         font-weight: 400;
         line-height: 1.35;
     }
 
-    /* 一级也写成紧凑的「名称(n)」，数字与二级同一档 */
+    /* Level 1 uses the compact "name (n)" form, counts matching level 2 */
     .nav-catmenu-title .nav-catmenu-num {
         margin-left: 0;
         color: var(--site-nav-text, #ffffff);
@@ -402,7 +402,7 @@
         color: var(--site-nav-text, #ffffff);
     }
 
-    /* 选中：左侧细色条 + 加粗 + 向右淡出底 */
+    /* Active: thin colour bar on the left, bold text, background fading right */
     .nav-catmenu-group.is-open > .nav-catmenu-title {
         background: linear-gradient(90deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
         color: #ffffff;
@@ -424,7 +424,7 @@
         opacity: 0.62;
     }
 
-    /* 二级：回到普通流，右栏一列，只有当前组显示 */
+    /* Level 2: back in normal flow, one column, only the active group shown */
     .nav-catmenu-subs,
     .nav-catmenu-group:hover > .nav-catmenu-subs,
     .nav-catmenu-subs.subs-taller {
@@ -444,7 +444,7 @@
         flex-direction: column;
     }
 
-    /* 右栏组头：分类名 + 进入箭头，右侧是本组数量 */
+    /* Group header: name and chevron, with the group count on the right */
     .nav-catmenu-subs-head {
         display: flex;
         align-items: baseline;
@@ -476,7 +476,7 @@
         opacity: 0.8;
     }
 
-    /* 二级条目：「名称 …… (12)」，行间细分割线 */
+    /* Level-2 rows: "name … (12)" with hairline dividers */
     .nav-catmenu-sub {
         justify-content: space-between;
         gap: 0.5rem;
@@ -510,7 +510,7 @@
         color: var(--site-nav-text, #ffffff);
     }
 
-    /* 组里最后一条不再画分割线（下面没有内容了） */
+    /* The last row of a group drops its divider */
     .nav-catmenu-subs .nav-catmenu-sub:last-child {
         border-bottom: 0;
     }
@@ -521,8 +521,8 @@
 }
 
 /* ============================================================
- * 移动端抽屉导航：在深色页头上是透明的，Bulma 默认的 #fafafa
- * 悬停/聚焦底会让白字糊没，这里统一换成浅色胶囊
+ * Mobile drawer nav: transparent over the dark header. Bulma's #fafafa
+ * hover/focus fill would swallow the white text, so it becomes a light pill.
  * ============================================================ */
 @media screen and (max-width: 1023px) {
     .site-header #nav-menu a {
@@ -534,15 +534,15 @@
         border-radius: 6px;
     }
 
-    /* 抽屉里“分类”的文字位置要和普通导航项一致：收起 Bulma 为箭头预留的
-       2.5em 右内边距，箭头改用绝对定位贴到右侧，不参与撑盒 */
+    /* Keep the category label aligned with plain nav items: drop the
+       2.5em right padding Bulma reserves for the arrow and position it absolutely instead */
     .site-header #nav-menu .has-dropdown > .navbar-link {
         width: 100%;
         padding: 0.5rem 0.75rem;
         line-height: 1.5;
     }
 
-    /* 抽屉里点「分类」是进入独立一页，箭头朝右（›）比朝下更准 */
+    /* In the drawer, categories opens a new level, so a right chevron beats a down one */
     .site-header #nav-menu .has-dropdown > .navbar-link::after {
         right: 0.7rem;
         border-color: currentColor;
@@ -551,8 +551,8 @@
         transform: rotate(-135deg);
     }
 
-    /* 桌面那套 hover 会给文字上移 1px 并加下划线，抽屉里点击后
-       悬停态会粘住，看起来就跟其它项错行，这里压掉 */
+    /* The desktop hover lifts text 1px and underlines it; in the drawer that state
+       sticks after a tap and misaligns the row, so it is suppressed here */
     .site-header #nav .navbar-end > .has-dropdown > .navbar-link:hover,
     .site-header #nav .navbar-end > .has-dropdown > .navbar-link:focus,
     .site-header #nav .navbar-end > .has-dropdown > .navbar-link:focus-visible {
@@ -560,7 +560,7 @@
         text-decoration-color: transparent;
     }
 
-    /* Bulma 会给 :focus / :focus-within 刷 #fafafa，这里保持透明 */
+    /* Bulma paints #fafafa on :focus / :focus-within; keep it transparent here */
     .site-header #nav-menu .navbar-item:focus,
     .site-header #nav-menu .navbar-item:focus-within,
     .site-header #nav-menu .navbar-link:focus,
@@ -588,7 +588,7 @@
         outline-offset: -2px;
     }
 
-    /* 下拉包裹层只负责定位，任何状态都不要底色 */
+    /* The dropdown wrapper only positions; no background in any state */
     .site-header #nav-menu .navbar-item.has-dropdown,
     .site-header #nav-menu .navbar-item.has-dropdown:hover,
     .site-header #nav-menu .navbar-item.has-dropdown:focus,
@@ -598,14 +598,14 @@
 }
 
 /* ============================================================
- * 移动端：左侧抽屉导航
- * 汉堡点开，整个菜单从左侧滑出，覆盖页面；背后一层遮罩
+ * Mobile: left drawer navigation
+ * The hamburger slides the whole menu in from the left, over a scrim.
  * ============================================================ */
 .nav-scrim {
     display: none;
 }
 
-/* 抽屉顶部的 logo 行：仅移动端出现 */
+/* Logo row at the top of the drawer: mobile only */
 .nav-drawer-head {
     display: none;
 }
@@ -646,8 +646,8 @@
         overflow: hidden;
     }
 
-    /* 抽屉处在 .site-header > .navbar 的层叠上下文里（z-index:12），
-       会被 z-index:25 的遮罩压住而整体发灰；打开时把导航层抬到遮罩之上 */
+    /* The drawer sits inside .site-header > .navbar (z-index:12), so the z-index:25 scrim
+       would grey it out; raise the nav above the scrim while open */
     body.nav-open .site-header > .navbar {
         z-index: 40;
     }
@@ -668,7 +668,7 @@
         pointer-events: auto;
     }
 
-    /* 抽屉顶部 logo 行：把内容从顶边推开一点，同时给一个显式的关闭入口 */
+    /* Drawer logo row: pushes content off the top edge and offers an explicit close */
     .site-header #nav-menu .nav-drawer-head {
         display: flex;
         align-items: center;
@@ -737,7 +737,7 @@
         transform: rotate(-45deg);
     }
 
-    /* 抽屉里所有条目左对齐堆叠；整列撑满高度，末尾的仓库入口贴底 */
+    /* Drawer items stack flush left; the column fills the height, repo link at the bottom */
     .site-header #nav-menu {
         display: flex;
         flex-direction: column;
@@ -761,7 +761,7 @@
         justify-content: flex-start;
     }
 
-    /* 主题触发按钮：和分类同级，左对齐 */
+    /* Theme trigger: same level as categories, flush left */
     .demo-theme-trigger {
         justify-content: space-between;
         width: 100%;
@@ -769,7 +769,7 @@
         font-size: 0.95rem;
     }
 
-    /* 深底抽屉：文字统一提到接近纯白（Bulma 的 has-text-dark 会压成 #363636） */
+    /* On the dark drawer, lift text to near-white (Bulma's has-text-dark forces #363636) */
     .site-header #nav-menu {
         color: #ffffff !important;
     }
@@ -783,7 +783,7 @@
         color: #ffffff !important;
     }
 
-    /* 计数、键名这类次要信息，比正文稍淡但仍然清楚 */
+    /* Counts and key names: dimmer than body text, still legible */
     .site-header #nav-menu .nav-catmenu-num,
     .site-header #nav-menu .demo-theme-key,
     .site-header #nav-menu .demo-theme-state,
@@ -793,10 +793,10 @@
     }
 }
 
-/* 标签胶囊 */
+/* Tag pills */
 .bar_tag {
     transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-}/* 侧栏小部件：hover 时阴影极轻加深 */
+}
 .box {
     transition: box-shadow 0.18s ease;
 }
@@ -804,7 +804,7 @@
     box-shadow: 0 2px 10px rgba(28, 39, 36, 0.06);
 }
 
-/* 尊重系统的“减少动态效果”设置 */
+/* Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
     a,
     .navbar-item,
@@ -823,8 +823,8 @@
 }
 
 /* ============================================================
- * Hero 区：遮罩
- * 让标题在图片上更清晰，高度与布局保持原样
+ * Hero: scrim
+ * Keeps the title readable over the photo without touching height or layout.
  * ============================================================ */
 
 .hero {
@@ -832,8 +832,8 @@
 }
 
 
-/* 站点头部：nav 与 section#hero 平级；只让导航层高于正文，页眉整体不建立高层叠上下文，
-   避免 Hero 随页眉一起压住正文卡片 */
+/* Site header: nav and section#hero are siblings. Only the nav layer rises above the
+   content; the header avoids a stacking context so the hero cannot cover cards */
 .site-header {
     position: relative;
     z-index: auto;
@@ -847,8 +847,8 @@
     background-color: transparent;
 }
 
-/* hero 尺寸随断点走：高度、上下留白、标题上移、正文叠压量成组调整，
-   免得只改高度让正文卡片与 hero 的叠压关系错位 */
+/* Hero metrics move as a group per breakpoint — height, padding, title offset, overlap —
+   so changing one does not break how cards overlap the hero */
 :root {
     --hero-h: 490px;
     --hero-pad: 7rem;
@@ -874,20 +874,20 @@
     }
 }
 
-/* hero 标题层压在背景图之上 */
+/* Title layer sits above the background image */
 .site-header #hero {
     position: relative;
     padding: var(--hero-pad) 0 !important;
 }
 
-/* hero 文案：首页与内页共用一套响应式字号，避免首页写死 58px 在窄屏挤压 */
-/* 内页标题：与原 is-size-2 的 40px 上限持平 */
+/* Hero copy: home and inner pages share one responsive scale, so 58px cannot squeeze */
+/* Inner-page title: same 40px ceiling as the old is-size-2 */
 .site-header #hero_title {
     font-size: clamp(1.65rem, 2.2vw + 0.95rem, 2.5rem);
     line-height: 1.2;
 }
 
-/* 首页标题是站点字标，桌面保持 58px，窄屏随视口收敛 */
+/* The home title is the wordmark: 58px on desktop, shrinking with the viewport */
 .site-header.header-home #hero_title {
     font-size: clamp(2rem, 3.4vw + 0.9rem, 3.625rem);
     line-height: 1.18;
@@ -898,7 +898,7 @@
     line-height: 1.55;
 }
 
-/* 图片上直接压白字，用中性阴影增强可读性，不引入主题色 */
+/* White text over photos: a neutral shadow carries readability, no theme colour */
 .site-header #hero_title,
 .site-header #hero_subtitle {
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.42), 0 8px 28px rgba(0, 0, 0, 0.26);
@@ -908,8 +908,8 @@
     position: relative;
     z-index: 2;
     transform: translateY(var(--hero-lift));
-    /* .hero 是 flex 列，.container 的 margin:auto 会令宽度按内容收缩（短标题竖排）；
-       显式撑满并保持水平居中，让标题始终横排 */
+    /* .hero is a flex column, so .container's margin:auto shrinks to content width and
+       short titles stack; force full width and centre horizontally instead */
     align-self: stretch;
     width: min(var(--site-wide-max), calc(100% - var(--site-wide-gutter)));
     max-width: var(--site-wide-max);
@@ -918,7 +918,7 @@
 }
 
 /* ============================================================
- * 页脚（品牌 + 本站 + 技术社区 + 订阅与数据 + 底栏）
+ * Footer: brand, site, community, subscribe/data, bottom bar
  * ============================================================ */
 .footer {
     background-color: var(--site-footer-bg, #16211f);
@@ -928,7 +928,7 @@
     background-image: var(--site-footer-bg-image, linear-gradient(180deg, #182422 0%, #141e1c 100%));
 }
 
-/* 页脚内容与 Hero 导航、正文列同宽 */
+/* Footer content shares the width of the hero nav and body column */
 .footer .container {
     width: min(var(--site-wide-max), calc(100% - var(--site-wide-gutter)));
     max-width: var(--site-wide-max);
@@ -962,7 +962,7 @@
 
 .footer-logo img {
     display: block;
-    width: auto;            /* 按图片自身比例，页脚可换用不同比例的 logo */
+    width: auto;            /* Follows the image ratio so the footer can use a differently shaped logo */
     height: 38px;
     max-width: 180px;
     object-fit: contain;
@@ -1131,7 +1131,7 @@
     justify-content: flex-start;
 }
 
-/* 页脚左边缘与导航文字对齐：导航条目内部带 0.75rem 左内边距 */
+/* Align the footer's left edge with nav text, which carries 0.75rem inner padding */
 @media screen and (min-width: 768px) {
     .footer-main,
     .footer-bottom.has-credit {
@@ -1231,7 +1231,7 @@
         padding: 2.1rem 0 1.2rem;
     }
 
-    /* 移动端：页脚链接沿用 footer-social 的间距与字号，一行最多三个 */
+    /* Mobile footer links reuse footer-social spacing and size, three per row at most */
     .footer-col ul {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1262,7 +1262,7 @@
         overflow-wrap: anywhere;
     }
 
-    /* 键盘聚焦与悬停同款：青绿文字 + 下划线，不用浏览器默认描边 */
+    /* Focus matches hover: teal text and underline instead of the default outline */
     .footer-col a:focus-visible {
         color: var(--site-footer-hover, #7dd3c7);
         border-bottom-color: currentColor;

@@ -1,8 +1,8 @@
 /*
- * 主题公告：页面渲染后异步读取，每天最多请求一次。
- * - 优先使用 localStorage 中的上次公告，立即原地渲染
- * - 同一天只检查一次远端；失败时保留本地兜底公告
- * - 远端内容按受限 Markdown 渲染，不执行原始 HTML
+ * Theme announcement: read asynchronously after render, at most once a day.
+ * - Render the last stored announcement from localStorage first, in place
+ * - Check the remote once per calendar day; keep the local fallback on failure
+ * - Remote content goes through restricted Markdown, never raw HTML
  */
 (function () {
     'use strict';
@@ -71,7 +71,7 @@
         try {
             window.localStorage.setItem(key, value);
         } catch (e) {
-            // localStorage 不可用时降级为每次请求，不影响页面
+            // Without localStorage, request every time; the page still works
         }
     }
 
@@ -170,7 +170,7 @@
         apply(cached.data);
     }
 
-    // 同一自然日只检查一次；检查日期在请求前写入，失败也不重复请求
+    // One check per calendar day; the date is written before the request so failures do not retry
     if (read(CHECK_KEY) === dayKey()) return;
     write(CHECK_KEY, dayKey());
 
@@ -188,7 +188,7 @@
             apply(data);
         })
         .catch(function () {
-            // 主题公告不可用或没有有效公告时不显示，避免展示过期内容
+            // Skip when announcements are off or none is valid, so nothing stale shows
         })
         .then(function () {
             if (timer) window.clearTimeout(timer);

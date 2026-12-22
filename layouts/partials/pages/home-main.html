@@ -1,4 +1,3 @@
-<!-- 排序：pinned 优先 > weight（默认 100）> 日期倒序，见 partials/sorted-pages.html -->
 {{ $posts := where .Site.RegularPages "Section" "post" }}
 {{ $paginator := .Paginate (partial "sorted-pages.html" $posts) }}
 

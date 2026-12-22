@@ -1,6 +1,5 @@
-{{- /* 文章正文后的附加区。
-   站点可在 layouts/partials/article-footer.html 覆盖本文件，追加自己的内容。
-   站点若在 params 中开启 reward 并提供 partials/widget-reward.html，则自动插入该局部模板。 */ -}}
+{{- /* Extra block after the post body; a site can override this partial.
+   With reward enabled and partials/widget-reward.html present, that partial is inserted. */ -}}
 {{- if and .Site.Params.reward (templates.Exists "partials/widget-reward.html") -}}
 {{ partial "widget-reward.html" . }}
 {{- end -}}

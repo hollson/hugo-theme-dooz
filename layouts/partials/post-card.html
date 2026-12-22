@@ -1,5 +1,5 @@
-{{- /* 列表页文章卡片：首页、栏目页、分类页、标签页共用一个实现
-       参数：page（必填）、withCover（首页用封面）、titleAttr（默认 true） */ -}}
+{{- /* List post card shared by home, sections, categories and tags.
+       Params: page (required), withCover (cover on home), titleAttr (default true) */ -}}
 {{- $page := .page -}}
 {{- $withCover := .withCover | default false -}}
 {{- $titleAttr := true -}}

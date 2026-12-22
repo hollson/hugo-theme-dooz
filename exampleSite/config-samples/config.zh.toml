@@ -78,7 +78,7 @@ enableEmoji = true                         # 支持 :emoji: 简写
   # 2.4 主题公告（主题作者向使用者广播，不是站点公告）
   # ------------------------------------------------------------
   themeAnnouncement = true                # 默认开启；浏览器每天最多检查一次，不阻塞页面
-  themeAnnouncementURL = "https://cdn.jsdelivr.net/gh/hollson/hugo-theme-dooz@master/announcement.json"
+  # themeAnnouncementURL = "https://example.com/announcement.json"      # 可选：改从远程 JSON 广播
 
   # ------------------------------------------------------------
   # 2.5 首页 Hero 与文案

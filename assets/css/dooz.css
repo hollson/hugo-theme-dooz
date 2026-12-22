@@ -57,7 +57,7 @@
     } 
 }
 
-/* 火箭火焰抖动（原先只有引用、没有定义，补上） */
+/* Rocket flame flicker, previously referenced but never defined */
 @-webkit-keyframes flaming {
     0%   { opacity: .55; -webkit-transform: scale(1) translateY(0); }
     50%  { opacity: 1;   -webkit-transform: scale(1.08) translateY(2px); }
@@ -71,7 +71,7 @@
 }
 
 
-/* 火箭层级与移动端适配 */
+/* Rocket stacking and mobile fit */
 #rocket {
     z-index: 30;
     cursor: pointer;

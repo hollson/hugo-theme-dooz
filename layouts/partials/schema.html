@@ -1,4 +1,4 @@
-{{- /* 结构化数据：让搜索引擎与 AI 知道这是谁写的、什么时候发的。只输出 JSON-LD，不产生可见内容 */ -}}
+{{- /* JSON-LD author and date for search engines; nothing visible */ -}}
 {{- $author := .Site.Params.author | default .Site.Title -}}
 {{- $siteURL := .Site.BaseURL -}}
 {{- $desc := .Description | default .Summary | default .Site.Params.description -}}

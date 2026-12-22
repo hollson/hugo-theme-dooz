@@ -1,13 +1,13 @@
 /* ============================================================
- * themes.wx.css — 正文排版主题（markdown.com.cn/wechat 十套主题）
+ * themes.wx.css — body typography presets (ten themes from markdown.com.cn/wechat)
  *
- * 来源：https://markdown.com.cn/wechat/ 的 js/themes.js
- * 取色、字号、间距、边框均按源码 buildStyles() 一比一还原；
- * 代码块统一使用该站的「微信代码主题」（浅色），其余选项默认。
+ * Source: js/themes.js on https://markdown.com.cn/wechat/
+ * Colours, sizes, spacing and borders mirror buildStyles() one to one;
+ * code blocks use that site's light WeChat code theme; other options keep defaults.
  *
- * 生效方式：文章 front matter 写 mdTheme = "<主题 id>"，
- * 模板会给 .md-body 打上 data-md-theme，未配置则不套用任何规则。
- * 主题 id 见文件末尾的变量表。
+ * Enable with mdTheme = "<theme id>" in a post's front matter:
+ * the template sets data-md-theme on .md-body; without it no rule applies.
+ * Theme ids are listed in the variable table at the end of this file.
  * ============================================================ */
 
 .md-body[data-md-theme] {
@@ -20,7 +20,7 @@
     overflow-wrap: break-word;
 }
 
-/* ---------- 标题 ---------- */
+/* ---------- Headings ---------- */
 
 .md-body[data-md-theme] h1,
 .md-body[data-md-theme] h2.h1 {
@@ -73,7 +73,7 @@
     letter-spacing: .3px;
 }
 
-/* 二级标题自动序号：默认开启，front matter mdThemeNumbering = false 可关闭 */
+/* Heading-2 auto numbering, on by default; mdThemeNumbering = false turns it off */
 .md-body[data-md-theme][data-md-num="true"] {
     counter-reset: md-h2;
 }
@@ -97,7 +97,7 @@
     letter-spacing: .4px;
 }
 
-/* ---------- 正文与行内元素 ---------- */
+/* ---------- Body and inline elements ---------- */
 
 .md-body[data-md-theme] p {
     margin: 0 0 16px;
@@ -164,7 +164,7 @@
     letter-spacing: .3px;
 }
 
-/* 定义列表（goldmark definitionList） */
+/* Definition lists (goldmark definitionList) */
 
 .md-body[data-md-theme] dl {
     margin: 0 0 16px;
@@ -192,7 +192,7 @@
     border-top: 1px var(--md-line) var(--md-border);
 }
 
-/* ---------- 引用与提示框 ---------- */
+/* ---------- Quotes and callouts ---------- */
 
 .md-body[data-md-theme] blockquote {
     margin: 20px 0;
@@ -218,7 +218,7 @@
     margin-bottom: 0;
 }
 
-/* GitHub 提示框：沿用该站六种语义色，结构走 Dooz 的 .callout */
+/* GitHub callouts: that site's six semantic colours, Dooz .callout structure */
 .md-body[data-md-theme] .callout {
     margin: 20px 0;
     padding: 14px 16px;
@@ -304,7 +304,7 @@
     margin-bottom: 0;
 }
 
-/* ---------- 表格 ---------- */
+/* ---------- Tables ---------- */
 
 .md-body[data-md-theme] table {
     width: 100%;
@@ -340,7 +340,7 @@
     background-color: var(--md-soft);
 }
 
-/* ---------- 图片 ---------- */
+/* ---------- Images ---------- */
 
 .md-body[data-md-theme] img {
     max-width: 100%;
@@ -364,7 +364,7 @@
     text-align: center;
 }
 
-/* ---------- 代码块：统一用「微信代码主题」 ---------- */
+/* ---------- Code blocks: the WeChat code theme throughout ---------- */
 
 .md-body[data-md-theme] .code-block {
     margin: 18px 0;
@@ -387,7 +387,7 @@
     font-size: 11px;
 }
 
-/* 头部左侧还原 Mac 红黄绿三个窗口点 */
+/* Three Mac window dots on the left of the header bar */
 .md-body[data-md-theme] .code-dot {
     width: 42px;
     height: 10px;
@@ -442,14 +442,14 @@
     overflow-wrap: break-word;
 }
 
-/* 代码块保持整行，窄屏在块内横向滚动，行号与代码不错位 */
+/* Whole lines stay intact; narrow screens scroll inside the block so numbers stay aligned */
 .md-body[data-md-theme] .code-body .highlight pre {
     white-space: pre;
     word-break: normal;
     overflow-wrap: normal;
 }
 
-/* 代码块内的 <code> 去掉行内代码的底色与边框 */
+/* Strip inline-code fill and border from <code> inside code blocks */
 .md-body[data-md-theme] .code-body code {
     font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
     font-size: 13px;
@@ -462,7 +462,7 @@
     border-radius: 0;
 }
 
-/* Chroma 词法着色 → 微信代码主题的五种颜色 */
+/* Chroma tokens mapped onto the five WeChat code colours */
 .md-body[data-md-theme] .chroma :is(.c, .c1, .cm, .cs, .ch, .cp, .cpf) {
     color: #8e908c;
 }
@@ -483,7 +483,7 @@
     color: #795da3;
 }
 
-/* ---------- 脚注 ---------- */
+/* ---------- Footnotes ---------- */
 
 .md-body[data-md-theme] .footnotes {
     margin-top: 32px;
@@ -501,10 +501,10 @@
 }
 
 /* ============================================================
- * 主题差异：pill（胶囊标题）、filled（色块标题）
+ * Variants: pill (capsule headings) and filled (block headings)
  * ============================================================ */
 
-/* pill：Meetup 活力橙 / Meetup 极光紫 / 节日喜庆红 */
+/* pill: meetup-vibrant, meetup-aurora, daily-festive-red */
 .md-body[data-md-theme="meetup-vibrant"] :is(h1, h2.h1),
 .md-body[data-md-theme="meetup-aurora"] :is(h1, h2.h1),
 .md-body[data-md-theme="daily-festive-red"] :is(h1, h2.h1) {
@@ -543,7 +543,7 @@
     border: 1px solid #fbbf24;
 }
 
-/* filled：极客蓝 / 开源绿 */
+/* filled: dev-tech-blue, dev-wechat-green */
 .md-body[data-md-theme="dev-tech-blue"] h2,
 .md-body[data-md-theme="dev-wechat-green"] h2 {
     padding: 8px 12px;
@@ -554,7 +554,7 @@
     border-radius: 0 6px 6px 0;
 }
 
-/* editorial：少数派 / 晚点 / 松烟墨，表格用粗顶线 + 细底线 */
+/* editorial: editorial-sspai, editorial-latepost, essay-songyan; tables use a heavy top rule and a thin bottom rule */
 .md-body[data-md-theme="editorial-sspai"] table,
 .md-body[data-md-theme="editorial-latepost"] table,
 .md-body[data-md-theme="essay-songyan"] table {
@@ -564,10 +564,10 @@
 }
 
 /* ============================================================
- * 主题变量表（数值取自 markdown.com.cn/wechat 的 definitions）
+ * Preset variable table (values from definitions on markdown.com.cn/wechat)
  * ============================================================ */
 
-/* 数字生活·少数派风 */
+/* editorial-sspai */
 .md-body[data-md-theme="editorial-sspai"] {
     --md-accent: #d93829;
     --md-strong: #b91c1c;
@@ -586,7 +586,7 @@
     --md-th-color: var(--md-heading);
 }
 
-/* 商业深度·晚点风 */
+/* editorial-latepost */
 .md-body[data-md-theme="editorial-latepost"] {
     --md-accent: #b45309;
     --md-strong: #92400e;
@@ -605,7 +605,7 @@
     --md-th-color: var(--md-heading);
 }
 
-/* 人文随笔·松烟墨 */
+/* essay-songyan */
 .md-body[data-md-theme="essay-songyan"] {
     --md-accent: #2f5d50;
     --md-strong: #1b4332;
@@ -624,7 +624,7 @@
     --md-th-color: var(--md-heading);
 }
 
-/* 极简科技·Linear 风 */
+/* dev-linear */
 .md-body[data-md-theme="dev-linear"] {
     --md-accent: #4f46e5;
     --md-strong: #3730a3;
@@ -643,7 +643,7 @@
     --md-th-color: var(--md-heading);
 }
 
-/* 开发者·极客蓝 */
+/* dev-tech-blue */
 .md-body[data-md-theme="dev-tech-blue"] {
     --md-accent: #2563eb;
     --md-strong: #1d4ed8;
@@ -662,7 +662,7 @@
     --md-th-color: var(--md-heading);
 }
 
-/* 开发者·开源绿 */
+/* dev-wechat-green */
 .md-body[data-md-theme="dev-wechat-green"] {
     --md-accent: #07c160;
     --md-strong: #047857;
@@ -681,7 +681,7 @@
     --md-th-color: var(--md-heading);
 }
 
-/* Meetup·活力橙 */
+/* meetup-vibrant */
 .md-body[data-md-theme="meetup-vibrant"] {
     --md-accent: #ea580c;
     --md-strong: #9a3412;
@@ -710,7 +710,7 @@
     --md-num-sep: " · ";
 }
 
-/* Meetup·极光紫 */
+/* meetup-aurora */
 .md-body[data-md-theme="meetup-aurora"] {
     --md-accent: #6d28d9;
     --md-strong: #5b21b6;
@@ -739,7 +739,7 @@
     --md-num-sep: " · ";
 }
 
-/* 节日·喜庆红 */
+/* daily-festive-red */
 .md-body[data-md-theme="daily-festive-red"] {
     --md-accent: #dc2626;
     --md-strong: #991b1b;
@@ -768,7 +768,7 @@
     --md-num-sep: " · ";
 }
 
-/* 极简·GitHub 原生 */
+/* plain-github */
 .md-body[data-md-theme="plain-github"] {
     --md-accent: #0969da;
     --md-strong: #1f2328;

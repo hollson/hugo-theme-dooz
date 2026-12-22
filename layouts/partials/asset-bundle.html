@@ -1,10 +1,9 @@
-{{- /* 多个 asset 按给定顺序拼成一个指纹化产物。
-       入参：paths（相对 assets/ 的路径切片，顺序即层叠顺序）、target（产物路径）。
-       站点在 assets/ 下放同名文件即可覆盖主题同名资源，与单文件模式行为一致。 */ -}}
+{{- /* Bundle assets into one fingerprinted artefact, in the given order.
+       Params: paths (cascade order), target (output path). A site overrides an asset by dropping the same path under assets/. */ -}}
 {{- $paths := .paths -}}
 {{- $target := .target -}}
 {{- if not $target -}}
-    {{- errorf "asset-bundle: target 不能为空" -}}
+    {{- errorf "asset-bundle: target must not be empty" -}}
 {{- end -}}
 {{- $parts := slice -}}
 {{- range $paths -}}

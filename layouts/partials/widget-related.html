@@ -1,4 +1,4 @@
-{{- /* 相关阅读：有 series 时按系列精确匹配；无 series 时回退到标签交集 */ -}}
+{{- /* Further reading: exact series match when series exists, otherwise the tag intersection */ -}}
 {{- $current := . -}}
 {{- $num_to_show := .Site.Params.related_content_limit | default 10 -}}
 {{- $related := partial "related-pages" $current -}}

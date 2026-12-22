@@ -1,8 +1,6 @@
 {{- /*
-  控制台横幅（console banner）
-    1. 有样式环境：单行描边徽标 + 两行说明，%c 只用在徽标行
-    2. 无样式环境：纯 ASCII 文本框兜底，零 Unicode、零 emoji
-  内容固定英文；构建时间以 UTC 时间戳写入，由浏览器按访问者时区渲染。
+  Console banner: a %c badge line plus two lines of copy; an ASCII-only box when %c is unsupported.
+  The build time is UTC and rendered in the visitor's time zone.
 */ -}}
 {{- $repo := .Site.Params.repo | default "https://github.com/hollson/hugo-theme-dooz" -}}
 {{- $built := now.UTC.Format "2006-01-02T15:04:05Z" -}}
@@ -22,7 +20,7 @@
         return (n < 10 ? '0' : '') + n;
     }
 
-    // 构建时间是 UTC 时间戳，这里换算成访问者的本地时间
+    // Build time is UTC; convert to the visitor's zone
     function localStamp(date, fallback) {
         if (!date || isNaN(date.getTime())) { return fallback; }
         var stamp = date.getFullYear() + '-' + pad2(date.getMonth() + 1) + '-' +

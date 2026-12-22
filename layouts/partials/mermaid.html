@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
         code.parentElement.replaceWith(container);
     });
 
-    // 兜底：若高亮仍带上行号列，取文本前先剔除，避免 mermaid 把行号当语法
+    // Fallback: strip a line-number column, if any, before reading the text so mermaid does not parse it
     function mermaidSource(code) {
         var clone = code.cloneNode(true);
         Array.prototype.forEach.call(

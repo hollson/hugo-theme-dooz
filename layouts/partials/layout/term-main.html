@@ -1,4 +1,4 @@
-{{- /* 词条页主区：普通词条按文章列表排，归档按时间轴排 */ -}}
+{{- /* Term main area: regular terms list like posts, archives follow the timeline */ -}}
 {{- $main := "pages/term-post-main.html" -}}
 {{- if eq .Type "archives" -}}{{- $main = "pages/term-archives-main.html" -}}{{- end -}}
 {{ partial "layout/page-columns.html" (dict "page" . "mainPartial" $main) }}

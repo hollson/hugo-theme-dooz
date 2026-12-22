@@ -1,6 +1,4 @@
-{{- /* 分类总览页：只列分类名与篇数。
-       排序沿用站点参数 categoriesOrder，篇数取分类法页面自身的文章数，
-       不依赖任何额外的分类元数据文件。 */ -}}
+{{- /* Category overview: names and counts, ordered by categoriesOrder; counts come from each taxonomy page. */ -}}
 {{- $order := site.Params.categoriesOrder | default (slice) -}}
 {{- $terms := .Pages -}}
 {{- $sorted := slice -}}
@@ -26,7 +24,7 @@
             {{- end }}
         </div>
         {{- else }}
-        <p>{{ i18n "noCategories" | default "暂无分类" }}</p>
+        <p>{{ i18n "noCategories" | default "No categories yet" }}</p>
         {{- end }}
     </div>
 </div>

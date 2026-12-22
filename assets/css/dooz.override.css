@@ -1,12 +1,12 @@
 /* ============================================================
- * dooz.override.css — 站点最终覆盖层
- * 主题始终最后加载本文件；站点可在 assets/css/dooz.override.css
- * 放同名文件覆盖它，不需要修改 layouts，也不需要新增自定义路径。
- * 主题变量位于 @layer dooz-theme，本文件为无层样式，因此这里写 :root
- * 即可稳定覆盖 themeName 预设，不需要 !important 或更高权重选择器。
+ * dooz.override.css — final site override layer
+ * The theme loads this file last. A site can drop its own assets/css/dooz.override.css
+ * to replace it, with no layout change and no extra custom path.
+ * Variables live in @layer dooz-theme and this file is unlayered, so plain :root
+ * rules reliably beat the themeName presets without !important or heavier selectors.
  * ============================================================ */
 
-/* 占位规则：避免仅含注释的样式被压缩为空，导致指纹与 integrity 不一致 */
+/* Placeholder rule so a comment-only file does not minify to empty and break the fingerprint */
 :root {
     --dooz-override-layer: 1;
 }

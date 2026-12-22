@@ -1,4 +1,4 @@
-/* 导航「主题」下拉：首屏立即应用已保存的配色（避免闪白），DOM 就绪后接管面板交互 */
+/* Nav theme dropdown: applies the saved preset before first paint to avoid a flash, then takes over the panel on DOM ready */
 (function () {
     var root = document.documentElement;
     try {
@@ -19,7 +19,7 @@
                 document.querySelectorAll('.demo-theme-option[data-theme]'),
                 function (btn) { return btn.getAttribute('data-theme'); }
             );
-            /* 兜底：配置值有效就用配置值；没配置、或配置值已不存在（配色改名、手误），退回内建 default */
+            /* Fall back: use the configured value when valid, else the built-in default (missing, renamed or typo) */
             var safeDefault = known.indexOf(defaultTheme) !== -1 ? defaultTheme
                 : (known.indexOf('default') !== -1 ? 'default' : (known[0] || 'default'));
             if (known.length && known.indexOf(root.getAttribute('data-color-theme')) === -1) {
@@ -43,7 +43,7 @@
 
             function paint() {
                 var theme = root.getAttribute('data-color-theme') || 'default';
-                /* 弹层会把面板搬到 body，这里按整页查，别只查 menu 内部 */
+                /* The sheet moves the panel to body, so query the document, not just the menu */
                 Array.prototype.forEach.call(document.querySelectorAll('.demo-theme-option[data-theme]'), function (btn) {
                     var on = btn.getAttribute('data-theme') === theme;
                     btn.classList.toggle('is-current', on);
@@ -73,7 +73,7 @@
                 return scrim;
             }
 
-            /* 抽屉还开着就先收起来，别让两层遮罩叠在一起 */
+            /* Close the drawer first so two scrims never stack */
             function closeNavDrawer() {
                 var drawer = document.getElementById('nav-menu');
                 var burger = document.querySelector('.navbar-burger');
@@ -169,13 +169,13 @@
                     } catch (err) { }
                 }
                 paint();
-                /* 选完就收，别把面板留在页面上挡内容 */
+                /* Collapse after choosing so the panel does not cover content */
                 if (modalOpen()) closeModal();
                 else setOpen(false);
             });
 
             document.addEventListener('click', function (e) {
-                if (modalOpen()) return;      /* 弹层自己带遮罩 */
+                if (modalOpen()) return;      /* the sheet has its own scrim */
                 if (!menu.contains(e.target)) setOpen(false);
             });
 
@@ -186,7 +186,7 @@
             });
 
             window.addEventListener('resize', function () {
-                /* 拉宽到桌面就把弹层收掉，回到导航下拉 */
+                /* Widening to desktop closes the sheet and restores the nav dropdown */
                 if (!isMobileView()) closeModal();
             });
 

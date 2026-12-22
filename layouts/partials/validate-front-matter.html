@@ -1,19 +1,16 @@
 {{- /*
-  Front matter 校验：分类只允许一个「一级分类」。
-
-  主题的分类模型是两级目录：content/post/<一级>/<二级>/。
-  根目录没有子目录时退回按 front matter 的 categories 平铺，
-  因此 categories 语义上只有一个值，且必须是数组（taxonomy 天然为列表）。
-  超过一个即中断构建；如需降级为警告，在站点配置里设 strictCategories = false。
+  Front matter check: categories holds one top-level value as an array; more than one fails the build
+  (strictCategories = false downgrades it to a warning). The taxonomy model is two directory levels:
+  content/post/<top>/<sub>/.
 */ -}}
 {{- $strict := true -}}
 {{- if isset .Site.Params "strictcategories" }}{{ $strict = .Site.Params.strictCategories }}{{ end -}}
 {{- $path := .Path | default "unknown" -}}
 {{- with .Params.categories -}}
   {{- if eq (printf "%T" .) "string" -}}
-    {{- warnf "[dooz] %s: categories 必须是数组，且只填一个一级分类，例如 [\"技术\"]" $path -}}
+    {{- warnf "[dooz] %s: categories must be an array with exactly one top-level category, e.g. [\"Tech\"]" $path -}}
   {{- else if gt (len .) 1 -}}
-    {{- $msg := printf "[dooz] %s: categories 只允许一个一级分类（当前 %d 个：%v）；多级分类请用 content/post 下的目录结构" $path (len .) . -}}
+    {{- $msg := printf "[dooz] %s: categories allows one top-level category only (%d given: %v); nest deeper levels as directories under content/post" $path (len .) . -}}
     {{- if $strict }}{{ errorf "%s" $msg }}{{ else }}{{ warnf "%s" $msg }}{{ end -}}
   {{- end -}}
 {{- end -}}

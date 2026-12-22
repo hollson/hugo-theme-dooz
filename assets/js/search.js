@@ -1,4 +1,4 @@
-/* 站点内搜索：读取 /index.json，标题与正文匹配，结果带上下文片段并高亮关键词 */
+/* Site search: reads /index.json, matches title and body, returns contextual snippets with highlights */
 (function () {
     'use strict';
 
@@ -22,7 +22,7 @@
         });
     }
 
-    /* 在文本中高亮第一个命中词 */
+    /* Highlight the first match inside a piece of text */
     function highlight(text, q) {
         var lower = text.toLowerCase();
         var i = lower.indexOf(q.toLowerCase());
@@ -32,7 +32,7 @@
             esc(text.slice(i + q.length));
     }
 
-    /* 截取关键词附近的上下文，前后各留一段，命中词高亮 */
+    /* Cut a snippet around the match, a slice on each side, with the term highlighted */
     function snippet(content, q) {
         if (!content) return '';
         var lower = content.toLowerCase();
@@ -49,7 +49,7 @@
             (end < content.length ? '…' : '');
     }
 
-    /* 索引优先读站点生成的 index.json；站点未开启 JSON 输出时退回主题自带的 search.json */
+    /* Prefer the site's generated index.json, falling back to the theme's search.json when JSON output is off */
     function fetchIndex(url) {
         return fetch(url).then(function (r) {
             if (!r.ok) throw new Error('index ' + r.status);
@@ -148,9 +148,9 @@
     var focusGuardUntil = 0;
     var flipTimer = null;
 
-    /* 移动端焦点态：搜索框从右上滑到导航中间是从“流内”变“绝对定位”，
-       位置没法用 CSS 过渡，这里用 FLIP：先量旧位置，切状态后再用 transform 把视觉拉回去，
-       然后过渡回零位移，看起来就是平滑滑过去的 */
+    /* Mobile focus state: the box slides from the top right to the nav centre, going from in-flow to absolute,
+       which CSS cannot transition, so use FLIP: measure, switch state, transform back, then settle */
+
     function flipSearchState(on) {
         clearTimeout(flipTimer);
         root.style.transition = 'none';
@@ -180,10 +180,10 @@
 
     input.addEventListener('focus', function () {
         load();
-        /* 移动端：搜索框浮到中间后，手指抬起时的合成 click 会落在新位置（遮罩/body）上，
-           把刚聚焦的输入框又关掉；这里留一个短暂的保护窗，期间忽略“点空白关闭” */
+        /* Mobile: once the box floats to the centre, the synthetic click on finger-up lands on the new
+           position and would close it again, so a short guard window ignores outside-click closes */
         focusGuardUntil = Date.now() + 500;
-        /* 移动端：进入搜索态（输入框居中放大 + 页面毛玻璃），样式见 theme.css */
+        /* Mobile search state (centred, enlarged box plus a frosted page); styles live in components.css */
         flipSearchState(true);
     });
     input.addEventListener('blur', function () {
@@ -208,7 +208,7 @@
             }
         }, 180);
     });
-    /* 当前键盘选中的结果序号，-1 表示没有选中 */
+    /* Keyboard-selected result index, -1 when nothing is selected */
     function listItems() {
         return box.querySelectorAll('.search-item');
     }
@@ -221,8 +221,8 @@
     }
 
     input.addEventListener('keydown', function (e) {
-        /* 中文/日文输入法正在组词时，回车是上屏候选、方向键是选词：
-           一律让给输入法，不参与搜索交互 */
+        /* While an IME is composing, Enter commits a candidate and arrows pick one:
+           leave all of it to the IME and stay out of the search interaction */
         if (e.isComposing || e.keyCode === 229) return;
         if (e.key === 'Escape') { close(); input.blur(); return; }
         var items = listItems();
@@ -238,13 +238,13 @@
         }
         if (e.key === 'Enter') {
             e.preventDefault();
-            /* 选中了就跳选中的那项，没动过键盘才退回第一条 */
+            /* Go to the selected item; only fall back to the first one if the keyboard was untouched */
             var target = items[activeIndex >= 0 ? activeIndex : 0];
             if (target) window.location.href = target.getAttribute('href');
         }
     });
 
-    /* 鼠标移到某项上时同步键盘选中位置，避免两套高亮各指一处 */
+    /* Hovering a row syncs the keyboard index so the two highlights never disagree */
     box.addEventListener('mouseover', function (e) {
         var item = e.target.closest ? e.target.closest('.search-item') : null;
         if (!item) return;
@@ -258,7 +258,7 @@
         }
     });
 
-    /* 结果项点击显式跳转，避免被上层元素拦截默认行为 */
+    /* Rows navigate explicitly on click so an ancestor cannot swallow the default */
     box.addEventListener('click', function (e) {
         var item = e.target.closest ? e.target.closest('.search-item') : null;
         if (item) {

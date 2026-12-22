@@ -9,7 +9,6 @@
             <a id="nav_logo" class="dooz-logo" href="{{ .Site.BaseURL | relLangURL }}" aria-label="{{ .Site.Params.logoText | default .Site.Title }}">{{ with .Site.Params.logo }}<img src="{{ . | relURL }}" alt="{{ $.Site.Params.logoText | default $.Site.Title }}">{{ else }}{{ $.Site.Params.logoText | default $.Site.Title }}{{ end }}</a>
         </div>
 
-        <!--for mobile-->
         <div class="navbar-burger burger" data-target="nav-menu">
             <span></span>
             <span></span>
@@ -18,10 +17,10 @@
     </div>
 
     <div id="nav-menu" class="navbar-menu has-text-dark">
-        {{/* 移动端抽屉顶部：小 logo + 关闭按钮，桌面隐藏 */}}
+        {{/* Mobile drawer top: logo and close */}}
         <div class="nav-drawer-head">
             <a class="nav-drawer-logo" href="{{ "" | relURL }}" aria-label="{{ .Site.Params.logoText | default .Site.Title }}">{{ with .Site.Params.logo }}<img src="{{ . | relURL }}" alt="{{ $.Site.Params.logoText | default $.Site.Title }}">{{ else }}{{ .Site.Params.logoText | default .Site.Title }}{{ end }}</a>
-            <button type="button" class="nav-drawer-close" aria-label="{{ i18n "close" | default "关闭" }}"><span></span><span></span></button>
+            <button type="button" class="nav-drawer-close" aria-label="{{ i18n "close" | default "Close" }}"><span></span><span></span></button>
         </div>
         <div class="navbar-end">
             <div class="navbar-item nav-search">
@@ -44,11 +43,11 @@
             <div class="navbar-item has-dropdown is-hoverable nav-catmenu">
                 <a class="navbar-link{{ if $isCategoriesPage }} is-current{{ end }}" href='{{ "categories/" | relURL }}' tabindex="0" role="button" aria-haspopup="true">{{ i18n "categories" }}</a>
                 <div class="navbar-dropdown is-boxed nav-catmenu-panel">
-                    {{/* 移动端「分类」层顶栏：返回导航 + 标题 + 关闭（桌面隐藏） */}}
+                    {{/* Mobile category bar: back, title, close */}}
                     <div class="nav-catmenu-mhead">
-                        <button type="button" class="nav-catmenu-back" aria-label="{{ i18n "back" | default "返回" }}">{{ partial "icon" (dict "name" "chevron-left" "size" 20) }}</button>
+                        <button type="button" class="nav-catmenu-back" aria-label="{{ i18n "back" | default "Back" }}">{{ partial "icon" (dict "name" "chevron-left" "size" 20) }}</button>
                         <span class="nav-catmenu-mtitle">{{ i18n "categories" }}</span>
-                        <button type="button" class="nav-catmenu-mclose" aria-label="{{ i18n "close" | default "关闭" }}">{{ partial "icon" (dict "name" "close" "size" 20) }}</button>
+                        <button type="button" class="nav-catmenu-mclose" aria-label="{{ i18n "close" | default "Close" }}">{{ partial "icon" (dict "name" "close" "size" 20) }}</button>
                     </div>
                     <div class="nav-catmenu-body">
                         <div class="nav-catmenu-l1">
@@ -58,7 +57,7 @@
                             </div>
                             {{ end }}
                         </div>
-                        <div class="nav-catmenu-l2" data-empty="{{ i18n "noSubCategories" | default "暂无子分类" }}">
+                        <div class="nav-catmenu-l2" data-empty="{{ i18n "noSubCategories" | default "No subcategories" }}">
                             {{ range $i, $g := . }}
                             {{ with $g.children }}
                             <div class="nav-catmenu-subs" data-index="{{ $i }}">

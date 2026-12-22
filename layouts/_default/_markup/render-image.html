@@ -1,5 +1,4 @@
-{{- /* 正文图片：补 loading/decoding，能从资源里取到尺寸时再补 width/height，减少加载前的布局位移。
-       尺寸只取真实存在的资源（page bundle 或 assets），取不到就只输出 loading/decoding。 */ -}}
+{{- /* Body image: add loading/decoding, plus width/height from real resources only, to cut pre-load shift. */ -}}
 {{- $dest := .Destination -}}
 {{- $w := 0 -}}
 {{- $h := 0 -}}

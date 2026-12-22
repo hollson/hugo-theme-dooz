@@ -1,15 +1,15 @@
 /* ============================================================
- * color-themes.css — 预设主题色
- * 由 config.toml 的 themeName 选择，html[data-color-theme] 生效。
- * 主题只调整页眉、页脚、导航和强调色，不改正文排版。
+ * color-themes.css — preset colour themes
+ * Picked by themeName in config.toml, applied via html[data-color-theme].
+ * A preset only changes header, footer, nav and accents, never body typography.
  *
- * 变量位于 @layer dooz-theme；站点 dooz.override.css 为无层样式，
- * 因此站点覆盖始终优先于这里的预设，不需要提高选择器权重。
+ * Variables live in @layer dooz-theme while the site's dooz.override.css is unlayered,
+ * so site overrides always win without raising specificity.
  * ============================================================ */
 
 @layer dooz-theme {
 
-    /* 檀几 */
+    /* purple */
     :root[data-color-theme="purple"] {
         --site-header-bg: #560a76;
         --site-header-bg-image: none;
@@ -27,7 +27,7 @@
         --c-accent-warm: #f59e0b;
     }
 
-    /* 夜航 */
+    /* navy */
     :root[data-color-theme="navy"] {
         --site-header-bg: #1e3a5f;
         --site-header-bg-image: none;
@@ -45,7 +45,7 @@
         --c-accent-warm: #f59e0b;
     }
 
-    /* 竹露（清透草绿） */
+    /* green */
     :root[data-color-theme="green"] {
         --site-header-bg: #0b5d34;
         --site-header-bg-image: none;
@@ -63,7 +63,7 @@
         --c-accent-warm: #f5a623;
     }
 
-    /* 深海（洋流蓝绿） */
+    /* ocean */
     :root[data-color-theme="ocean"] {
         --site-header-bg: #0e4a63;
         --site-header-bg-image: radial-gradient(120% 80% at 50% -20%, rgba(127, 227, 224, 0.18), transparent 62%), linear-gradient(180deg, #12576f 0%, #0a3a52 100%);
@@ -81,7 +81,7 @@
         --c-accent-warm: #f0a24b;
     }
 
-    /* 烽火（战术夜色：墨绿底 + 荧光绿信号色 + 战术橙） */
+    /* beacon */
     :root[data-color-theme="beacon"] {
         --site-header-bg: #1c2b23;
         --site-header-bg-image:
@@ -105,7 +105,7 @@
         --c-accent-warm: #e2711d;
     }
 
-    /* 樱雾（灰调玫瑰，压过饱和的甜粉） */
+    /* rose */
     :root[data-color-theme="rose"] {
         --site-header-bg: #a8496a;
         --site-header-bg-image: radial-gradient(120% 70% at 50% -20%, rgba(255, 255, 255, 0.14), transparent 62%), linear-gradient(180deg, #b1506f 0%, #96405d 100%);
@@ -123,7 +123,7 @@
         --c-accent-warm: #c97b93;
     }
 
-    /* 金秋（麦浪与风车：金黄页眉、麦穗强调） */
+    /* autumn */
     :root[data-color-theme="autumn"] {
         --site-header-bg: #a8721c;
         --site-header-bg-image: radial-gradient(120% 80% at 50% -20%, rgba(255, 238, 182, 0.30), transparent 62%), linear-gradient(180deg, #bb7f22 0%, #94600f 100%);

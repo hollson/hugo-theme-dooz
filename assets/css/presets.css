@@ -1,13 +1,13 @@
 /* ============================================================
- * presets.css — 配色皮肤（rose / beacon）的装饰细节
- * 只作用于 :root[data-color-theme="rose"|"beacon"]，其它配色不受影响。
- * 加载顺序：theme.css 之后、color-themes.css 之前，保持与拆分前一致。
+ * presets.css — decorative details for the colour skins
+ * Scoped to :root[data-color-theme="..."]; other presets are untouched.
+ * Load order: after base.css, before color-themes.css.
  * ============================================================ */
 
 /* ============================================================
- * 玫瑰配色（themeName = "rose"）的可爱细节
- * 只作用于 :root[data-color-theme="rose"]，其它配色保持原样：
- * 粉白信纸底、圆角卡片、模块标题的小圆点、粉色标签与悬停底色
+ * Rose (themeName = "rose"): the soft details
+ * Scoped to :root[data-color-theme="rose"]:
+ * pink letter-paper ground, rounded cards, a dot before module titles, pink tags and hover fills.
  * ============================================================ */
 :root[data-color-theme="rose"] {
     --c-bg: #fff7fa;
@@ -17,14 +17,14 @@
     --c-border-faint: rgba(190, 24, 93, 0.06);
 }
 
-/* 页面底：极淡的粉色圆点，像信纸 */
+/* Page ground: a very faint pink dot grid, like letter paper */
 :root[data-color-theme="rose"] body {
     background-image: radial-gradient(rgba(168, 73, 106, 0.045) 1.2px, transparent 1.3px);
     background-size: 18px 18px;
     background-repeat: repeat;
 }
 
-/* Hero 收口跟着页面底色走，避免出现蓝白条带 */
+/* The hero closes on the page colour, avoiding a blue-white band */
 :root[data-color-theme="rose"] .hero-gradient::before {
     background: linear-gradient(180deg,
         rgba(255, 247, 250, 0) 0%,
@@ -44,18 +44,18 @@
         rgba(255, 247, 250, 0) 100%);
 }
 
-/* 插画的主体在上半部：宽屏 cover 时背景取上部，避免城堡被裁掉 */
+/* The subject sits high in the illustration, so wide covers anchor to the top and keep the castle in frame */
 :root[data-color-theme="rose"] .hero-gradient::after {
     background-position: center 22%;
 }
 
-/* 插画 hero 色彩偏亮，标题加一层淡描边阴影保证白字可读 */
+/* The illustration is bright, so the title gets a soft outline shadow to keep white text readable */
 :root[data-color-theme="rose"] #hero_title,
 :root[data-color-theme="rose"] #hero_subtitle {
     text-shadow: 0 2px 12px rgba(94, 32, 54, 0.45), 0 1px 2px rgba(94, 32, 54, 0.28);
 }
 
-/* 卡片：圆角更柔，描边与投影都是粉的 */
+/* Cards: softer radius, pink border and shadow */
 :root[data-color-theme="rose"] .card {
     border: 1px solid rgba(168, 73, 106, 0.08);
     border-radius: 14px;
@@ -66,7 +66,7 @@
     box-shadow: 0 6px 16px rgba(168, 73, 106, 0.07);
 }
 
-/* 模块标题前的小圆点 */
+/* Dot before module titles */
 :root[data-color-theme="rose"] .card-content > .title.is-6::before {
     content: "";
     display: inline-block;
@@ -78,7 +78,7 @@
     background: linear-gradient(135deg, #d69aae, #a8496a);
 }
 
-/* 侧栏标签胶囊：粉边、粉字、悬停加深 */
+/* Sidebar tag pills: pink border, pink text, deeper on hover */
 :root[data-color-theme="rose"] .tag.sidebar-tag {
     border: 1px solid rgba(168, 73, 106, 0.13);
     background-color: #fbf3f6;
@@ -90,15 +90,15 @@
     background-color: #f6e6ec;
 }
 
-/* 文章列表项悬停：淡粉底，不做位移 */
+/* Post rows on hover: a pale pink fill, no movement */
 :root[data-color-theme="rose"] article.media:hover {
     background-color: #fbf4f7;
 }
 
-/* 背景气泡：只在玫瑰配色下出现。
-   浮在正文、页头、导航之上（header 11 / nav 12），
-   但仍低于搜索面板（20）与演示面板（60），不抢交互层；
-   负 z-index 会被 Bulma 给 html 的白底挡住，所以用正向层级 */
+/* Background bubbles, rose only.
+   They float above content, header and nav (header 11 / nav 12) but stay
+   below the search panel (20) and demo panel (60). A negative z-index would be
+   hidden by Bulma's white html background, hence the positive layers. */
 .dooz-bubbles {
     display: none;
 }
@@ -110,7 +110,7 @@
     z-index: 15;
     overflow: hidden;
     pointer-events: none;
-    /* 底部淡出，长文页不至于满屏都是球 */
+    /* They fade out at the bottom so long pages are not all bubbles */
     -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, rgba(0, 0, 0, 0.35) 88%, transparent 100%);
     mask-image: linear-gradient(180deg, #000 0%, #000 62%, rgba(0, 0, 0, 0.35) 88%, transparent 100%);
 }
@@ -201,7 +201,7 @@
     }
 }
 
-/* 光标：一颗小粉心；输入框的插入符也换成粉色 */
+/* Cursor: a small pink heart; the input caret turns pink too */
 :root[data-color-theme="rose"] body {
     cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M12 20.4C9.9 18.8 4 14.5 4 10.3a4.4 4.4 0 0 1 8-2.4 4.4 4.4 0 0 1 8 2.4c0 4.2-5.9 8.5-8 10.1z' fill='%23a8496a' stroke='%23ffffff' stroke-width='1.8' stroke-linejoin='round'/></svg>") 12 12, auto;
 }
@@ -220,7 +220,7 @@
     caret-color: #a8496a;
 }
 
-/* 减少动态效果时，气泡静止淡出，不做位移动画 */
+/* Under prefers-reduced-motion the bubbles hold still and fade, no motion */
 @media (prefers-reduced-motion: reduce) {
     :root[data-color-theme="rose"] .dooz-bubbles span {
         animation: none;
@@ -229,15 +229,15 @@
     }
 }
 
-/* 选中文字也换成粉色 */
+/* Selection text turns pink as well */
 :root[data-color-theme="rose"] ::selection {
     background: #f7dde6;
     color: #7d2c47;
 }
 
 /* ============================================================
- * 檀几（themeName = "purple"）：紫檀案几与书斋
- * Hero 用 assets/hero-purple.webp；木纹页脚、金线与印章都是纯 CSS。
+ * Purple (themeName = "purple"): rosewood desk and study
+ * Hero from assets/hero-purple.webp; the wood-grain footer, gold rules and seal are pure CSS.
  * ============================================================ */
 :root[data-color-theme="purple"] {
     --c-bg: #fbf8f6;
@@ -247,12 +247,12 @@
     --c-border-faint: rgba(86, 10, 118, 0.06);
 }
 
-/* 页面底：暖白纸面，只给极淡的上下色温变化，不做纹理线条 */
+/* Page ground: warm white paper with a faint temperature shift, no texture lines */
 :root[data-color-theme="purple"] body {
     background-image: linear-gradient(180deg, #fdfbf9 0%, #fbf7f4 46%, #faf5f1 100%);
 }
 
-/* Hero：暖木色压一层深紫，底部与纸白对齐 */
+/* Hero: warm wood under deep purple, closing on the paper white */
 :root[data-color-theme="purple"] #hero.hero-gradient::after {
     background-image:
         linear-gradient(180deg,
@@ -275,7 +275,7 @@
         #fbf8f6 100%);
 }
 
-/* 卡片：白面 + 木色细边 + 顶部一条金线 */
+/* Cards: white face, thin wood border, a gold rule along the top */
 :root[data-color-theme="purple"] .card {
     box-shadow:
         inset 0 0 0 1px rgba(86, 10, 118, 0.10),
@@ -290,7 +290,7 @@
     transform: translateY(-2px);
 }
 
-/* 分隔线：只留一条极细的金属线，不加装饰 */
+/* Dividers: one hairline metal rule, nothing more */
 :root[data-color-theme="purple"] #container hr {
     border: 0;
     height: 1px;
@@ -302,14 +302,14 @@
         rgba(255, 209, 102, 0) 100%);
 }
 
-/* 引用块：金色竖条 + 向右渐隐，像案上压着的一页批注 */
+/* Blockquote: a gold bar fading right, like a note pressed on the desk */
 :root[data-color-theme="purple"] #container blockquote {
     background: linear-gradient(90deg, rgba(255, 209, 102, 0.12) 0%, rgba(255, 209, 102, 0) 62%);
     border-left: 2px solid rgba(255, 209, 102, 0.75);
     border-radius: 0 4px 4px 0;
 }
 
-/* 页脚：紫檀木纹 + 底缘金线缓移 + 右下角一枚朱印方框 */
+/* Footer: rosewood grain, a slow gold line along the edge, a vermilion seal box at bottom right */
 :root[data-color-theme="purple"] .site-footer {
     position: relative;
     background-image:
@@ -341,7 +341,7 @@
     pointer-events: none;
 }
 
-/* 光标：金色落印定位框 */
+/* Cursor: a gold seal frame */
 :root[data-color-theme="purple"] body {
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='6' y='6' width='12' height='12' fill='none' stroke='%23ffd166' stroke-width='1.3'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23ffd166'/%3E%3C/svg%3E") 12 12, auto;
 }
@@ -354,7 +354,7 @@
     cursor: pointer;
 }
 
-/* 选区：淡金底 + 深紫字 */
+/* Selection: pale gold fill, deep purple text */
 :root[data-color-theme="purple"] ::selection {
     background: #fbe8bd;
     color: #3a0a4e;
@@ -367,9 +367,9 @@
 }
 
 /* ============================================================
- * 深海（themeName = "ocean"）：海底氛围
- * Hero 用 assets/hero-ocean.webp（由 heroByTheme.ocean 注入），其余气泡、游鱼、光标
- * 仍是纯 CSS + 内联 SVG；动效克制，均提供 prefers-reduced-motion 降级。
+ * Ocean (themeName = "ocean"): underwater atmosphere
+ * Hero from assets/hero-ocean.webp (injected via heroByTheme.ocean); bubbles, fish and the
+ * cursor are pure CSS plus inline SVG. Motion is restrained and honours prefers-reduced-motion.
  * ============================================================ */
 :root[data-color-theme="ocean"] {
     --c-bg: #f5fafc;
@@ -377,19 +377,19 @@
     --c-line: #e2f0f5;
     --c-border: rgba(14, 116, 144, 0.10);
     --c-border-faint: rgba(14, 116, 144, 0.06);
-    /* 面板底色轻微透明；代码块自带不透明底色，不受影响 */
+    /* Panel surface turns slightly translucent; code blocks keep their opaque fill */
     --c-surface: rgba(255, 255, 255, 0.85);
 }
 
-/* Hero：图片由 heroByTheme.ocean 提供（assets/hero-ocean.webp），
-   这里只压一层极淡的深水色，让照片更贴近配色的青绿基调 */
+/* Hero: the photo comes from heroByTheme.ocean (assets/hero-ocean.webp);
+   this only lays a faint deep-water tint over it to match the teal key */
 :root[data-color-theme="ocean"] #hero.hero-gradient::after {
     background-image:
         linear-gradient(180deg, rgba(8, 48, 68, 0.16), rgba(8, 48, 68, 0.24)),
         var(--hero-image, none);
 }
 
-/* 气泡：复用 rose-bubbles 的 6 个 span，换成浅青上浮 */
+/* Bubbles: the six spans from rose-bubbles, tinted pale cyan and rising */
 :root[data-color-theme="ocean"] .dooz-bubbles {
     display: block;
     position: fixed;
@@ -430,7 +430,7 @@
     100% { transform: translate3d(3vmax, -112vh, 0) scale(1.06); opacity: 0; }
 }
 
-/* 一条小鱼：内联 SVG，慢速横穿底部，淡到不抢阅读 */
+/* One small fish: inline SVG crossing the bottom slowly, faint enough not to distract */
 :root[data-color-theme="ocean"] .dooz-bubbles::after {
     content: "";
     position: absolute;
@@ -452,7 +452,7 @@
     100% { transform: translate3d(112vw, -4vh, 0); opacity: 0; }
 }
 
-/* 光标：一个水色小圆环，交互元素仍是手型 */
+/* Cursor: a small water-coloured ring; interactive elements keep the hand */
 :root[data-color-theme="ocean"] body {
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='6.2' fill='none' stroke='%230e7490' stroke-width='1.5' opacity='.75'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='%230e7490' opacity='.9'/%3E%3C/svg%3E") 12 12, auto;
 }
@@ -465,7 +465,7 @@
     cursor: pointer;
 }
 
-/* 选区与细部：水色高亮，链接下划线带一点青 */
+/* Selection and details: water-blue highlight, link underlines with a hint of teal */
 :root[data-color-theme="ocean"] ::selection {
     background: #d5f0f7;
     color: #0a3550;
@@ -490,7 +490,7 @@
     }
 }
 
-/* 页脚海草与小鱼的定位上下文；只在深海生效，别把页脚裁切带给其它配色 */
+/* Positioning context for the footer kelp and fish; ocean only, so other presets keep their footer */
 :root[data-color-theme="ocean"] .site-footer {
     position: relative;
     overflow: hidden;
@@ -501,7 +501,7 @@
     z-index: 1;
 }
 
-/* 海草丛：一排摆动的叶片贴住页脚底边，前后两层做出景深 */
+/* Kelp bed: swaying blades along the footer edge, two layers for depth */
 .dooz-kelp {
     display: none;
 }
@@ -545,7 +545,7 @@
     opacity: var(--o, 0.28);
 }
 
-/* 后层矮丛稍作模糊，拉开前后关系；仍在纯合成层，不动布局 */
+/* The back layer blurs slightly to separate the planes; still compositor-only, no layout */
 .dooz-kelp__blade.is-back svg {
     filter: blur(0.6px);
 }
@@ -556,7 +556,7 @@
     100% { transform: rotate(-2.4deg) skewX(1.6deg); }
 }
 
-/* 小鱼：贴底横穿，速度拉得很慢，只当环境音 */
+/* Fish: cross along the bottom very slowly, ambience only */
 .dooz-kelp__fish {
     position: absolute;
     left: -12vw;
@@ -585,7 +585,7 @@
     100% { transform: translate3d(124vw, 0, 0); }
 }
 
-/* 整页游鱼：canvas 铺满视口，压在正文之上但极淡，不拦交互 */
+/* Full-page fish: a canvas over the viewport, above content but faint, never blocking input */
 .dooz-sea {
     display: none;
 }
@@ -604,11 +604,11 @@
     :root[data-color-theme="ocean"] .dooz-kelp {
         height: 190px;
     }
-    /* 窄屏只留两侧主丛，中间几丛让位给文字 */
+    /* Narrow screens keep only the side beds; the middle ones give way to text */
     :root[data-color-theme="ocean"] .dooz-kelp__blade.is-back {
         display: none;
     }
-    /* 窄屏整体缩小，别让高叶盖住页脚文字 */
+    /* Narrow screens scale everything down so tall blades cannot cover footer text */
     .dooz-kelp__blade {
         scale: 0.66;
     }
@@ -625,9 +625,9 @@
 }
 
 /* ============================================================
- * 竹露（themeName = "green"）：竹林晨雾与露水
- * Hero 用 assets/hero-green.webp；露珠与竹叶由 bamboo-deco 的 DOM 提供，
- * 竹丝纸底纹、竹节分隔线、页脚竹影都是纯 CSS + 内联 SVG。
+ * Green (themeName = "green"): bamboo mist and dew
+ * Hero from assets/hero-green.webp; dew and leaves come from the bamboo-deco DOM.
+ * Paper grain, node dividers and footer bamboo shadows are pure CSS plus inline SVG.
  * ============================================================ */
 :root[data-color-theme="green"] {
     --c-bg: #f7fbf8;
@@ -637,14 +637,14 @@
     --c-border-faint: rgba(11, 93, 52, 0.06);
 }
 
-/* 页面底：极淡竖细纹，像竹丝宣纸 */
+/* Page ground: very faint vertical grain, like bamboo paper */
 :root[data-color-theme="green"] body {
     background-image: repeating-linear-gradient(90deg,
         rgba(11, 93, 52, 0.022) 0 1px,
         rgba(11, 93, 52, 0) 1px 72px);
 }
 
-/* Hero：晨雾照片压一层深竹青到雾白的渐变，底部与页面底色同色收口 */
+/* Hero: the misty photo carries a deep-bamboo to mist-white gradient, closing on the page colour */
 :root[data-color-theme="green"] #hero.hero-gradient::after {
     background-image:
         linear-gradient(180deg,
@@ -667,7 +667,7 @@
         #f7fbf8 100%);
 }
 
-/* 露珠与竹叶：默认隐藏，仅 green 在 Hero 内显示 */
+/* Dew and leaves: hidden by default, shown only inside the hero under green */
 .dooz-bamboo {
     display: none;
 }
@@ -706,7 +706,7 @@
     46%      { opacity: 0.85; transform: scale(1.06); }
 }
 
-/* 竹叶：右下角一片，极慢摆动，变换原点压在叶柄处 */
+/* Leaf: one at bottom right, swaying very slowly from its stem */
 :root[data-color-theme="green"] .dooz-bamboo__leaf {
     position: absolute;
     right: -6px;
@@ -723,7 +723,7 @@
     to   { transform: rotate(-3.5deg); }
 }
 
-/* 分隔线做成竹节：1px 淡线 + 每 120px 一个节点 */
+/* Dividers as bamboo nodes: a 1px pale line with a node every 120px */
 :root[data-color-theme="green"] #container hr,
 :root[data-color-theme="green"] #container .post-content hr {
     border: 0;
@@ -741,18 +741,18 @@
     background-repeat: repeat-x, no-repeat;
 }
 
-/* 引用块：极淡绿底 + 圆角，呼应竹青竖条 */
+/* Blockquote: pale green fill with a rounded corner, echoing the bamboo bar */
 :root[data-color-theme="green"] #container blockquote {
     background: rgba(7, 193, 96, 0.045);
     border-radius: 4px;
 }
 
-/* 卡片：悬停淡绿描边 */
+/* Cards: pale green border on hover */
 :root[data-color-theme="green"] .card:hover {
     box-shadow: 0 10px 26px rgba(11, 93, 52, 0.08), 0 0 0 1px rgba(7, 193, 96, 0.28);
 }
 
-/* 页脚：顶部竹节线，底缘一排极淡竹影 */
+/* Footer: a node line on top, faint bamboo shadows along the bottom */
 :root[data-color-theme="green"] .site-footer {
     position: relative;
     background-image:
@@ -776,7 +776,7 @@
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='64' viewBox='0 0 160 64'%3E%3Cg fill='%23b6f2cd'%3E%3Crect x='22' y='0' width='5' height='64' rx='2.5'/%3E%3Crect x='78' y='10' width='4' height='54' rx='2'/%3E%3Crect x='126' y='4' width='6' height='60' rx='3'/%3E%3C/g%3E%3C/svg%3E") repeat-x bottom / 160px 64px;
 }
 
-/* 光标：露珠形，交互元素仍是手型 */
+/* Cursor: a dewdrop; interactive elements keep the hand */
 :root[data-color-theme="green"] body {
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 4.5c3.4 4.3 5.4 7 5.4 9.4a5.4 5.4 0 0 1-10.8 0c0-2.4 2-5.1 5.4-9.4Z' fill='none' stroke='%2307c160' stroke-width='1.5'/%3E%3Ccircle cx='10.2' cy='13.4' r='1.5' fill='%23b6f2cd'/%3E%3C/svg%3E") 12 6, auto;
 }
@@ -789,7 +789,7 @@
     cursor: pointer;
 }
 
-/* 选区：淡竹青 */
+/* Selection: pale bamboo */
 :root[data-color-theme="green"] ::selection {
     background: #d8f5e4;
     color: #0b3d24;
@@ -806,9 +806,9 @@
 }
 
 /* ============================================================
- * 夜航（themeName = "navy"）：夜空、航线与航行灯
- * Hero 用 assets/hero-navy.webp（机翼 + 星轨）；航线由 navy-airway 的 SVG 输出，
- * 星点、页脚跑道灯、光标都是纯 CSS，不加载额外图片。
+ * Navy (themeName = "navy"): night sky, flight path and navigation lights
+ * Hero from assets/hero-navy.webp (wing and star trails); the airway is SVG from navy-airway.
+ * Stars, runway lights and the cursor are pure CSS, no extra images.
  * ============================================================ */
 :root[data-color-theme="navy"] {
     --c-bg: #eef4fb;
@@ -816,16 +816,16 @@
     --c-line: #dbe7f4;
     --c-border: rgba(30, 58, 95, 0.12);
     --c-border-faint: rgba(30, 58, 95, 0.07);
-    /* 面板底色轻微透明；代码块自带不透明底色，不受影响 */
+    /* Panel surface turns slightly translucent; code blocks keep their opaque fill */
     --c-surface: rgba(255, 255, 255, 0.85);
 }
 
-/* 页头：底缘一条冷光边线，像仪表台边缘 */
+/* Header: a cold light edge along the bottom, like a cockpit lip */
 :root[data-color-theme="navy"] .site-header {
     box-shadow: inset 0 -1px 0 rgba(125, 211, 252, 0.38);
 }
 
-/* Hero：机翼夜景 + 星点 + 上下加深，中间留出天空 */
+/* Hero: the wing at night, stars, darkened top and bottom, sky left open in the middle */
 :root[data-color-theme="navy"] #hero.hero-gradient::after {
     background-image:
         radial-gradient(1.8px 1.8px at 12% 18%, rgba(232, 244, 255, 0.85), transparent),
@@ -843,7 +843,7 @@
         var(--hero-image, none);
 }
 
-/* Hero 收口跟着新的冷白底色走，避免出现一条蓝白分界 */
+/* The hero closes on the new cool-white ground, avoiding a blue-white seam */
 :root[data-color-theme="navy"] .hero-gradient::before {
     background: linear-gradient(180deg,
         rgba(238, 244, 251, 0) 0%,
@@ -856,7 +856,7 @@
         #eef4fb 100%);
 }
 
-/* 航线：默认隐藏，navy 在 Hero 内铺一层 SVG 虚线，虚点缓慢前移 */
+/* Airway: hidden by default; navy lays an SVG dashed path in the hero whose dashes drift forward */
 .navy-airway {
     display: none;
 }
@@ -888,7 +888,7 @@
     to   { stroke-dashoffset: -360; }
 }
 
-/* 航路点：三颗琥珀色节点，错相呼吸 */
+/* Waypoints: three amber nodes, breathing out of phase */
 :root[data-color-theme="navy"] .navy-node {
     fill: #f59e0b;
     filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.75));
@@ -903,13 +903,13 @@
     45%      { opacity: 1; }
 }
 
-/* 标题层压在航线之上 */
+/* Title layer above the airway */
 :root[data-color-theme="navy"] #hero.hero-gradient .container {
     position: relative;
     z-index: 3;
 }
 
-/* 页脚：顶部一道地平线冷光，底缘一排琥珀跑道灯 */
+/* Footer: a cold horizon line on top, amber runway lights along the bottom */
 :root[data-color-theme="navy"] .site-footer {
     position: relative;
     background-image:
@@ -921,7 +921,7 @@
     background-repeat: no-repeat, repeat-x, no-repeat;
 }
 
-/* 航行灯：左红右绿，交替呼吸 */
+/* Navigation lights: red left, green right, breathing in turn */
 :root[data-color-theme="navy"] .site-footer::before,
 :root[data-color-theme="navy"] .site-footer::after {
     content: "";
@@ -953,9 +953,9 @@
     46%      { opacity: 0.12; }
 }
 
-/* 星点：整页随机分布的独立星点，各自不同周期与相位地闪烁。
- * 层级压在正文之上（pointer-events:none，纯装饰），
- * 用冷蓝白配色，浅蓝底和深色 Hero 上都看得见。
+/* Stars: independent points scattered over the page, each twinkling on its own
+ * period and phase. Above content (pointer-events:none, pure decoration) and in
+ * cool blue-white, visible on both the pale ground and the dark hero.
  */
 .dooz-stars {
     display: none;
@@ -985,7 +985,7 @@
     will-change: opacity, transform;
 }
 
-/* 星芒：两颗十字细线穿星点，读起来是"闪"，不是"脏点" */
+/* Sparkle: two hairline crosses over a star so it reads as a glint, not a dirty dot */
 :root[data-color-theme="navy"] .dooz-stars > span:not(.dooz-stars__meteor)::before,
 :root[data-color-theme="navy"] .dooz-stars > span:not(.dooz-stars__meteor)::after {
     content: "";
@@ -1010,16 +1010,16 @@
 }
 
 
-/* 流星：位移直接动 left/top（top 只增不减，必然是自上而下），
- * 条形倾角与位移向量同角（58°），所以是"沿自身方向"斜落，
- * 不会出现线是斜的、运动却横着走或往上飘的错位。
+/* Meteor: movement drives left/top directly (top only grows, so it always falls),
+ * and the streak tilts to the same 58 deg as the motion vector, so it falls along
+ * itself instead of sliding sideways or drifting up.
  */
 :root[data-color-theme="navy"] .dooz-stars__meteor {
     position: absolute;
     width: 200px;
     height: 2.2px;
     border-radius: 2px;
-    /* 头亮尾淡：头在左端（飞行方向） */
+    /* Bright head, fading tail: the head sits at the left, the travel direction */
     background: linear-gradient(90deg,
         rgba(255, 255, 255, 1) 0%,
         rgba(206, 230, 255, 0.7) 38%,
@@ -1031,7 +1031,7 @@
     transform: rotate(-58deg);
     transform-origin: 0 50%;
     opacity: 0;
-    /* 位置走 left/top，方向绝对确定：top 只会增大（向下） */
+    /* Position via left/top keeps the direction certain: top only grows */
     animation: navyMeteor 10s linear infinite;
     will-change: left, top, opacity;
 }
@@ -1051,12 +1051,12 @@
     64%      { opacity: calc(var(--star-max, 0.9) * 0.45); transform: scale(0.85); }
 }
 
-/* 卡片：悬停时冷蓝描边 + 轻微上浮投影 */
+/* Cards: cool blue border on hover with a slight lift shadow */
 :root[data-color-theme="navy"] .card:hover {
     box-shadow: 0 14px 32px rgba(15, 35, 70, 0.10), 0 0 0 1px rgba(125, 211, 252, 0.35);
 }
 
-/* 光标：琥珀航行灯光标，交互元素仍是手型 */
+/* Cursor: an amber navigation-light cursor; interactive elements keep the hand */
 :root[data-color-theme="navy"] body {
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='6' fill='none' stroke='%23f59e0b' stroke-width='1.4' stroke-dasharray='3 2.2' opacity='.85'/%3E%3Ccircle cx='12' cy='12' r='1.8' fill='%23f59e0b' opacity='.95'/%3E%3C/svg%3E") 12 12, auto;
 }
@@ -1069,13 +1069,13 @@
     cursor: pointer;
 }
 
-/* 选区：深夜蓝底 + 月白字 */
+/* Selection: midnight blue fill, moon-white text */
 :root[data-color-theme="navy"] ::selection {
     background: rgba(37, 99, 235, 0.32);
     color: #eaf2ff;
 }
 
-/* 窄屏：页脚灯让位，航线压到更低处 */
+/* Narrow screens: the footer lights step aside and the airway drops lower */
 @media (max-width: 768px) {
     :root[data-color-theme="navy"] .site-footer::before,
     :root[data-color-theme="navy"] .site-footer::after {
@@ -1093,7 +1093,7 @@
     :root[data-color-theme="navy"] .navy-node {
         opacity: 0.7;
     }
-    /* 星点停止闪烁，保留一层静态星点；流星不出现 */
+    /* Stars stop twinkling and stay static; no meteors */
     :root[data-color-theme="navy"] .dooz-stars > span:not(.dooz-stars__meteor) {
         animation: none;
         opacity: 0.35;
@@ -1104,11 +1104,11 @@
 }
 
 /* ============================================================
- * 烽火（beacon）：战术夜色装饰
- * 只在 data-color-theme="beacon" 下生效，不改其它配色的观感。
+ * Beacon: tactical night decoration
+ * Active only under data-color-theme="beacon"; other presets are unaffected.
  * ============================================================ */
 
-/* 页面底色铺一层战术网格：正文与卡片仍是白底，网格只在页边留白露出 */
+/* A tactical grid over the page: content and cards stay white, the grid shows in the margins */
 :root[data-color-theme="beacon"] body,
 :root[data-color-theme="beacon"] body.has-background-light {
     background-image:
@@ -1118,13 +1118,13 @@
     background-attachment: fixed;
 }
 
-/* 页头压一条信号绿：像装备上的识别条 */
+/* A signal-green bar on the header, like an ID stripe on gear */
 :root[data-color-theme="beacon"] .site-header {
     border-top: 3px solid #c6f06a;
 }
 
-/* Hero 图叠一层极淡扫描线与顶部信号光，做出战术屏的质感；
-   底部渐隐仍交给 .hero-gradient 原有的 mask，不外扩 */
+/* A faint scanline and a signal glow on top of the hero give the tactical-screen feel;
+   the bottom fade stays with the existing .hero-gradient mask, unchanged */
 :root[data-color-theme="beacon"] .hero-gradient::after {
     background-image:
         repeating-linear-gradient(0deg, rgba(10, 18, 13, 0.16) 0 1px, transparent 1px 4px),
@@ -1132,7 +1132,7 @@
         var(--hero-image, none);
 }
 
-/* 选中文字用信号绿 */
+/* Selection text in signal green */
 :root[data-color-theme="beacon"] ::selection {
     background: #dcf6ae;
     color: #1f2d1a;
@@ -1144,9 +1144,9 @@
 }
 
 /* ============================================================
- * 烽火（beacon）：战术 HUD 装饰层
- * Hero 内的四角括号/刻度/准星/雷达/扫描带，以及页面级 rail 与罗盘。
- * 全部 pointer-events:none，只在 beacon 配色下出现。
+ * Beacon: the tactical HUD layer
+ * In the hero: corner brackets, ticks, a reticle, a radar and a scan band.
+ * Page-level rails and a compass. All pointer-events:none, beacon only.
  * ============================================================ */
 
 .hero-hud,
@@ -1163,7 +1163,7 @@
     color: rgba(198, 240, 106, 0.62);
 }
 
-/* 四角括号：框住 Hero 区域（上沿避开导航），像取景框 */
+/* Corner brackets framing the hero (top edge clear of the nav), like a viewfinder */
 .hero-hud-corner {
     position: absolute;
     width: 34px;
@@ -1196,7 +1196,7 @@
     border-width: 0 2px 2px 0;
 }
 
-/* 上/下刻度尺 */
+/* Top and bottom tick rules */
 .hero-hud-ticks {
     position: absolute;
     left: 60px;
@@ -1219,7 +1219,7 @@
     background-image: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 12px);
 }
 
-/* 准星：圆环 + 十字 + 四向短刻 */
+/* Reticle: ring, cross and four short ticks */
 .hero-hud-reticle {
     position: absolute;
     top: 31%;
@@ -1254,7 +1254,7 @@
     transform: translateX(-0.5px);
 }
 
-/* 目标标记：菱形 + 中心点 + 呼吸 */
+/* Target marker: diamond, centre dot, breathing */
 .hero-hud-marker {
     position: absolute;
     top: 28%;
@@ -1279,7 +1279,7 @@
     50% { opacity: 0.7; transform: rotate(45deg) scale(1.06); }
 }
 
-/* 雷达：虚线圈 + 旋转扫描扇 */
+/* Radar: dashed rings and a rotating sweep */
 .hero-hud-radar {
     position: absolute;
     left: 6%;
@@ -1319,7 +1319,7 @@
 
 
 
-/* 扫描光带：在 hero 内上下缓慢扫过 */
+/* Scan band: sweeping slowly up and down inside the hero */
 .hero-hud-scan {
     position: absolute;
     left: 0;
@@ -1342,7 +1342,7 @@
     to { transform: translateY(240px); }
 }
 
-/* ---------- 页面级 HUD ---------- */
+/* ---------- Page-level HUD ---------- */
 
 :root[data-color-theme="beacon"] .page-hud {
     display: block;
@@ -1354,7 +1354,7 @@
     color: rgba(198, 240, 106, 0.5);
 }
 
-/* 左右竖刻度：像装备侧面的标尺 */
+/* Vertical ticks left and right, like a ruler on the side of gear */
 .page-hud-rail {
     position: absolute;
     top: 130px;
@@ -1380,7 +1380,7 @@
     background-position: right top, right top;
 }
 
-/* 左下角雷达残影：只留一个角，避免占满视野 */
+/* Radar ghost at bottom left: one corner only, so it never fills the view */
 .page-hud-radar {
     position: absolute;
     left: -96px;
@@ -1414,7 +1414,7 @@
     animation: hudRadarSpin 6.5s linear infinite;
 }
 
-/* 底部罗盘刻度：一条横向标尺 + 中心指针 */
+/* Bottom compass scale: a horizontal rule with a centre pointer */
 .page-hud-compass {
     position: absolute;
     left: 50%;
@@ -1445,24 +1445,24 @@
     transform: rotate(45deg);
 }
 
-/* 枪械水印：固定浮在页面上层（右下角）；pointer-events 由 .page-hud 统一关掉，
-   不影响选中文字、点击链接。黑色剪影叠在浅色正文上是很淡的一层灰 */
+/* Weapon watermark pinned at the lower right; pointer-events is off via .page-hud,
+   so text selection and links still work. The black silhouette reads as light grey on white */
 .page-hud-gun {
     position: absolute;
     right: 4%;
     top: 50%;
-    /* 垂直居中用独立的 translate，不参与 transform 的旋转变换链 */
+    /* Vertical centring uses its own translate, outside the rotation chain */
     translate: 0 -50%;
-    /* 约原尺寸的 2/3：440/760/50vw 按比例缩小 */
+    /* About two thirds of full size: 440/760/50vw scaled down */
     width: clamp(293px, 33.3vw, 507px);
     aspect-ratio: 2.5 / 1;
     background: var(--gun-image, none) center / contain no-repeat;
     pointer-events: none;
     opacity: 0.1;
-    /* 初始 0°（枪口水平朝左），跟随光标在 -90°~90° 之间摆动（值由 partial 里的脚本写入） */
+    /* Starts at 0 deg (barrel level, pointing left); the partial's script swings it -90..90 deg */
     transform: rotate(var(--aim, 0deg));
-    /* 圆心放在枪托、且对齐枪管轴线（图中约 37.5%），
-       这样旋转时枪口始终落在圆心到光标的射线上 */
+    /* The origin sits on the stock, on the barrel axis (about 37.5% in the image),
+       so the barrel always points along the line from the origin to the cursor */
     transform-origin: 80% 37.5%;
     will-change: transform;
 }
@@ -1485,14 +1485,14 @@
     }
 }
 
-/* ---------- 烽火：靶心光标 ----------
-   28×28（Safari 上限 32 以内），热点 14 14 落在正中。
-   默认全站绿靶心；输入框用文本光标；可点元素换成红靶心。 */
+/* ---------- Beacon: bullseye cursor ----------
+   28x28 (within Safari's 32 limit), hotspot 14 14 dead centre.
+   Green bullseye site-wide; text caret in inputs; red bullseye on clickables. */
 :root[data-color-theme="beacon"] body {
     cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210.4%22%20stroke%3D%22rgba%2810%2C20%2C13%2C0.9%29%22%20stroke-width%3D%224.4%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210.4%22%20stroke%3D%22%23c6f06a%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M16%201.4v5.8M16%2024.8v5.8M1.4%2016h5.8M24.8%2016h5.8%22%20stroke%3D%22rgba%2810%2C20%2C13%2C0.9%29%22%20stroke-width%3D%223.8%22%2F%3E%3Cpath%20d%3D%22M16%201.4v5.8M16%2024.8v5.8M1.4%2016h5.8M24.8%2016h5.8%22%20stroke%3D%22%23c6f06a%22%20stroke-width%3D%221.8%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222.4%22%20fill%3D%22%230d1710%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%221.3%22%20fill%3D%22%23c6f06a%22%2F%3E%3C%2Fsvg%3E") 14 14, default;
 }
 
-/* 只有真的能输入的地方才用文本光标，其余保持靶心 */
+/* Only real text inputs get the caret; everything else keeps the bullseye */
 :root[data-color-theme="beacon"] input,
 :root[data-color-theme="beacon"] textarea,
 :root[data-color-theme="beacon"] select,
@@ -1507,16 +1507,16 @@
 :root[data-color-theme="beacon"] [role="button"],
 :root[data-color-theme="beacon"] .navbar-item,
 :root[data-color-theme="beacon"] .demo-theme-trigger {
-    /* 可点区域换成红色靶心，像扣扳机前的锁定 */
+    /* Clickable areas turn red, like a lock before the trigger */
     cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210.4%22%20stroke%3D%22rgba%2828%2C6%2C6%2C0.92%29%22%20stroke-width%3D%224.4%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210.4%22%20stroke%3D%22%23ff3b30%22%20stroke-width%3D%222.2%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%224.6%22%20stroke%3D%22%23ff3b30%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M16%201.2v6M16%2024.8v6M1.2%2016h6M24.8%2016h6%22%20stroke%3D%22rgba%2828%2C6%2C6%2C0.92%29%22%20stroke-width%3D%223.8%22%2F%3E%3Cpath%20d%3D%22M16%201.2v6M16%2024.8v6M1.2%2016h6M24.8%2016h6%22%20stroke%3D%22%23ff3b30%22%20stroke-width%3D%221.8%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222.6%22%20fill%3D%22%231c0606%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%221.5%22%20fill%3D%22%23ff3b30%22%2F%3E%3C%2Fsvg%3E") 14 14, pointer;
 }
 
 
 
 /* ============================================================
- * 金秋（themeName = "autumn"）：麦茬、枫叶与斜阳
- * 落叶由 autumn-leaves 的 DOM 提供（CSS mask 出三种叶形），
- * 页脚麦茬、暖色纸底都是纯 CSS + 内联 SVG。
+ * Autumn (themeName = "autumn"): stubble, maple leaves and a low sun
+ * Falling leaves come from the autumn-leaves DOM (three shapes via CSS mask);
+ * the footer stubble and warm paper ground are pure CSS plus inline SVG.
  * ============================================================ */
 :root[data-color-theme="autumn"] {
     --c-bg: #ffffff;
@@ -1527,14 +1527,14 @@
     --c-surface: rgba(255, 255, 255, 0.86);
 }
 
-/* Hero：照片保持原色，只在底部薄薄收一层暖，和纸底接住 */
+/* Hero: the photo keeps its colour; a thin warm layer at the bottom meets the paper ground */
 :root[data-color-theme="autumn"] #hero.hero-gradient::after {
     background-image:
         linear-gradient(180deg, rgba(72, 44, 10, 0) 0%, rgba(72, 44, 10, 0.04) 62%, rgba(92, 58, 14, 0.16) 100%),
         var(--hero-image, none);
 }
 
-/* 落叶：整页缓缓飘落的枫叶与银杏 */
+/* Falling leaves: maple and ginkgo drifting down the page */
 .dooz-leaves {
     display: none;
 }
@@ -1569,7 +1569,7 @@
     will-change: transform;
 }
 
-/* 三种叶形：枫叶、银杏、椭圆叶，用 mask 上色，一个元素一片 */
+/* Three shapes: maple, ginkgo and oval, coloured by mask, one element per leaf */
 .dooz-leaves .is-maple { --leaf: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3E%3Cpath%20d='M24.0%202.0%20L28.8%2010.4%20L37.6%209.5%20L34.6%2017.8%20L45.6%2019.6%20L37.6%2026.6%20L41.6%2036.3%20L32.8%2033.7%20L30.2%2042.9%20L24.0%2037.6%20L17.8%2042.9%20L15.2%2033.7%20L6.4%2036.3%20L10.4%2026.6%20L2.4%2019.6%20L13.4%2017.8%20L10.4%209.5%20L19.2%2010.4%20Z'/%3E%3C/svg%3E"); }
 .dooz-leaves .is-ginkgo { --leaf: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3E%3Cpath%20d='M24%2044%20Q1%2028%204.4%2010.4%20Q17.4%2020%2024%2017.4%20Q30.6%2020%2043.6%2010.4%20Q47%2028%2024%2044%20Z'/%3E%3C/svg%3E"); }
 .dooz-leaves .is-oval { --leaf: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3E%3Cpath%20d='M24%202%20C41%2013.4%2037.6%2037.4%2024%2046%20C10.4%2037.4%207%2013.4%2024%202%20Z'/%3E%3C/svg%3E"); }
@@ -1582,7 +1582,7 @@
     100% { transform: translate3d(-0.8vw, 122vh, 0) rotate(360deg); }
 }
 
-/* 页脚：金色麦浪与风车。页脚裁切只在本配色生效，别带给其它配色 */
+/* Footer: golden wheat and a windmill. The footer clipping applies to this preset only */
 :root[data-color-theme="autumn"] .site-footer {
     position: relative;
     overflow: hidden;
@@ -1597,7 +1597,7 @@
     z-index: 1;
 }
 
-/* 夜里：上沿留一道暖光，和上面的纸色页面收个口 */
+/* At night: a warm line along the top edge closes against the paper page above */
 :root[data-color-theme="autumn"] .site-footer {
     border-top-color: rgba(255, 196, 120, 0.18);
 }
@@ -1606,13 +1606,13 @@
     border-top-color: rgba(255, 226, 176, 0.14);
 }
 
-/* 订阅按钮：夜色里化成一层薄月白 */
+/* Subscribe button: a thin moon-white layer against the night */
 :root[data-color-theme="autumn"] .footer-subscribe {
     background-color: rgba(255, 226, 176, 0.10);
     border-color: rgba(255, 226, 176, 0.28);
 }
 
-/* 麦田层：一排摆动的麦穗 + 一座转动的风车 */
+/* Wheat layer: a row of swaying stalks and a turning windmill */
 .dooz-field {
     display: none;
 }
@@ -1660,14 +1660,14 @@
     filter: blur(0.6px);
 }
 
-/* 风摆：麦穗整体倾一点，比海草再柔一些 */
+/* Wind sway: the whole row leans slightly, softer than the kelp */
 @keyframes autumnWheatSway {
     0%   { transform: rotate(-2.6deg) skewX(1.8deg); }
     50%  { transform: rotate(2.2deg) skewX(-1.8deg); }
     100% { transform: rotate(-2.6deg) skewX(1.8deg); }
 }
 
-/* 月亮：低悬在麦田上方，暖光晕把地平线照亮一点 */
+/* Moon: low over the wheat, its warm halo lifting the horizon */
 .dooz-field__moon {
     position: absolute;
     right: 31%;
@@ -1679,7 +1679,7 @@
     box-shadow: 0 0 26px 8px rgba(255, 214, 150, 0.26), 0 0 80px 26px rgba(255, 190, 110, 0.13);
 }
 
-/* 星子：几点就够，别抢戏 */
+/* Stars: a few are enough, they must not steal the scene */
 .dooz-field__star {
     position: absolute;
     left: var(--x, 20%);
@@ -1698,7 +1698,7 @@
     50%      { opacity: 0.7; }
 }
 
-/* 远山：两层山脊压在麦田后面，浅的在远、深的在近 */
+/* Hills: two ridges behind the wheat, pale far, deep near */
 .dooz-field__hills {
     position: absolute;
     left: 0;
@@ -1718,7 +1718,7 @@
     opacity: 0.88;
 }
 
-/* 风车：站在前一层山脊上，底部被麦穗挡住一截 */
+/* Windmill: on the near ridge, its base hidden behind the wheat */
 .dooz-field__mill {
     position: absolute;
     right: var(--mill-x, 13%);
@@ -1728,7 +1728,7 @@
     transform-origin: 50% 100%;
 }
 
-/* 脚边的草：细细一把，比麦子摆得更快 */
+/* Grass at the foot: a thin tuft swaying faster than the wheat */
 .dooz-field__grass {
     position: absolute;
     left: var(--x, 0%);
@@ -1766,7 +1766,7 @@
     opacity: 0.30;
 }
 
-/* 四叶风帆：以轮毂为轴慢转（塔身 120×158，轮毂在 60,30） */
+/* Four sails turning slowly on the hub (tower 120x158, hub at 60,30) */
 .dooz-field__sails {
     position: absolute;
     left: -35px;
@@ -1784,7 +1784,7 @@
     to   { transform: rotate(360deg); }
 }
 
-/* 选区与链接下划线：柿红 */
+/* Selection and link underlines: persimmon red */
 :root[data-color-theme="autumn"] ::selection {
     background: #fbe3c4;
     color: #5a2d0d;
@@ -1800,7 +1800,7 @@
     :root[data-color-theme="autumn"] .dooz-field {
         height: 196px;
     }
-    /* 窄屏麦子与草整体缩小，别把页脚文字淹了 */
+    /* Narrow screens shrink the wheat and grass so footer text stays readable */
     .dooz-field__stalk {
         scale: 0.62;
     }
@@ -1811,7 +1811,7 @@
         bottom: 34px;
         height: 104px;
     }
-    /* 风车整体缩小，右留 9% 免得风帆被页脚边缘切掉 */
+    /* The windmill shrinks and keeps 9% on the right so the sails stay off the edge */
     .dooz-field__mill {
         right: 9%;
         bottom: 54px;
@@ -1826,7 +1826,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    /* 不飘叶，麦穗和风车也定住，留一张干净的秋色 */
+    /* No falling leaves; the wheat and windmill hold still for a clean still life */
     .dooz-leaves span,
     .dooz-field__stalk,
     .dooz-field__grass,

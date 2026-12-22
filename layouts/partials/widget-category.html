@@ -36,7 +36,7 @@
 </div>
 <br />
 <script>
-/* 侧栏分类：手风琴 + 高度过渡（同时在动画的就是被顶走的，不再“硬推”） */
+/* Sidebar categories: accordion with a height transition; the pushed item animates, it does not jump */
 (function () {
     var host = document.currentScript ? document.currentScript.parentElement : null;
     var box = host ? host.querySelector('.widget-category') : null;
@@ -96,7 +96,7 @@
             d.open = true;
             ul.style.height = '0px';
             ul.style.opacity = '0';
-            void ul.offsetHeight; /* 先把 0 提交成一帧的起点，否则 0→目标会被合并、没有过渡 */
+            void ul.offsetHeight; /* commit 0 as the start frame, otherwise 0 to target collapses into no transition */
             ul.style.height = target + 'px';
             ul.style.opacity = '1';
             afterTransition(ul, function () {
@@ -124,7 +124,7 @@
             if (o !== d && o.open) setOpen(o, false);
         });
         setOpen(d, true);
-        /* 动画开始后再校正视口，避免展开瞬间就跳 */
+        /* Fix the viewport after the animation starts so it does not jump on expand */
         setTimeout(function () {
             var r = d.getBoundingClientRect();
             if (r.bottom > window.innerHeight || r.top < 0) {

@@ -1,8 +1,8 @@
 /*
- * Dooz 主题 · 深海配色的整页游鱼
- * 只在 data-color-theme="ocean" 时启用：一块铺满视口的 canvas，
- * 几条大鱼以各自的高度、方向、速度缓慢横穿页面，纯装饰、不拦截交互。
- * 换配色、切后台、系统要求减动效时都会自动停下。
+ * Dooz, ocean preset: full-page fish
+ * Active only under data-color-theme="ocean": a viewport-sized canvas where
+ * a few large fish cross at their own height, direction and speed. Decoration only, never blocking input.
+ * Stops on preset change, on being backgrounded and under prefers-reduced-motion.
  */
 (function () {
     'use strict';
@@ -82,7 +82,7 @@
         ctx.scale(f.dir * s, s);
         ctx.globalAlpha = f.alpha;
 
-        /* 尾鳍：左右摆动 */
+        /* Tail fin: swings side to side */
         ctx.beginPath();
         ctx.moveTo(-0.85, 0);
         ctx.quadraticCurveTo(-1.25, -0.50 + wig * 0.14, -1.92, -0.44 + wig * 0.30);
@@ -92,7 +92,7 @@
         ctx.fillStyle = f.pal.fin;
         ctx.fill();
 
-        /* 背鳍 */
+        /* Dorsal fin */
         ctx.beginPath();
         ctx.moveTo(0.16, -0.47);
         ctx.quadraticCurveTo(-0.16, -1.06 + wig * 0.05, -0.46, -0.42);
@@ -100,7 +100,7 @@
         ctx.fillStyle = f.pal.top;
         ctx.fill();
 
-        /* 腹鳍 */
+        /* Ventral fin */
         ctx.beginPath();
         ctx.moveTo(0.16, 0.49);
         ctx.quadraticCurveTo(-0.10, 0.96, -0.34, 0.45);
@@ -108,7 +108,7 @@
         ctx.fillStyle = f.pal.fin;
         ctx.fill();
 
-        /* 身体：上深下浅，压在浅色页面上仍读得出鱼形 */
+        /* Body: dark on top, pale below, still readable over a light page */
         var bg = ctx.createLinearGradient(0, -0.62, 0, 0.62);
         bg.addColorStop(0, f.pal.top);
         bg.addColorStop(0.52, f.pal.mid);
@@ -122,7 +122,7 @@
         ctx.fillStyle = bg;
         ctx.fill();
 
-        /* 侧线：一层高光细线，带出体积 */
+        /* Lateral line: a thin highlight that gives volume */
         ctx.beginPath();
         ctx.moveTo(0.68, -0.09);
         ctx.bezierCurveTo(0.20, -0.30, -0.30, -0.32, -0.74, -0.05);
@@ -200,7 +200,7 @@
         }
     }
 
-    /* 配色切换（themeName 由服务端注入，切换器运行时改属性）时同步启停 */
+    /* Start and stop with preset changes (themeName comes from the server, the switcher mutates the attribute) */
     if (window.MutationObserver) {
         new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-color-theme'] });
     }

@@ -1,7 +1,7 @@
-{{- /* 装饰层：金秋配色的页脚麦田——远山、风车、成片的麦浪与脚边的草。全站输出、默认隐藏，仅 autumn 在页脚内显示 */ -}}
+{{- /* Decoration: autumn footer field. Hidden unless autumn. */ -}}
 <div class="dooz-field" aria-hidden="true" focusable="false">
     <svg class="dooz-field__defs" width="0" height="0" aria-hidden="true" focusable="false">
-        {{/* 麦穗：一根秆 + 成对的麦粒，宽度与高度解耦 */}}
+        {{/* Wheat ear */}}
         <symbol id="autumnWheat" viewBox="0 0 24 120" preserveAspectRatio="none">
             <path d="M10.4 120 C9 92 13 62 10.6 18 L13 18 C14.8 62 11.4 92 12.4 120 Z" />
             <g>
@@ -15,11 +15,11 @@
                 <ellipse cx="15.4" cy="63" rx="2.4" ry="4.8" transform="rotate(20 15.4 63)" />
             </g>
         </symbol>
-        {{/* 草叶：一根细窄的弯叶 */}}
+        {{/* Blade */}}
         <symbol id="autumnGrass" viewBox="0 0 12 60" preserveAspectRatio="none">
             <path d="M5.2 60 C4.6 44 6.8 26 5.4 2 L6.9 2 C8 26 6.1 44 6.9 60 Z" />
         </symbol>
-        {{/* 风车塔身与风帽 */}}
+        {{/* Tower and cap */}}
         <symbol id="autumnMill" viewBox="0 0 120 158">
             <path d="M60 0 44 22h32Z" />
             <path d="M52 22 38 158h44L68 22Z" />
@@ -27,7 +27,7 @@
             <rect x="54" y="60" width="8" height="12" rx="3" opacity=".45" />
             <rect x="54" y="92" width="8" height="12" rx="3" opacity=".45" />
         </symbol>
-        {{/* 四叶风帆：围绕 95,95 的轮毂 */}}
+        {{/* Sails */}}
         <symbol id="autumnSails" viewBox="0 0 190 190">
             <g>
                 <g transform="rotate(0 95 95)"><rect x="92" y="14" width="6" height="81" rx="3" /><rect x="99" y="18" width="24" height="60" rx="2" opacity=".65" /></g>
@@ -39,7 +39,7 @@
         </symbol>
     </svg>
 
-    {{/* 月亮与几点星子：夜里也要能看出天 */}}
+    {{/* Moon and stars */}}
     <span class="dooz-field__moon"></span>
     <span class="dooz-field__star" style="--x:12%;--y:34px;--d:0s;--s:2px;"></span>
     <span class="dooz-field__star" style="--x:23%;--y:74px;--d:2.6s;--s:3px;"></span>
@@ -50,19 +50,19 @@
     <span class="dooz-field__star" style="--x:88%;--y:40px;--d:2.2s;--s:2px;"></span>
     <span class="dooz-field__star" style="--x:31%;--y:112px;--d:5.2s;--s:2px;"></span>
 
-    {{/* 远山：两层山脊，后面浅、前面深 */}}
+    {{/* Hills */}}
     <svg class="dooz-field__hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path class="is-back" d="M0 96 C 120 74 220 82 320 70 C 430 57 520 74 640 66 C 760 58 860 78 980 70 C 1100 62 1200 80 1320 72 C 1380 68 1410 72 1440 68 L1440 160 L0 160 Z" />
         <path d="M0 132 C 140 118 260 128 380 118 C 500 108 600 124 720 116 C 850 107 960 126 1090 118 C 1200 111 1320 124 1440 114 L1440 160 L0 160 Z" />
     </svg>
 
-    {{/* 风车：立在前一层山脊上，塔身固定、风帆慢转 */}}
+    {{/* Windmill */}}
     <span class="dooz-field__mill">
         <svg class="dooz-field__tower" viewBox="0 0 120 158" preserveAspectRatio="xMidYMax meet"><use href="#autumnMill" /></svg>
         <svg class="dooz-field__sails" viewBox="0 0 190 190"><use href="#autumnSails" /></svg>
     </span>
 
-    {{/* 麦浪：叶子同周期、按位置递延，风从左往右推 */}}
+    {{/* Wheat row */}}
     <span class="dooz-field__stalk" style="--x:0.88%;--h:83px;--w:14px;--c:#f2c47c;--o:0.46;--dur:7s;--delay:-0.0s;"><svg><use href="#autumnWheat" /></svg></span>
     <span class="dooz-field__stalk" style="--x:3.79%;--h:122px;--w:16px;--c:#e4b063;--o:0.31;--dur:7s;--delay:-0.23s;"><svg><use href="#autumnWheat" /></svg></span>
     <span class="dooz-field__stalk" style="--x:7.72%;--h:76px;--w:10px;--c:#d9a752;--o:0.31;--dur:7s;--delay:-0.47s;"><svg><use href="#autumnWheat" /></svg></span>
@@ -94,7 +94,7 @@
     <span class="dooz-field__stalk" style="--x:94.11%;--h:80px;--w:13px;--c:#d9a752;--o:0.4;--dur:7s;--delay:-6.53s;"><svg><use href="#autumnWheat" /></svg></span>
     <span class="dooz-field__stalk" style="--x:97.14%;--h:82px;--w:15px;--c:#f8dca6;--o:0.4;--dur:7s;--delay:-6.77s;"><svg><use href="#autumnWheat" /></svg></span>
 
-    {{/* 脚边的草：更短更密，摆得更快一点 */}}
+    {{/* Grass */}}
     <span class="dooz-field__grass" style="--x:68.93%;--h:45px;--w:5px;--o:0.51;--dur:5.2s;--delay:-3.58s;"></span>
     <span class="dooz-field__grass" style="--x:36.03%;--h:50px;--w:8px;--o:0.47;--dur:5.2s;--delay:-1.87s;"></span>
     <span class="dooz-field__grass" style="--x:29.69%;--h:49px;--w:5px;--o:0.49;--dur:5.2s;--delay:-1.54s;"></span>

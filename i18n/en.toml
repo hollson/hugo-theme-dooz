@@ -207,22 +207,22 @@ other="You've reached a wasteland of no knowledge :("
 [comments]
 other="Comments"
 
-# 分类下拉
+# Category dropdown
 [allCategories]
 other = "All categories →"
 
-# 公告条
+# Announcement bar
 [closeAnnouncement]
 other = "Close announcement"
 
-# 页脚未配置 footerGroups 时的演示分组
+# Demo groups shown when footerGroups is unset
 [footerGroupDemo1]
 other = "Group 1"
 
 [footerGroupDemo2]
 other = "Group 2"
 
-# 示例站的「主题」切换面板
+# Theme switcher panel labels for the example site
 [demoPalette]
 other = "Palette · themeName"
 

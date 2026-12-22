@@ -1,4 +1,4 @@
-/* 导航分类下拉与移动端抽屉交互：DOM 解析后执行（defer），顺序须在 dooz.js 之前 */
+/* Nav category dropdown and mobile drawer. Runs deferred after DOM parse; must load before dooz.js */
 
 (function () {
     var root = document.querySelector('.site-header #nav .nav-catmenu');
@@ -15,19 +15,19 @@
         (l2 || panel).querySelectorAll('.nav-catmenu-subs')
     );
     var menu = document.getElementById('nav-menu');
-    /* 记住上次看的一级分类：退出分类层再进来还回到它 */
+    /* Remember the last top-level category: re-entering the panel returns to it */
     var lastIndex = 0;
 
     function isMobile() {
         return window.innerWidth <= 1023 || window.matchMedia('(max-width: 1023px)').matches;
     }
 
-    /* 触屏/平板没有 hover，不能靠悬浮看二级，只能点击展开 */
+    /* Touch and tablets have no hover, so sub-levels open on click only */
     function hasHover() {
         return !window.matchMedia || window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     }
 
-    /* 新结构二级在右列（按 data-index 配对）；老结构二级嵌在一级里，做兼容 */
+    /* New markup pairs sub-levels in a right column by data-index; older markup nests them, still supported */
     function subsOf(group) {
         var idx = group.getAttribute('data-index');
         for (var i = 0; i < subsList.length; i++) {
@@ -37,14 +37,14 @@
         return nested || null;
     }
 
-    /* 二级比一级高时，左下角单独收圆角（否则要和一级拼成一整块） */
+    /* When the sub-column is taller, one bottom-left radius keeps it flush with the first column */
     function markTall(target) {
         if (!target || !l1) return;
         var tall = target.getBoundingClientRect().height > l1.getBoundingClientRect().height + 1;
         target.classList.toggle('subs-taller', tall);
     }
 
-    /* 选中某个一级：左列高亮它，右列换成它对应的二级 */
+    /* Selecting a category highlights it on the left and swaps the right column */
     function activate(group) {
         var target = group ? subsOf(group) : null;
         if (group) lastIndex = group.getAttribute('data-index');
@@ -56,7 +56,7 @@
     }
 
     window.addEventListener('resize', function () {
-        /* 从移动端拉宽到桌面时，把分层状态清掉，回到悬浮两栏 */
+        /* Widening from mobile to desktop clears the layered state back to the hover two-column layout */
         if (!isMobile() && menu) {
             menu.classList.remove('is-cat');
             root.classList.remove('is-open');
@@ -72,7 +72,7 @@
         panel.classList.remove('has-subs');
     }
 
-    /* 桌面：悬浮 / 聚焦一级就预览它下面的二级 */
+    /* Desktop: hovering or focusing a category previews its sub-levels */
     groups.forEach(function (group) {
         ['mouseenter', 'focusin'].forEach(function (ev) {
             group.addEventListener(ev, function () {
@@ -87,7 +87,7 @@
         if (!isMobile()) clearSubs();
     });
 
-    /* 移动端进「分类」层：抽屉加宽，面板铺满，默认回到上次看的一级 */
+    /* Mobile opens the category layer: wider drawer, full panel, back to the last category */
     function openCatLayer() {
         if (!menu) return;
         menu.classList.add('is-cat');
@@ -104,7 +104,7 @@
         if (target) activate(target);
     }
 
-    /* ‹ 返回：退出分类层，回到导航菜单 */
+    /* Back: leave the category layer and return to the menu */
     function closeCatLayer() {
         if (!menu) return;
         menu.classList.remove('is-cat');
@@ -119,7 +119,7 @@
         closeCatLayer();
     });
 
-    /* 点「分类」：移动端进入分类层；桌面有 hover 时正常跳分类页 */
+    /* Category button: opens the layer on mobile; on desktop with hover it navigates as usual */
     link.addEventListener('click', function (e) {
         if (isMobile()) {
             e.preventDefault();
@@ -132,7 +132,7 @@
         if (!open) clearSubs();
     });
 
-    /* 点击面板外部 / Esc 收起（仅无 hover 设备的点击态需要） */
+    /* Outside click or Esc closes the panel; only needed for click state on no-hover devices */
     document.addEventListener('click', function (e) {
         if (isMobile() || hasHover()) return;
         if (!root.contains(e.target)) {
@@ -144,12 +144,12 @@
         if (e.key === 'Escape' && root.classList.contains('is-open')) closeCatLayer();
     });
 
-    /* 移动端 / 无 hover 平板：点一级展开二级，再点一次收起；叶子直接跳转 */
+    /* Mobile and no-hover tablets: tap a category to expand, tap again to collapse; leaves navigate */
     groups.forEach(function (group) {
         var title = group.querySelector('.nav-catmenu-title');
         if (!title) return;
         title.addEventListener('click', function (e) {
-            /* 没有子级的一级：直接进该分类页 */
+            /* A category without children goes straight to its page */
             if (group.classList.contains('is-leaf')) return;
             if (isMobile()) {
                 e.preventDefault();
@@ -163,7 +163,7 @@
         });
     });
 
-    /* 移动端把搜索框从抽屉里搬到 logo 后面；回到桌面再放回导航右侧 */
+    /* On mobile the search box moves from the drawer behind the logo, and returns to the nav on desktop */
     var brand = document.querySelector('.site-header #nav .navbar-brand');
     var navEnd = document.querySelector('.site-header #nav .navbar-end');
     var searchItem = document.querySelector('.site-header #nav .nav-search');
@@ -186,7 +186,7 @@
     }
 })();
 
-/* 移动端左侧抽屉：汉堡开合、遮罩、Esc 关闭 */
+/* Mobile left drawer: hamburger toggle, scrim, Esc to close */
 (function () {
     var menu = document.getElementById('nav-menu');
     var burger = document.querySelector('.site-header #nav .navbar-burger');
@@ -197,7 +197,7 @@
         menu.classList.toggle('is-active', open);
         burger.classList.toggle('is-active', open);
         document.body.classList.toggle('nav-open', open);
-        /* 关抽屉就退回导航层，下次打开仍是菜单，不是分类双栏 */
+        /* Closing the drawer drops back to the menu layer, so it reopens as a menu, not the two-column panel */
         if (!open) {
             menu.classList.remove('is-cat');
             var cat = menu.querySelector('.nav-catmenu');
@@ -210,7 +210,7 @@
         }
     }
 
-    /* dooz.js 也在同一个 click 上切 is-active，等它执行完再按最终状态对齐 body */
+    /* dooz.js also toggles is-active on the same click, so sync body after it runs */
     burger.addEventListener('click', function () {
         setTimeout(function () {
             setOpen(menu.classList.contains('is-active'));
@@ -227,7 +227,7 @@
         });
     }
 
-    /* 分类层顶栏的 ✕ 直接关抽屉 */
+    /* The close button in the category bar closes the drawer directly */
     var catClose = menu.querySelector('.nav-catmenu-mclose');
     if (catClose) {
         catClose.addEventListener('click', function (e) {
@@ -236,7 +236,7 @@
         });
     }
 
-    /* 点了真正的跳转项就关抽屉；“分类”一级标题是拦截过默认行为的，不算 */
+    /* A real link closes the drawer; the category toggle cancels its default and does not count */
     menu.addEventListener('click', function (e) {
         var a = e.target.closest ? e.target.closest('a') : null;
         if (a && !a.classList.contains('nav-catmenu-title') && !a.classList.contains('navbar-link')) {
@@ -246,12 +246,12 @@
 
     document.addEventListener('keydown', function (e) {
         if (e.key !== 'Escape') return;
-        /* 分类层时 Esc 先退回导航层（由分类脚本处理），这里不直接关抽屉 */
+        /* In the category layer Esc steps back to the menu first, handled there, so this does not close */
         if (menu.classList.contains('is-cat')) return;
         setOpen(false);
     });
 
-    /* 抽屉开着时点顶部搜索框：先收起抽屉，再让输入框正常聚焦 */
+    /* Tapping the search box with the drawer open closes the drawer, then lets the input focus */
     var searchBox = document.querySelector('.site-header #nav .nav-search');
     if (searchBox) {
         var closeDrawerOnSearch = function () {
@@ -262,7 +262,7 @@
         if (searchInput) searchInput.addEventListener('focus', closeDrawerOnSearch);
     }
 
-    /* ===== 抽屉内左滑关闭：跟手位移 + 松手按距离/速度决定关或回弹 ===== */
+    /* ===== Swipe-left to close: the panel follows the finger; release decides close or snap back ===== */
     (function () {
         var startX = 0, startY = 0, dx = 0, startTime = 0;
         var decided = false, dragging = false;
@@ -303,7 +303,7 @@
             var moveX = x - startX;
             var moveY = y - startY;
 
-            /* 先判方向：横向左滑才算手势，纵向交给列表滚动 */
+            /* Lock the axis first: only horizontal left swipes count, vertical goes to scrolling */
             if (!decided) {
                 if (Math.abs(moveX) < 8 && Math.abs(moveY) < 8) return;
                 decided = true;
@@ -329,7 +329,7 @@
             var width = drawerWidth();
             var elapsed = Math.max(1, Date.now() - startTime);
             var velocity = dx / elapsed;
-            /* 划过 1/3 宽度，或快速左甩，就关掉；否则弹回 */
+            /* Past a third of the width, or a fast flick, it closes; otherwise it snaps back */
             var close = dx < -width * 0.33 || (velocity < -0.5 && dx < -40);
             settle();
             if (close) setOpen(false);

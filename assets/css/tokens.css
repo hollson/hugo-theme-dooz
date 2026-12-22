@@ -1,37 +1,32 @@
 /* ============================================================
- * tokens.css — 设计令牌
- * 只放 CSS 变量：颜色、字号、间距、圆角、版心、断点尺寸。不写选择器。
- * 由 theme.css 按职责拆出，规则按原顺序搬迁，未改任何数值。
- * ============================================================ */
-
-/* ============================================================
- * theme.css — 配色与视觉层
- * 配色皮肤（rose / beacon）的装饰细节在 presets.css
- * 基础变量位于 @layer dooz-theme；dooz.override.css 为无层最终覆盖。
- * 改主题默认色只改下面 :root；站点定制请写 dooz.override.css。
+ * tokens.css — design tokens
+ * Variables only: colours, type scale, spacing, layout width. No selectors.
+ * Base values live in @layer dooz-theme; site customisation goes into
+ * dooz.override.css, which loads unlayered and therefore wins.
  * ============================================================ */
 
 @layer dooz-theme {
     :root {
-        --c-accent: #0f766e;        /* 主色：松烟（墨青） */
-        --c-accent-strong: #0b5d57; /* 主色深，hover 用 */
-        --c-accent-warm: #d97706;   /* 暖橙：文章标题 hover */
-        --c-ink: #222226;           /* 正文标题 */
-        --c-ink-soft: #59636b;      /* 次要文字 */
-        --c-meta: #6b747b;          /* 元信息：日期、计数等 */
-        --fs-aux: 0.72rem;          /* 辅助信息字号：列表元数据、侧栏条目 */
-        --c-bg: #f8fbfe;            /* 页面底色：极浅蓝灰，保留卡片与背景的色差 */
-        --c-surface: #ffffff;       /* 浮层/内容白 */
-        --c-surface-soft: rgba(255, 255, 255, 0.58); /* 无边框卡片 */
-        --c-line: #e8eef3;          /* 分隔线 */
-        --c-border: rgba(34, 34, 38, 0.10);    /* 侧栏/标签卡浅边框 */
-        --c-border-faint: rgba(34, 34, 38, 0.06); /* 正文区极淡边框 */
+        --c-accent: #0f766e;        /* primary: pine ink */
+        --c-accent-strong: #0b5d57; /* primary, pressed */
+        --c-accent-warm: #d97706;   /* warm amber, post title hover */
+        --c-ink: #222226;           /* headings */
+        --c-ink-soft: #59636b;      /* secondary text */
+        --c-meta: #6b747b;          /* meta: dates, counts */
+        --fs-aux: 0.72rem;          /* aux type: list meta, sidebar items */
+        --c-bg: #f8fbfe;            /* page background, faint blue-grey */
+        --c-surface: #ffffff;       /* cards and overlays */
+        --c-surface-soft: rgba(255, 255, 255, 0.58); /* borderless cards */
+        --c-line: #e8eef3;          /* dividers */
+        --c-border: rgba(34, 34, 38, 0.10);    /* sidebar and tag borders */
+        --c-border-faint: rgba(34, 34, 38, 0.06); /* very light body borders */
 
-        /* 页面整体宽度：导航、正文容器与页脚共用 */
+        /* Shared by nav, content container and footer */
         --site-wide-max: 1344px;
         --site-wide-gutter: 1.5rem;
 
-        /* 间距刻度：4px 基准八档。新组件直接用，旧值分批替换，不做一次性替换 */
+        /* Spacing scale, 4px base. New components use it; legacy hard-coded
+           values migrate in batches rather than in one sweep. */
         --space-1: 0.25rem;
         --space-2: 0.5rem;
         --space-3: 0.75rem;
@@ -41,13 +36,13 @@
         --space-7: 3rem;
         --space-8: 4rem;
 
-        /* 页眉 / 页脚背景 */
+        /* Header and footer surfaces */
         --site-header-bg: #16211f;
         --site-header-bg-image: linear-gradient(180deg, #182422 0%, #141e1c 100%);
         --site-footer-bg: #16211f;
         --site-footer-bg-image: linear-gradient(180deg, #182422 0%, #141e1c 100%);
 
-        /* 导航文字与页脚文字 */
+        /* Nav and footer text */
         --site-nav-text: #ffffff;
         --site-nav-hover: #d97706;
         --site-footer-text: #f4f8f6;

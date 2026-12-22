@@ -79,7 +79,7 @@ enableEmoji = true                         # Enable :emoji: shorthand
   # 2.4 Theme announcement (broadcast from the theme author, not your own notice)
   # ------------------------------------------------------------
   themeAnnouncement = true                # On by default; checked at most once per day, non-blocking
-  themeAnnouncementURL = "https://cdn.jsdelivr.net/gh/hollson/hugo-theme-dooz@master/announcement.json"
+  # themeAnnouncementURL = "https://example.com/announcement.json"      # Optional: broadcast from a remote JSON
 
   # ------------------------------------------------------------
   # 2.5 Home hero and copy
@@ -227,7 +227,7 @@ enableEmoji = true                         # Enable :emoji: shorthand
 #   languageName = "English"
 #   weight = 1
 # [languages.zh]
-#   title = "我的中文站"
+#   title = "My Chinese site"
 #   languageName = "Chinese"
 #   weight = 2
 

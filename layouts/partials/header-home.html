@@ -1,5 +1,5 @@
 {{- $heroImage := .Site.Params.hero -}}
-{{- /* hero 标题与站点标题解耦：heroTitle 留空时回退 Site.Title；副标题固定用 slogan */ -}}
+{{- /* heroTitle falls back to Site.Title; the subtitle always uses slogan */ -}}
 {{- $heroTitle := .Site.Params.heroTitle | default .Site.Title -}}
 {{- $themeKey := .Site.Params.themeName | default "default" -}}
 {{- with .Site.Params.heroByTheme -}}
@@ -10,7 +10,7 @@
 {{ if not $themeSlim }}
 {{- with .Site.Params.heroByTheme }}
 <style>
-    /* 运行时切换配色时按 heroByTheme 取图；!important 用于压过 #hero 上的内联变量 */
+    /* The switcher picks the image from heroByTheme at runtime; !important overrides the inline variable on #hero */
     {{- range $key, $img := . }}
     :root[data-color-theme="{{ $key }}"] #hero.hero-gradient{--hero-image:url('{{ $img | relURL }}')!important}
     {{- end }}

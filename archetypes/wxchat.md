@@ -1,79 +1,79 @@
 ---
-# ===== 基础信息（必填）=====
+# ===== Basics (required) =====
 title: "{{ .Name }}"
-slug: "{{ now.Unix }}"                 # URL 标识，生成 /post/<slug>
-description: "一句话概括文章内容，适合公众号分享转发"
-keywords: ""                           # 搜索关键词，多个用逗号分隔
+slug: "{{ now.Unix }}"                 # URL id, yields /post/<slug>
+description: "One-line summary suited to sharing on WeChat"
+keywords: ""                           # Search keywords, comma separated
 date: {{ now.Format "2006-01-02T15:04:05Z07:00" }}
-draft: true                          # 📢 设为 false 才会发布
-tags: []                             # 标签，如 ["公众号", "排版"]
-categories: []                       # 一级分类，只填一个，如 ["技术"]（数组形式）
+draft: true                          # set to false to publish
+tags: []                             # e.g. ["WeChat", "Typography"]
+categories: []                       # exactly one top-level category, e.g. ["Tech"]
 
-# ===== 可选字段（按需取消注释）=====
-# hero_image: "/post/cover.jpg"       # 题图，公众号首图
+# ===== Optional (uncomment as needed) =====
+# hero_image: "/post/cover.jpg"       # Hero image, doubles as the WeChat cover
 ---
 
 
-> 适合发到微信公众号的文章模板：标题层级清晰、引用突出重点、列表条理分明，复制到公众号后台即可。示例文字发布前替换掉即可。
+> A template for WeChat articles: clear heading levels, quotes that carry the point, tidy lists, ready to paste into the WeChat editor. Replace the sample copy before publishing.
 
 <br/>
 
-## 🌟 一. 开篇：用一个问题引入
+## 🌟 1. Opening: lead with a question
 
-先抛出一个读者关心的问题，或一句抓人的金句，让人愿意读下去。
+Start with something readers care about, or a line sharp enough to keep them reading.
 
-比如：**为什么同样写文章，有人读起来就是更舒服？**
+e.g. **Why does the same article read better from some writers?**
 
-> 好的开头不是交代背景，而是抛出读者心里已经存在的问题。
-
-<br/>
-
-## 💡 二. 核心观点
-
-用一段话讲清文章主旨，重要内容用 **加粗**，术语用 `行内代码`。
-
-### 2.1 分论点一：结构清晰
-
-展开第一个论点，配合列表让结构更清晰：
-
-- **要点一**：一句话说明
-- **要点二**：一句话说明
-- **要点三**：一句话说明
-
-### 2.2 分论点二：视觉舒适
-
-有序列表适合讲步骤或递进关系：
-
-1. 第一步做什么
-2. 第二步做什么
-3. 第三步做什么
+> A good opening does not set the scene; it names a question already in the reader's head.
 
 <br/>
 
-## 🛠️ 三. 实用工具或代码
+## 💡 2. Core argument
 
-排版推荐用 [**微信公众号排版工具**](https://markdown.com.cn/wechat/)：Markdown 写完一键复制，粘贴到公众号后台即可，自带多套主题样式，省去手动调格式的功夫。
+State the thesis in a paragraph; **bold** what matters and use `inline code` for terms.
 
-如果是教程类文章，也可以放代码片段：
+### 2.1 Point one: clear structure
+
+Develop the first point, using lists to keep it readable:
+
+- **Key one**: one line
+- **Key two**: one line
+- **Key three**: one line
+
+### 2.2 Point two: visual comfort
+
+Numbered lists suit steps and sequences:
+
+1. First step
+2. Second step
+3. Third step
+
+<br/>
+
+## 🛠️ 3. Tools or code
+
+For typesetting, [**the WeChat Markdown editor**](https://markdown.com.cn/wechat/) is handy: write in Markdown, copy once, paste into the WeChat editor, with several built-in themes and no manual formatting.
+
+For tutorial posts, a snippet works too:
 
 ```bash
 hugo new content --kind wxchat content/post/your-article.md
 ```
 
-| 排版元素 | Markdown 写法 | 阅读效果 |
+| Element | Markdown | Reads as |
 | --- | --- | --- |
-| 强调 | `**文字**` | 加粗高亮 |
-| 引用 | `> 文字` | 醒目卡片 |
-| 标题 | `## 标题` | 层级分明 |
+| Emphasis | `**text**` | Bold highlight |
+| Quote | `> text` | A callout card |
+| Heading | `## Heading` | Clear hierarchy |
 
 <br/>
 
-## 📝 四. 总结
+## 📝 4. Wrap-up
 
-> 结尾用一句话收束全文，呼应开头的问题。
+> Close with one line that answers the question from the opening.
 
-感谢阅读，如果本文对你有帮助，欢迎 **点赞、在看、转发** 三连支持。
+Thanks for reading; if this helped, a like, a share or a comment goes a long way.
 
 ---
 
-*本文由 Markdown 排版生成，适配微信公众号阅读习惯。*
+*Typeset in Markdown, tuned for reading on WeChat.*

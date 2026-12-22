@@ -1,4 +1,4 @@
-{{- /* 词条链接地址：优先取词条页自身 RelPermalink，使 `content/tags|categories/<中文词>/_index.md` 的 url 覆盖生效；取不到再按 kind + urlize 拼接兜底 */ -}}
+{{- /* Term URL: the term page's own RelPermalink wins, so a url set in its _index.md applies; otherwise kind plus urlize */ -}}
 {{- $kind := .kind -}}
 {{- $term := .term -}}
 {{- $href := printf "/%s/%s/" $kind ($term | urlize) -}}

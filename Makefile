@@ -1,27 +1,27 @@
 all: help
 
-## build@构建示例站
+## build@Build the example site
 .PHONY: build
 build:
-	@cd exampleSite && hugo --gc --cleanDestinationDir --minify --themesDir "$$(dirname "$$(dirname "$$(pwd)")")" && echo "✅ 示例站构建完成：exampleSite/public"
+	@cd exampleSite && hugo --gc --cleanDestinationDir --minify --themesDir "$$(dirname "$$(dirname "$$(pwd)")")" && echo "✅ example site built: exampleSite/public"
 
-## run@本地预览示例站（含草稿）
+## run@Preview the example site locally (drafts included)
 .PHONY: run
 run:
 	@cd exampleSite && hugo server -D --themesDir "$$(dirname "$$(dirname "$$(pwd)")")" --bind 0.0.0.0 -p 1314
 
-## clean@清理构建产物与缓存
+## clean@Remove build output and caches
 .PHONY: clean
 clean:
 	@rm -rf exampleSite/public exampleSite/resources exampleSite/.hugo_build.lock
-	@echo "已清理示例站的 public、resources 与构建锁"
+	@echo "cleared exampleSite public, resources and build lock"
 
-## draft@列出草稿文章
+## draft@List draft posts
 .PHONY: draft
 draft:
 	@grep -rine 'draft[=: ]+true' exampleSite/content/post || true
 
-## help@查看帮助
+## help@Show this help
 .PHONY: help
 help: Makefile
 	@echo "Usage:"

@@ -1,11 +1,11 @@
 /* ============================================================
- * components.css — 组件与补丁层
- * 卡片、侧栏、标签、搜索、分页、目录、代码工具栏、页面特例与后置补丁。
- * 由 theme.css 按职责拆出，规则按原顺序搬迁，未改任何数值。
+ * components.css — components and patches
+ * Cards, sidebar, tags, search, pagination, TOC, code toolbar, page exceptions and late patches.
+ * Split from theme.css by responsibility; no values changed.
  * ============================================================ */
 
 /* ============================================================
- * 侧栏搜索
+ * Sidebar search
  * ============================================================ */
 .search {
     position: relative;
@@ -32,7 +32,7 @@
         0 2px 6px rgba(16, 24, 32, 0.05);
 }
 
-/* 老浏览器没有毛玻璃，退回接近不透明的白，保证可读 */
+/* No backdrop-filter in old browsers: fall back to near-opaque white for legibility */
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
     .search-results {
         background: rgba(255, 255, 255, 0.97);
@@ -69,7 +69,7 @@
     line-height: 1.45;
 }
 
-/* 正文片段：关键词附近的上下文，最多两行 */
+/* Snippet: context around the keyword, two lines at most */
 .search-snippet {
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -95,7 +95,7 @@
 }
 
 /* ============================================================
- * 顶部导航搜索
+ * Header search
  * ============================================================ */
 .nav-search {
     padding: 0.25rem 0.75rem;
@@ -129,7 +129,7 @@
     border-color: rgba(255, 255, 255, 0.45);
 }
 
-/* 结果面板在导航层之上展开 */
+/* The result panel opens above the nav layer */
 .nav-search .search-results {
     top: calc(100% + 6px);
     left: 0;
@@ -140,18 +140,18 @@
 }
 
 @media screen and (max-width: 1023px) {
-    /* 移动端：分类入口统一收进导航抽屉（分层双栏），
-       侧栏底部那张折叠列表滚七屏才能看到，重复且难用，不再显示 */
+    /* Mobile: category entry points collapse into the nav drawer (two-column levels);
+       the collapsible list at the bottom of the sidebar took seven screens to reach and duplicated it */
     #sidebar .widget-category {
         display: none;
     }
 
-    /* 作者卡片同理：抽屉底部已有头像入口，侧栏不再重复 */
+    /* Same for the author card: the drawer already ends with an avatar entry, so drop the duplicate */
     #sidebar #widget_author {
         display: none;
     }
 
-    /* 桌面右上角的 GitHub 白按钮，抽屉里保持原样（不撑满整行） */
+    /* The white GitHub button from the desktop header stays as-is in the drawer, not full width */
     .site-header #nav-menu .nav-repo-desk {
         display: block;
         padding: 0.35rem 0.75rem;
@@ -170,7 +170,7 @@
         cursor: pointer;
     }
 
-    /* 头像不能被 flex 行拉扁：固定 48×48，取消高度上限 */
+    /* Keep the avatar square: fixed 48x48, no height cap */
     .site-header #nav-menu .nav-author-avatar {
         flex: 0 0 48px;
         width: 48px;
@@ -193,8 +193,8 @@
     }
 
 
-    /* 移动端：搜索从抽屉里挪到 logo 后面（DOM 由 nav 脚本搬移），
-       默认收窄成一个小胶囊，聚焦时放大 */
+    /* Mobile: search moves out of the drawer to sit behind the logo (nav.js relocates the DOM),
+       as a small pill that expands on focus */
     .navbar-brand .nav-search {
         display: flex;
         align-items: center;
@@ -204,15 +204,15 @@
         padding: 0 0.35rem;
     }
 
-    /* 汉堡按钮不再自己吃 auto 留白（否则和搜索各占一半，搜索被挤到中间），
-       让它紧跟搜索框，一起贴在右侧 */
+    /* The hamburger no longer takes the auto margin (it would split the space with search and centre it),
+       so it hugs the search box and both sit on the right */
     .navbar-brand .navbar-burger {
         margin-left: 0;
-        /* 导航条比 3.25rem 高时，汉堡是定高的，默认会被 stretch/top 顶偏，手动垂直居中 */
+        /* When the navbar is taller than 3.25rem, a fixed-height hamburger gets pushed by stretch/top; centre it explicitly */
         align-self: center;
     }
 
-    /* 搜索浮起后它脱离了文档流，汉堡要自己顶回最右侧，位置和原来一致 */
+    /* Once search floats it leaves the flow, so the hamburger pulls itself back to the right edge */
     body.search-open .navbar-brand .navbar-burger {
         margin-left: auto;
     }
@@ -239,7 +239,7 @@
         max-width: none;
     }
 
-    /* 聚焦搜索：输入框滑到导航中间、稍微放大，页面整体蒙一层毛玻璃 */
+    /* Focused search: the input slides to the middle of the nav, scales up, and the page gets a blur scrim */
     .navbar-brand .nav-search {
         transition: none;
     }
@@ -268,13 +268,13 @@
         font-size: 0.84rem;
     }
 
-    /* 居中后和 logo 重叠，搜索期间把 logo 隐掉 */
+    /* Centred, it would overlap the logo, so the logo hides while searching */
     body.search-open #nav_logo {
         opacity: 0;
         transition: opacity 0.12s ease;
     }
 
-    /* 结果面板比输入框宽一点，同样居中挂在下拉位置 */
+    /* The result panel is slightly wider than the input and hangs centred below it */
     body.search-open .navbar-brand .nav-search .search-results {
         -webkit-backdrop-filter: blur(10px) saturate(115%);
         backdrop-filter: blur(10px) saturate(115%);
@@ -284,7 +284,7 @@
         width: min(86vw, 340px);
     }
 
-    /* 毛玻璃遮罩：盖住正文（含首屏 hero 与 HUD 装饰层），只把导航条抬到遮罩之上 */
+    /* Scrim covers the page (hero and HUD decor included); only the nav sits above it */
     body.search-open .site-header > .navbar {
         z-index: 30;
     }
@@ -311,7 +311,7 @@
     }
 }
 
-/* 结果列表滚动条：细线、贴合卡片圆角 */
+/* Result list scrollbar: thin, following the card radius */
 .search-results::-webkit-scrollbar {
     width: 6px;
 }
@@ -326,14 +326,14 @@
 }
 
 /* ============================================================
- * 标签页：热门卡片 + 更多标签
+ * Tags page: popular cards plus the full list
  * ============================================================ */
 .tag-page {
     position: relative;
     padding: 2rem 1.25rem 4.4rem;
 }
 
-/* 标签页已有白色内容框，装饰光晕收进框内，避免透出框外 */
+/* The tags page already has a white panel, so the glow stays inside it */
 .tag-page.box::before {
     left: 0;
     right: 0;
@@ -399,7 +399,7 @@
     border-radius: 2px;
 }
 
-/* 热门标签卡片 */
+/* Popular tag cards */
 .tag-cards {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -469,7 +469,7 @@
     color: var(--c-accent, #0f766e);
 }
 
-/* 更多标签 */
+/* All tags */
 .tag-more {
     margin-top: 3rem;
 }
@@ -599,7 +599,7 @@
     }
 }
 
-/* 列表页头部：分类 / 标签 / 精选共用（左名称、右篇数字数，单行） */
+/* List header shared by categories, tags and featured: name left, counts right, one line */
 .list-intro {
     display: flex;
     flex-wrap: wrap;
@@ -628,7 +628,7 @@
     letter-spacing: 0.16em;
 }
 
-/* 精选：主题色小标题 */
+/* Featured: accent label */
 .list-intro .list-intro-title.is-accent {
     font-size: 0.95rem;
     font-weight: 700;
@@ -636,7 +636,7 @@
     color: var(--c-accent);
 }
 
-/* 分类：面包屑 */
+/* Categories: breadcrumb */
 .list-intro .list-intro-title.is-crumb {
     flex-wrap: wrap;
     font-size: 0.92rem;
@@ -716,13 +716,13 @@
 }
 
 .archive-page {
-    /* box 宽度与其他页面 main 框一致（占满 main-column），不再自身限宽 */
+    /* The box matches other pages' main column instead of capping its own width */
     max-width: none;
     margin: 0;
     padding: 2rem 1.25rem 4.4rem;
 }
 
-/* 框占满后，时间轴内容仍保持原有的 760px 布局并在框内居中 */
+/* With a full-width box, the timeline keeps its 760px measure and centres inside */
 .archive-page > .tag-intro,
 .archive-page > .archive-timeline,
 .archive-page > .tl-undated {
@@ -883,7 +883,7 @@
     }
 }
 
-/* 无日期文章：紧凑收纳，不拖成长串时间轴 */
+/* Undated posts stay compact instead of stretching the timeline */
 .tl-undated {
     margin-top: 3.2rem;
     padding-top: 2rem;
@@ -918,13 +918,13 @@
     border-color: var(--c-accent, #0f766e);
 }
 
-/* ===== 404：保留站点头图，内容与站点同色系 ===== */
+/* ===== 404: keeps the site header image, content follows the site palette ===== */
 .nf-page {
     flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    /* 25rem ≈ 400px Hero 高度，首屏刚好是 banner + 404 区 */
+    /* 25rem is about 400px of hero, so the first screen is banner plus 404 block */
     min-height: max(24rem, calc(100vh - 25rem));
     padding: 3.4rem 1.5rem;
     background: var(--c-bg, #f7f7f5);
@@ -1001,12 +1001,12 @@ body.page-404 > .container > .section {
 }
 
 /* ============================================================
- * 淡雅视觉层（参考 docs/样式示例.html）
- * 只调整页面表面、卡片观感与正文排版；
- * header、9/3 栅格、侧栏顺序、深色 footer 均保持原结构。
+ * Quiet visual layer (see the style sample in docs/)
+ * Touches page surfaces, card feel and body typography only;
+ * header, the 9/3 grid, sidebar order and the dark footer keep their structure.
  * ============================================================ */
 
-/* 页面底色：极浅蓝灰，正文直接落在背景上；不使用渐变 */
+/* Page background: faint blue-grey, body text sits straight on it; no gradients */
 body,
 body.has-background-light {
     background-color: var(--c-bg);
@@ -1014,7 +1014,7 @@ body.has-background-light {
     color: var(--c-ink);
 }
 
-/* 卡片内部统一白底，页面保持极浅底色；不描边 */
+/* Cards stay white, the page stays faint; no borders */
 .box {
     background-color: var(--c-surface, #ffffff);
     border: 0;
@@ -1034,7 +1034,7 @@ body.has-background-light {
     box-shadow: none;
 }
 
-/* 正文：更接近参考页的黑灰文字与舒展行距 */
+/* Body: near-black text and looser leading, closer to the reference page */
 .content {
     color: #4d4d4d;
 }
@@ -1045,7 +1045,7 @@ body.has-background-light {
 }
 
 
-/* 文章 h2 图标：根据标题上的 data-icon 渲染轻量线性图标 */
+/* Post h2 icons: data-icon on the heading renders a light line icon */
 .content h2[data-icon] {
     display: flex;
     align-items: center;
@@ -1089,8 +1089,8 @@ body.has-background-light {
 
 
 
-/* 正文标题字号阶梯（统一 rem，避免与 Bulma 的 em 默认值混用后层级倒置）
-   26px > 24 > 19 > 16 > 14.4 > 13.6，相邻差 5/3/1.6px，h4 起靠字重与竖线区分 */
+/* Body heading scale, all in rem to avoid Bulma's em defaults inverting the hierarchy
+   26 > 24 > 19 > 16 > 14.4 > 13.6px, steps of 5/3/1.6px; from h4 on, weight and a rule separate levels */
 .content h2 {
     margin: 2.2rem 0 0.8rem;
     padding-bottom: 0;
@@ -1129,8 +1129,8 @@ body.has-background-light {
     color: var(--c-ink-soft);
 }
 
-/* 正文 1 级标题：render-heading.html 把 # 输出为 h2.h1，
-   这里沿用原 h1（Bulma .content h1：2em / 1.125 / 上下 1em / .5em）的规格，保证视觉不变 */
+/* Body level-1 heading: render-heading.html emits # as h2.h1;
+   this keeps the original h1 specs (Bulma .content h1: 2em / 1.125 / 1em block / .5em) so nothing shifts */
 .content h2.h1 {
     font-size: 1.5rem;
     line-height: 1.25;
@@ -1142,7 +1142,7 @@ body.has-background-light {
     margin-top: 0;
 }
 
-/* 首页欢迎区：压缩标题与列表之间的默认标题 / 分割线留白 */
+/* Home intro: tighten the default heading and divider spacing before the list */
 .home-post-list > .content > h3:first-of-type {
     margin-top: 0;
     margin-bottom: 0.5rem;
@@ -1158,7 +1158,7 @@ hr {
     background-color: var(--c-line);
 }
 
-/* 列表页：标题回到墨色，hover 才用主色 */
+/* List pages: titles stay ink-coloured, the accent appears on hover */
 .title.is-4 a {
     color: var(--c-ink);
 }
@@ -1171,7 +1171,7 @@ hr {
     color: #8e989f !important;
 }
 
-/* 首页/列表文章行：只留极淡的白色水洗，不再出现卡片 */
+/* Home and list rows: a faint white wash instead of cards */
 article.media {
     border-radius: 0;
     transition: background-color 0.18s ease;
@@ -1181,18 +1181,18 @@ article.media:hover {
     background: rgba(255, 255, 255, 0.42);
 }
 
-/* 右侧栏：卡片透明，仅保留内边距与标题层级 */
+/* Right sidebar: transparent cards, only padding and heading hierarchy remain */
 .card-content {
     padding: 1.1rem 1.15rem 1.35rem;
 }
 
-/* 首页博主信息卡：上下各增加 5px 呼吸空间，整体比其它侧栏卡片略高 */
+/* Home author card: 5px more breathing room above and below, slightly taller than its neighbours */
 #widget_author .card-content {
     padding-top: calc(1.1rem + 5px);
     padding-bottom: calc(1.35rem + 5px);
 }
 
-/* 侧栏标签：去掉 Bulma 默认灰底，改为极淡的松烟水洗 */
+/* Sidebar tags: drop Bulma's grey fill for a faint pine wash */
 .tag {
     background: rgba(15, 118, 110, 0.06) !important;
     border: 1px solid rgba(15, 118, 110, 0.14);
@@ -1209,7 +1209,7 @@ article.media:hover {
     color: var(--c-accent) !important;
 }
 
-/* 侧栏标签列表：标签之间保留水平与垂直呼吸空间 */
+/* Sidebar tag list: keep both horizontal and vertical breathing room */
 .sidebar-tag-list {
     display: flex;
     flex-wrap: wrap;
@@ -1217,7 +1217,7 @@ article.media:hover {
     gap: 0.4rem 0.45rem;
 }
 
-/* 侧栏标签的小图标：只做视觉引导，不抢文字层级 */
+/* Tag icons only guide the eye; they never outrank the text */
 .tag.sidebar-tag {
     display: inline-flex;
     align-items: center;
@@ -1238,7 +1238,7 @@ article.media:hover {
     opacity: 0.95;
 }
 
-/* 标签索引页：保留原有卡片形态，只去掉厚重边框与阴影 */
+/* Tag index: keeps the card shape, drops the heavy border and shadow */
 .tag-card {
     background: var(--c-surface-soft);
     border: 1px solid var(--c-border);
@@ -1273,7 +1273,7 @@ article.media:hover {
     color: #6f7a80;
 }
 
-/* 归档时间轴：hover 不再浮起白卡片 */
+/* Archive timeline: no white card lifting on hover */
 .tl-item:hover {
     background: rgba(255, 255, 255, 0.44);
     box-shadow: none;
@@ -1284,7 +1284,7 @@ article.media:hover {
     border: 1px solid var(--c-border);
 }
 
-/* 404：沿用同一片极浅底色，内容区不再自带实色背景 */
+/* 404: same faint background, the content block carries no solid fill */
 body.page-404 {
     background-color: var(--c-bg);
     background-image: none;
@@ -1295,11 +1295,11 @@ body.page-404 {
 }
 
 /* ============================================================
- * 左侧栏与渐变 Hero
- * 侧栏比例沿用 9/3（约 25% / 75%），与参考页 24% / 76% 接近
+ * Left sidebar and gradient hero
+ * Sidebar keeps the 9/3 split (about 25/75), close to the reference page's 24/76.
  * ============================================================ */
 
-/* 桌面端：默认侧栏在左；sidebar-right 时交换；手机端仍保持正文在前 */
+/* Desktop: sidebar left by default, swapped with sidebar-right; mobile keeps content first */
 @media screen and (min-width: 1216px) {
     .content-columns > .main-column {
         order: 2;
@@ -1343,7 +1343,7 @@ body.page-404 {
     }
 }
 
-/* Hero：背景图自身渐隐，底部落到极浅内容区 */
+/* Hero: the photo fades out on its own into the faint content area */
 .hero.hero-gradient {
     background-color: var(--c-bg, #f8fbfe);
 }
@@ -1357,14 +1357,14 @@ body.page-404 {
     background-image: none;
 }
 
-/* 导航已独立到 header 首层，hero 承担主要视觉高度（由原 326px 提高到约 1.5 倍）。
-   定位保持 static：视觉伪元素以整个 header 为定位参照，背景图因此向上铺满 nav */
+/* The nav now sits on the header's first layer, so the hero carries the visual height (about 1.5x the old 326px).
+   Positioning stays static: the pseudo-element anchors to the whole header, letting the photo run up behind the nav */
 .site-header #hero.hero-gradient {
     min-height: var(--hero-h);
     position: static;
 }
 
-/* 背景图单独一层，底部渐隐交给上方的同色遮罩，避免 mask 合成时的闪块 */
+/* The photo gets its own layer; the same-colour scrim above handles the fade-out, avoiding mask compositing flashes */
 .hero-gradient::after {
     content: "";
     position: absolute;
@@ -1395,11 +1395,11 @@ body.page-404 {
         transparent 100%);
 }
 
-/* Hero 只让图片自身渐隐：不叠加任何主题色遮罩，
-   底部通过 mask 透明过渡到页面底色，标题用中性文字阴影保证可读性 */
+/* The hero fades the photo itself, with no theme-tinted overlay:
+   the bottom masks through to the page colour, and a neutral text shadow keeps the title readable */
 
-/* 图片尾部用 main 区底色收口：只叠 #f8fbfe，不参与主题色，
-   避免 mask 结束时出现一条可感知的横向边界 */
+/* The photo ends on the main area's background: a plain #f8fbfe fill, free of theme colour,
+   so the mask leaves no visible horizontal seam */
 .hero-gradient::before {
     content: "";
     position: absolute;
@@ -1417,9 +1417,9 @@ body.page-404 {
         var(--c-bg, #f8fbfe) 100%);
 }
 
-/* 视觉融合：hero 底部渐变向下渗入 container 顶部。
-   单独用一层从 hero 末端的页面底色淡出到透明，而不是把已收尾的实色遮罩整体下移，
-   否则延伸段会成为一块与页面底色/白卡片都不吻合的平涂条带 */
+/* Seam: the hero's bottom gradient bleeds into the top of the container.
+   A dedicated layer fades from the page colour at the hero's end to transparent, rather than pushing the finished scrim down,
+   which would leave a flat band matching neither the page nor the white cards */
 .site-header:has(#hero)::after {
     content: "";
     position: absolute;
@@ -1435,7 +1435,7 @@ body.page-404 {
     pointer-events: none;
 }
 
-/* 文章 Hero：沿用原主题的白色描边标签 */
+/* Post hero: keeps the original white outlined label */
 .hero-tag-list {
     display: flex;
     flex-wrap: wrap;
@@ -1444,8 +1444,8 @@ body.page-404 {
     margin-top: 0.45rem;
 }
 
-/* 阻止内部 .columns 的负 margin-top 折叠到容器，避免 container 被网格负边距整体上移；
-   header 与 container 之间保留约 26px 的呼吸间距 */
+/* Stop the inner .columns negative margin-top from collapsing into the container, which would shift it up;
+   keep about 26px of breathing room between header and container */
 body > .container.page-container {
     width: min(var(--site-wide-max), calc(100% - var(--site-wide-gutter)));
     max-width: var(--site-wide-max);
@@ -1455,37 +1455,37 @@ body > .container.page-container {
     margin-top: 1.625rem;
 }
 
-/* 让正文列与导航、页脚同宽：section 的左右内边距抵消 columns 的负外边距 */
+/* Body column matches nav and footer width: the section's side padding cancels the columns' negative margins */
 body > .container.page-container > .section.page-content {
     padding-left: 0.75rem;
     padding-right: 0.75rem;
 }
 
-/* hero 开启时：header 因图片放大而变高，这里用负 margin 把容器拉回原位并略微上提，
-   让卡片叠在 hero 图片下沿形成融合；提升层级使卡片浮于图片之上。
-   导航自带更高的 z-index，搜索面板和分类下拉无需再抬整块 header */
+/* With the hero on, the taller header is pulled back into place with a negative margin, lifted slightly,
+   so cards overlap the hero's lower edge; the raised z-index puts them above the photo.
+   The nav already carries a higher z-index, so search and the category menu need no header lift */
 body:has(#hero) > .container.page-container {
     position: relative;
     z-index: 11;
     margin-top: calc(var(--hero-pull) * -1);
 }
 
-/* Hero 之后内容直接贴上来，形成参考页那种“卡片压着 Hero 下沿”的关系 */
+/* Content follows straight after the hero, giving the reference page's cards-over-the-edge look */
 body:not(.page-404) > .container > .section {
     padding-top: 0;
 }
 
-/* 文章页 hero 标题与参考页一致：居中，而不是偏在侧栏上方 */
+/* Post hero title matches the reference: centred, not offset above the sidebar */
 .site-header #hero > .container > .column {
     text-align: center !important;
 }
 
-/* 移动端导航折叠按钮在深色导航条上保持可见 */
+/* The mobile nav toggle stays visible on the dark bar */
 .site-header .navbar-burger {
     color: var(--site-nav-text, #ffffff);
 }
 
-/* 导航栏与正文列（侧栏 + 主列）同宽，左右边缘和内容卡片对齐 */
+/* The navbar spans the body column (sidebar plus main) and lines up with the cards */
 .site-header > .navbar.container {
     width: min(var(--site-wide-max), calc(100% - var(--site-wide-gutter)));
     max-width: var(--site-wide-max);
@@ -1493,7 +1493,7 @@ body:not(.page-404) > .container > .section {
     margin-right: auto;
 }
 
-/* 分页：上一页/下一页并排居中，不再分列两端 */
+/* Pagination: prev and next sit side by side, centred instead of pinned to the edges */
 .pagination {
     display: flex;
     justify-content: center;
@@ -1508,8 +1508,8 @@ body:not(.page-404) > .container > .section {
     margin: 0 !important;
 }
 
-/* 所有带侧边栏的页面：外层列与正文等高，并沿用正文列的上下留白；
- * 内层内容负责 sticky，卡片间距统一由 gap 控制。 */
+/* Every page with a sidebar: the outer column matches body height and keeps its vertical padding;
+ * the inner element handles sticky, and gap owns the card spacing. */
 .content-columns > .sidebar-column {
     align-self: stretch;
     padding: 0.75rem 0.3rem 0.75rem 0.75rem;
@@ -1530,7 +1530,7 @@ body:not(.page-404) > .container > .section {
     margin: 0;
 }
 
-/* 平板与手机统一使用手机端头像尺寸；PC 保持原来的 66% 尺寸 */
+/* Tablets share the mobile avatar size; desktop keeps the original 66% */
 @media screen and (max-width: 1215px) {
     #widget_author figure {
         width: 96px !important;
@@ -1539,8 +1539,8 @@ body:not(.page-404) > .container > .section {
     }
 }
 
-/* 宽屏下所有带侧边栏的页面：内层侧栏固定并完整显示，不制造独立滚动；
- * 外层列仍与正文等高，正文区保持普通页面滚动。 */
+/* Wide screens, any page with a sidebar: the inner sidebar sticks and shows in full, with no inner scroll;
+ * the outer column stays body-height and the page scrolls normally. */
 @media screen and (min-width: 1216px) {
     .content-columns > .sidebar-column > .sidebar-inner {
         position: sticky;
@@ -1548,7 +1548,7 @@ body:not(.page-404) > .container > .section {
     }
 }
 
-/* 文章目录移到左侧栏后，保持与侧栏其他卡片一致的轻量排版 */
+/* With the TOC in the left sidebar it keeps the same light treatment as the other cards */
 .toc-widget .card-content {
     padding-bottom: 1rem;
 }
@@ -1594,7 +1594,7 @@ body:not(.page-404) > .container > .section {
     color: var(--c-accent);
 }
 
-/* 目录树：按 tocLevels 过滤层级后，用虚线连接上下级 */
+/* TOC tree: filtered by tocLevels, with dashed connectors between levels */
 .toc-sidebar .toc-tree {
     margin: 0;
 }
@@ -1621,7 +1621,7 @@ body:not(.page-404) > .container > .section {
     padding-left: 0.9rem;
 }
 
-/* 竖线由每项自绘：首项起于圆点、末项止于圆点，首尾不悬空 */
+/* Each item draws its own vertical rule: starting at the dot, ending at the dot, never hanging */
 .toc-tree .toc-sublist > .toc-item::before {
     content: "";
     position: absolute;
@@ -1650,7 +1650,7 @@ body:not(.page-404) > .container > .section {
     display: none;
 }
 
-/* 横枝挂在链接上，位置与长度沿用原值 */
+/* The branch hangs off the link, keeping the original position and length */
 .toc-tree .toc-sublist > .toc-item > .toc-link {
     position: relative;
 }
@@ -1717,7 +1717,7 @@ body:not(.page-404) > .container > .section {
     background: var(--c-accent);
 }
 
-/* 目录跳转：平滑滚动到正文锚点，并给标题留一点顶部呼吸空间 */
+/* TOC jump: smooth-scroll to the anchor with a little headroom above the heading */
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 1rem;
@@ -1729,7 +1729,7 @@ html {
     }
 }
 
-/* 首页文章列表：有专属 cover 时使用左图右文；无 cover 保持原来的纯文字行 */
+/* Home list: a dedicated cover gives an image-left row; without one the row stays text-only */
 .post-list-item {
     align-items: flex-start;
     gap: 1.15rem;
@@ -1771,7 +1771,7 @@ article.post-list-item:hover {
     color: var(--c-accent-warm);
 }
 
-/* 侧栏文章标题单行省略；完整标题通过 title 提示 */
+/* Sidebar post titles clamp to one line; the full title goes in the title attribute */
 #sidebar .widget-featured .media-content,
 #sidebar .widget-recent .media-content,
 #sidebar .widget-related .media-content,
@@ -1790,7 +1790,7 @@ article.post-list-item:hover {
     white-space: nowrap;
 }
 
-/* 侧栏文章列表容器不额外缩进 */
+/* The sidebar post list adds no extra indent */
 .widget-recommended .recommended-list {
     margin: 0;
     padding: 0;
@@ -1820,7 +1820,7 @@ article.post-list-item:hover {
     line-height: 0;
 }
 
-/* 封面统一为 16:10，源图是方图或竖图都居中裁切，避免图片比例把整行撑高 */
+/* Covers are forced to 16:10 and centre-cropped, so a square or portrait source cannot inflate the row */
 .post-list-cover img {
     display: block;
     width: 100%;
@@ -1834,14 +1834,14 @@ article.post-list-item:hover {
     box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
 }
 
-/* 抵消 Bulma 卡片内条目的 1.5rem 下边距，避免与精选的行距不一致 */
+/* Cancels Bulma's 1.5rem bottom margin on card items so spacing matches the featured rows */
 #sidebar .widget-recent .media,
 #sidebar .widget-related .media,
 #sidebar .widget-recommended .media {
     margin-bottom: 0;
 }
 
-/* 侧栏作者卡头像：可点进关于页 */
+/* Sidebar author avatar: links to the about page */
 #widget_author .author-card-avatar-link {
     display: block;
     border-radius: 50%;
@@ -1853,7 +1853,7 @@ article.post-list-item:hover {
     opacity: 0.85;
 }
 
-/* 侧栏作者卡：社交图标行（由 params.authorLinks 驱动，沿用原有 38px 品牌图标与内联间距） */
+/* Sidebar author card: social row driven by params.authorLinks, reusing the 38px brand icons and inline spacing */
 #widget_author .author-social-list {
     text-align: center;
 }
@@ -1874,7 +1874,7 @@ article.post-list-item:hover {
     color: var(--c-ink);
 }
 
-/* 侧栏「精选」底部的更多入口：纯文字，无分割线 */
+/* More link under the sidebar featured list: plain text, no divider */
 .widget-featured .widget-more {
     display: block;
     margin-top: 0.7rem;
@@ -1897,7 +1897,7 @@ article.post-list-item:hover {
     color: var(--c-accent);
 }
 
-/* 侧栏文章列表统一为精选的文字条目样式：去掉默认条间分割线，仅用行距分隔 */
+/* Sidebar post lists follow the featured text-row style: no dividers, spacing does the work */
 .widget-featured .media + .media,
 .widget-recent .media + .media,
 .widget-related .media + .media,
@@ -1934,7 +1934,7 @@ article.post-list-item:hover {
     }
 }
 
-/* 标题行：标题、进入箭头同一行 */
+/* Title row: heading and chevron on one line */
 .content .post-list-head {
     display: flex;
     align-items: center;
@@ -1962,7 +1962,7 @@ article.post-list-item:hover {
     color: var(--c-accent-warm);
 }
 
-/* 摘要最多两行；超长内容由脚本按实际字符宽度截断 */
+/* Summary clamps to two lines; the script truncates by measured character width */
 .content .post-list-item .summary {
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -1976,7 +1976,7 @@ article.post-list-item:hover {
     margin: 0;
 }
 
-/* 元信息 footer：分类 / 标签 / 阅读时间 / 日期 */
+/* Meta footer: category, tags, reading time, date */
 .content .post-list-meta {
     display: flex;
     flex-wrap: wrap;
@@ -1990,7 +1990,7 @@ article.post-list-item:hover {
     line-height: 1.4;
 }
 
-/* 文章详情：元信息下方收一条淡线，再与正文留出呼吸距离 */
+/* Post view: a faint rule closes the meta, then a breath before the body */
 .article-meta-banner {
     margin-bottom: 1.5rem;
     padding-bottom: 0.85rem;
@@ -2141,7 +2141,7 @@ article.post-list-item:hover {
 
 
 /* ============================================================
- * 正文代码块：顶部语言 / 复制 / 展开工具栏
+ * Code blocks: language label, copy and expand toolbar
  * ============================================================ */
 .code-block {
     position: relative;
@@ -2257,7 +2257,7 @@ article.post-list-item:hover {
     overscroll-behavior-y: auto;
 }
 
-/* 折叠时不再用渐变遮住代码，保留完整可读性 */
+/* No gradient over collapsed code any more; it stays readable */
 .code-block.is-collapsed .code-body::after {
     content: none;
 }
@@ -2302,7 +2302,7 @@ article.post-list-item:hover {
     }
 }
 
-/* Mermaid 图表：与正文卡片保持轻量边界 */
+/* Mermaid diagrams: a light boundary against the body card */
 .content .mermaid {
     margin: 1.5rem 0;
     padding: 1rem;
@@ -2319,7 +2319,7 @@ article.post-list-item:hover {
 }
 
 
-/* 评论区：与正文保持呼吸距离 */
+/* Comments: breathing room from the body */
 .comments {
     margin-top: 2.5rem;
 }
@@ -2333,7 +2333,7 @@ article.post-list-item:hover {
     font-size: 0.9rem;
 }
 
-/* Giscus 未配置时的本地预览样式，仅用于查看评论区布局 */
+/* Local preview styling when Giscus is not configured, only to check the layout */
 .giscus-mock {
     border: 1px solid var(--c-line);
     border-radius: 8px;
@@ -2458,7 +2458,7 @@ article.post-list-item:hover {
     line-height: 1.7;
 }
 
-/* 页眉主题公告条 */
+/* Header announcement bar */
 .theme-announcement-bar {
     position: relative;
     padding: 0.55rem 1rem;
@@ -2532,7 +2532,7 @@ article.post-list-item:hover {
     text-underline-offset: 0.12em;
 }
 
-/* 侧栏“分类 / 归档 / 标签”：文字统一用正文墨色，不跟随主题强调色 */
+/* Sidebar categories, archives and tags use body ink, never the accent */
 .widget-category .card-content,
 .widget-archives .card-content,
 .widget-tags .card-content {
@@ -2556,7 +2556,7 @@ article.post-list-item:hover {
     color: var(--c-ink) !important;
 }
 
-/* 聚焦/按下时也保持墨色，不回到主题强调色 */
+/* Focus and active states keep the ink colour too */
 .widget-category .widget-list a:focus,
 .widget-category .widget-list a:focus-visible,
 .widget-category .widget-list a:active,
@@ -2570,7 +2570,7 @@ article.post-list-item:hover {
     color: var(--c-ink) !important;
 }
 
-/* 侧栏统一配色：除“标签”和“文章目录”外，默认墨色，交互暖橙；均为固定色 */
+/* Shared sidebar palette: ink by default, warm amber on interaction; fixed values everywhere except tags and the TOC */
 .sidebar-inner > .card:not(.widget-tags):not(.toc-widget),
 .sidebar-inner > .box {
     color: #222226;
@@ -2593,7 +2593,7 @@ article.post-list-item:hover {
     color: #d97706 !important;
 }
 
-/* 侧栏分类 / 归档：名称左对齐，篇数右对齐 */
+/* Sidebar categories and archives: name left, count right */
 .widget-category .widget-list,
 .widget-archives .widget-list {
     margin: 0;
@@ -2634,7 +2634,7 @@ article.post-list-item:hover {
 }
 
 /* ------------------------------------------------------------
- * 侧边栏分类：一级可折叠，二级用树状虚线
+ * Sidebar categories: level 1 collapses, level 2 uses a dashed tree
  * ---------------------------------------------------------- */
 .widget-category .widget-list > .widget-list-item > .widget-list-link,
 .widget-cat-summary {
@@ -2666,7 +2666,7 @@ article.post-list-item:hover {
     color: var(--c-accent-warm, #d97706) !important;
 }
 
-/* 树状虚线：一级、二级各自成树，竖线在首尾横枝处收口 */
+/* Dashed tree: each level draws its own tree, the vertical rule closing at the first and last branch */
 .widget-category .widget-list,
 .widget-category .widget-sublist {
     list-style: none;
@@ -2694,7 +2694,7 @@ article.post-list-item:hover {
     position: relative;
 }
 
-/* 横枝 */
+/* Branch */
 .widget-category .widget-list > .widget-list-item::before,
 .widget-category .widget-sublist > .widget-list-item::before {
     content: "";
@@ -2705,7 +2705,7 @@ article.post-list-item:hover {
     border-top: 1px dashed rgba(107, 116, 123, 0.55);
 }
 
-/* 竖线：每项自绘，首项从横枝起、末项到横枝止，整体闭合 */
+/* Vertical rule: drawn per item, from the first branch to the last, closing the set */
 .widget-category .widget-list > .widget-list-item::after,
 .widget-category .widget-sublist > .widget-list-item::after {
     content: "";
@@ -2738,7 +2738,7 @@ article.post-list-item:hover {
     height: var(--tree-top);
 }
 
-/* 二级不做顶部收口：从子列表顶端接着父级的线往下走 */
+/* Level 2 does not cap at the top: it continues the parent's line from the top of the sub-list */
 .widget-category .widget-sublist > .widget-list-item:first-child::after {
     top: 0;
 }
@@ -2750,8 +2750,8 @@ article.post-list-item:hover {
     height: var(--tree-top);
 }
 
-/* 侧栏辅助信息统一：条目、日期、篇数与标签使用浅色小字号；
- * 模块标题、博主姓名和头像不纳入该规则。 */
+/* Shared sidebar aux type: items, dates, counts and tags use the small muted size;
+ * module titles, the author name and the avatar are exempt. */
 #sidebar .widget-featured .media-content .content > a,
 #sidebar .widget-recent .media-content .content > a,
 #sidebar .widget-related .media-content .content > a,
@@ -2793,7 +2793,7 @@ article.post-list-item:hover {
 #sidebar .widget-tags .card-content .tag a:focus-visible {
     color: var(--c-accent-warm) !important;
 }
-/* 侧栏文章标题与分类/归档名称改为 1em；日期、作者、篇数和标签维持辅助字号 */
+/* Sidebar post titles and category names move to 1em; dates, author, counts and tags keep aux size */
 #sidebar .widget-featured .media-content .content > a,
 #sidebar .widget-recent .media-content .content > a,
 #sidebar .widget-related .media-content .content > a,
@@ -2805,7 +2805,7 @@ article.post-list-item:hover {
     font-size: 1em !important;
 }
 
-/* 侧栏统一字号：模块标题 / 条目 / 数字三级，各模块一致，仅分类二级进一步降一级 */
+/* Sidebar type scale: module title, item and number, one step down for level-2 categories */
 #sidebar .widget-featured .title.is-6,
 #sidebar .widget-recent .title.is-6,
 #sidebar .widget-related .title.is-6,
@@ -2818,7 +2818,7 @@ article.post-list-item:hover {
     font-weight: 600;
 }
 
-/* 条目（文章题目、分类一级、归档）：统一 0.86rem、正文色 */
+/* Items (post titles, level-1 categories, archives): 0.86rem in body ink */
 #sidebar .widget-featured .media-content .content > a,
 #sidebar .widget-recent .media-content .content > a,
 #sidebar .widget-related .media-content .content > a,
@@ -2831,7 +2831,7 @@ article.post-list-item:hover {
     font-weight: 400;
 }
 
-/* 数字与辅助信息：统一 0.7rem、辅助灰 */
+/* Numbers and aux info: 0.7rem in aux grey */
 #sidebar .widget-category .widget-list > .widget-list-item > .widget-list-link .widget-list-count,
 #sidebar .widget-category .widget-cat-summary .widget-list-count,
 #sidebar .widget-archives .widget-list-link .widget-list-count {
@@ -2840,7 +2840,7 @@ article.post-list-item:hover {
     opacity: 1;
 }
 
-/* 分类二级：子条目，比一级再小一号、更淡 */
+/* Level-2 categories: one size smaller and lighter than level 1 */
 #sidebar .widget-category .widget-sublist .widget-list-label {
     color: var(--c-ink, #222226) !important;
     font-size: 0.84rem !important;
@@ -2869,7 +2869,7 @@ article.post-list-item:hover {
     }
 }
 
-/* ===== 个人中心（/author/）：玻璃资料卡 + 发丝线统计 + 分类 + 关于 ===== */
+/* ===== Author page (/author/): glass profile card, hairline stats, categories, about ===== */
 .author-home {
     position: relative;
     max-width: 680px;
@@ -2902,7 +2902,7 @@ article.post-list-item:hover {
     }
 }
 
-/* —— 资料卡 —— */
+/* — profile card — */
 .author-home-head {
     position: relative;
     display: flex;
@@ -2923,7 +2923,7 @@ article.post-list-item:hover {
     text-align: center;
 }
 
-/* 顶部主题色细光带 */
+/* Thin accent light band at the top */
 .author-home-head::before {
     content: "";
     position: absolute;
@@ -3015,7 +3015,7 @@ article.post-list-item:hover {
     transform: translateY(0);
 }
 
-/* —— 底部两卡：微信 + 关于 —— */
+/* — two cards below: WeChat and about — */
 .author-home-foot {
     display: grid;
     grid-template-columns: 1.45fr 1fr;
@@ -3024,7 +3024,7 @@ article.post-list-item:hover {
     align-items: stretch;
 }
 
-/* —— 统计：发丝线分格 —— */
+/* — stats: hairline dividers — */
 .author-home-stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -3076,7 +3076,7 @@ article.post-list-item:hover {
     color: var(--c-meta);
 }
 
-/* —— 分类 —— */
+/* — categories — */
 .author-home-sec {
     margin-top: 1.05rem;
     padding: 1.15rem 1.25rem 1rem;
@@ -3162,7 +3162,7 @@ article.post-list-item:hover {
     color: var(--c-accent);
 }
 
-/* —— 微信二维码 —— */
+/* — WeChat QR — */
 .author-home-qr {
     display: flex;
     align-items: center;
@@ -3211,7 +3211,7 @@ article.post-list-item:hover {
     vertical-align: 1px;
 }
 
-/* —— 关于我入口 —— */
+/* — about entry — */
 .author-home-about {
     display: flex;
     align-items: center;
@@ -3332,7 +3332,7 @@ article.post-list-item:hover {
     }
 }
 
-/* ===== 移动端页脚：极简（logo / 标语 / 版权一行） ===== */
+/* ===== Mobile footer: minimal (logo, tagline, one-line copyright) ===== */
 @media screen and (max-width: 767px) {
     .footer {
         padding: 1.5rem 0 1.1rem;
@@ -3361,7 +3361,7 @@ article.post-list-item:hover {
         line-height: 1.5;
     }
 
-    /* 移动端不重复桌面页脚的信息密度：外链组、社交、订阅统计一律不显示 */
+    /* Mobile does not repeat the desktop footer's density: link groups, social and stats are hidden */
     .footer-social,
     .footer-links {
         display: none;
@@ -3393,7 +3393,7 @@ article.post-list-item:hover {
     }
 }
 
-/* 侧栏分类：高度 + 淡入过渡（长度由脚本测量，动画结束回 auto） */
+/* Sidebar categories: height and fade transition, measured by script, settling back to auto */
 .widget-cat-details > .widget-sublist {
     overflow: hidden;
     transition: height 0.24s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.2s ease;
@@ -3405,7 +3405,7 @@ article.post-list-item:hover {
     }
 }
 
-/* 分类总览 /categories/ */
+/* Category index /categories/ */
 .category-index-lead {
     margin: 0 0 1.1rem;
     color: var(--c-meta);

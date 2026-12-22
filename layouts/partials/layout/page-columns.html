@@ -1,6 +1,5 @@
-{{- /* 页面两栏骨架：主区 partial + 统一侧栏
-       参数：page（必填）、mainPartial（主区模板路径）
-       侧栏左右由 front matter sidebar_position > 站点 sidebarPosition > left 决定 */ -}}
+{{- /* Two-column shell: a main partial plus the shared sidebar.
+       Params: page (required), mainPartial. Sidebar side: front matter sidebar_position, site sidebarPosition, then left */ -}}
 {{- $page := .page -}}
 {{- $main := partial .mainPartial $page -}}
 {{- $sidebar := partial "sidebar" $page -}}

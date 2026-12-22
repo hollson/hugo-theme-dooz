@@ -228,7 +228,7 @@ enableEmoji = true                         # Enable :emoji: shorthand
 #   languageName = "English"
 #   weight = 1
 # [languages.zh]
-#   title = "我的中文站"
+#   title = "My Chinese site"
 #   languageName = "Chinese"
 #   weight = 2
 

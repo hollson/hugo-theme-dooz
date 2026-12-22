@@ -1,5 +1,5 @@
-/* 导航「主题」下拉的样式。由 partials/theme-switcher.html 输出标记，
- * 资源在 baseof.html 中统一加载，须位于 dooz.override.css 之前。 */
+/* Theme dropdown in the nav. Markup comes from partials/theme-switcher.html;
+ * loaded centrally in baseof.html and must sit before dooz.override.css. */
 
 .demo-theme-menu {
     position: relative;
@@ -102,12 +102,12 @@
     display: none;
 }
 
-/* 关闭按钮只在移动端模态里出现 */
+/* The close button only appears in the mobile modal */
 .demo-theme-close {
     display: none;
 }
 
-/* 当前主题名只在抽屉里显示，桌面下拉不需要 */
+/* The current theme name shows in the drawer only, not in the desktop dropdown */
 .demo-theme-current {
     display: none;
 }
@@ -214,7 +214,7 @@
     border-top: 1px solid rgba(15, 23, 42, 0.08);
 }
 
-/* themeSlim 的运行时演示：隐藏首屏 Hero，并把为 Hero 做的负边距一起撤掉 */
+/* Runtime demo of themeSlim: hide the first-screen hero and drop its negative margins */
 html.demo-slim #hero {
     display: none;
 }
@@ -229,8 +229,8 @@ html.demo-slim .site-header:has(#hero)::after {
     display: none;
 }
 
-/* ===== 移动端：底部弹层（sheet）=====
-   面板由脚本搬到 body，躲开抽屉的 transform，才能贴着视口底部铺开 */
+/* ===== Mobile: bottom sheet =====
+   The script moves the panel to body so the drawer's transform cannot trap it above the viewport bottom */
 @media screen and (max-width: 1023px) {
     .demo-theme-menu {
         display: block;
@@ -263,7 +263,7 @@ html.demo-slim .site-header:has(#hero)::after {
         transform: rotate(-135deg);
     }
 
-    /* 右侧当前主题：小胶囊，带主题色圆点，比裸文字更像“状态” */
+    /* Current theme on the right: a small pill with a colour dot, reads as status */
     .demo-theme-current {
         display: inline-flex;
         align-items: center;
@@ -280,7 +280,7 @@ html.demo-slim .site-header:has(#hero)::after {
     }
 
 
-    /* 页面居中的模态卡片：磨砂玻璃 */
+    /* Centred modal card: frosted glass */
     .demo-theme-panel.is-modal {
         position: fixed;
         inset: 0;
@@ -306,7 +306,7 @@ html.demo-slim .site-header:has(#hero)::after {
         animation: demoModalIn 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
     }
 
-    /* 玻璃上的选中项：一层很淡的暖色渐变，像被点亮 */
+    /* Selected row on the glass: a faint warm gradient, as if lit */
     .demo-theme-panel.is-modal .demo-theme-option.is-current {
         background: linear-gradient(90deg, var(--tint-bg, rgba(217, 119, 6, 0.13)), transparent 82%);
     }
@@ -358,14 +358,14 @@ html.demo-slim .site-header:has(#hero)::after {
         color: #9aa6a3;
     }
 
-    /* Bulma 给 code 加了浅灰底，sheet 里去掉 */
+    /* Bulma gives code a light grey fill; drop it inside the sheet */
     .demo-theme-panel.is-modal code.demo-theme-key {
         padding: 0;
         background: transparent;
         color: #9aa6a3;
     }
 
-    /* 全局 hr 用 --c-line 上色，这里压成中性浅灰 */
+    /* Global hr uses --c-line; here it becomes a neutral light grey */
     .demo-theme-panel.is-modal .demo-theme-divider {
         height: 1px;
         border: 0;
@@ -387,7 +387,7 @@ html.demo-slim .site-header:has(#hero)::after {
         pointer-events: auto;
     }
 
-    /* 弹层打开时锁住页面滚动，别让底下内容跟着跑 */
+    /* Lock page scrolling while the sheet is open */
     body.demo-modal-open {
         overflow: hidden;
     }

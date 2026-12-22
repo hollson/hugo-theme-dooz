@@ -1,55 +1,55 @@
 ---
-# ===== 基础信息（必填）=====
+# ===== Basics (required) =====
 title: "{{ .Name }}"
-slug: "{{ now.Unix }}"                 # URL 标识，生成 /post/<slug>
-description: "一句话记录此刻的心情或场景"
-keywords: ""                           # 搜索关键词，多个用逗号分隔
+slug: "{{ now.Unix }}"                 # URL id, yields /post/<slug>
+description: "A line capturing this moment or scene"
+keywords: ""                           # Search keywords, comma separated
 date: {{ now.Format "2006-01-02T15:04:05Z07:00" }}
-draft: true                          # 📢 设为 false 才会发布
-tags: []                             # 标签，如 ["生活", "随笔"]
-categories: []                       # 一级分类，只填一个，如 ["技术"]（数组形式）
+draft: true                          # set to false to publish
+tags: []                             # e.g. ["Life", "Diary"]
+categories: []                       # exactly one top-level category, e.g. ["Diary"]
 
-# ===== 可选字段（按需取消注释）=====
-hero_image: "/post/zhagana.jpg"      # 配图，放在 static/post/ 下，发布前换成自己的
+# ===== Optional (uncomment as needed) =====
+hero_image: "/post/photo.jpg"        # Keep the file under static/post/ and swap it before publishing
 ---
 
 
-随笔不追求严谨，贵在**真实与感受**。示例文字发布前替换掉即可。
+Diary posts want honesty rather than rigour. Replace the sample text before publishing.
 
-今天是{{ now.Format "2006-01-02" }}，天气不错，想记下此刻的心情。
+Today is {{ now.Format "2006-01-02" }}. Fine weather, and a mood worth keeping.
 
-![扎尕那的晨光](/post/zhagana.jpg)
-
-<br/>
-
-## 🌤️ 一. 此刻
-
-<!-- 用两三句话写下眼前所见、耳中所闻，越具体越动人 -->
-
-窗外的光斜斜地照进来，风里有淡淡的味道。手边的咖啡还温着，一切都刚刚好。
-
-> 生活不是等待风暴过去，而是学会在雨中起舞。
+![Morning light](/post/photo.jpg)
 
 <br/>
 
-## 💭 二. 一点感想
+## 🌤️ 1. The moment
 
-不必有完整的结论，可以是一个念头、一段回忆，或一件小事带来的触动。
+<!-- Two or three sentences on what you see and hear; the more concrete, the better -->
 
-- 今天读到的一句话
-- 路上遇到的一件小事
-- 突然想起的一个人
+Light falls across the room and the air carries a faint scent. The coffee is still warm. Everything is fine as it is.
+
+> Life is not about waiting for the storm to pass, but learning to dance in the rain.
 
 <br/>
 
-## 📷 三. 记录
+## 💭 2. A thought
 
-如果愿意，放几张照片，让记忆有迹可循。图片放在 `static/post/` 下，正文用 `/post/文件名` 引用：
+No conclusion needed: a thought, a memory, or something small that moved you.
 
-![洛克之路的起点](/post/luokezhilu.jpg)
+- A line read today
+- A small thing seen on the way
+- Someone who came to mind
 
-*配图说明写在图片下方，用斜体，简短即可。*
+<br/>
+
+## 📷 3. Records
+
+A few photos, if you like, so the memory has something to hold on to. Keep them under `static/post/` and reference `/post/<file>`:
+
+![On the road](/post/photo-2.jpg)
+
+*Captions go below the image, italic and short.*
 
 ---
 
-*记下当下，留给以后的自己。*
+*Written now, kept for later.*

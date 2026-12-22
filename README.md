@@ -87,7 +87,7 @@ Open `http://localhost:1313`: the site is yours, and only the configuration is l
 
 ### Configure the site
 
-All configuration lives in `config.toml` at the site root, and every option is commented in the example site. No need to read it all; the items below are enough to get going.
+All configuration lives in `config.toml` at the site root, and every option is commented in the example site.
 
 ```toml
 # site basics

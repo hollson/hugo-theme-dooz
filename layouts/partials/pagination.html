@@ -8,15 +8,6 @@
             {{ if $paginator.HasNext }}
             <a class="pagination-next" href="{{ $paginator.Next.URL }}">{{i18n "nextPage"}}</a>
             {{ end }}
-            <!-- <ul class="pagination-list">
-                {{ range $paginator.Pagers }}
-                <li class="pagination__item">
-                    <a class="pagination-link{{ if eq . $paginator }} is-current{{ end }}"
-                        aria-label='{{ i18n "gotoPage" .PageNumber }}' href="{{ .URL }}">{{ .PageNumber }}
-                    </a>
-                </li>
-                {{ end }}
-            </ul> -->
         </nav>
     </div>
 </div>

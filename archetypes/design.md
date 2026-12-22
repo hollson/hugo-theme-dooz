@@ -1,79 +1,79 @@
 ---
-# ===== 基础信息（必填）=====
+# ===== Basics (required) =====
 title: "{{ .Name }}"
-slug: "{{ now.Unix }}"                 # URL 标识，生成 /post/<slug>
-description: "一句话说清设计目标与核心结论"
-keywords: ""                           # 搜索关键词，多个用逗号分隔
+slug: "{{ now.Unix }}"                 # URL id, yields /post/<slug>
+description: "The design goal and its core conclusion in one line"
+keywords: ""                           # Search keywords, comma separated
 date: {{ now.Format "2006-01-02T15:04:05Z07:00" }}
-draft: true                          # 📢 设为 false 才会发布
-tags: []                             # 标签，如 ["架构", "设计"]
-categories: []                       # 一级分类，只填一个，如 ["技术"]（数组形式）
+draft: true                          # set to false to publish
+tags: []                             # e.g. ["Architecture", "Design"]
+categories: []                       # exactly one top-level category, e.g. ["Tech"]
 
-# ===== 可选字段（按需取消注释）=====
+# ===== Optional (uncomment as needed) =====
 # hero_image: "/post/cover.jpg"
-# libraries: ["mermaid"]             # 架构图 / 流程图
+# libraries: ["mermaid"]             # Architecture and flow diagrams
 ---
 
 
-一篇好设计文档回答三件事：**为什么做、做什么、放弃了什么**。示例文字发布前替换掉即可。
+A good design doc answers three things: why, what, and what was given up. Replace the sample text before publishing.
 
 <br/>
 
-## 🎯 一. 背景
+## 🎯 1. Context
 
-<!-- 要解决的问题、约束条件、现状 -->
+<!-- The problem, the constraints, the current state -->
 
-当前面临 **XXX** 问题：现有方案在 `场景 A` 下出现了 `具体痛点`，影响到了 `业务或体验指标`。
+We face **XXX**: under `scenario A` the current approach shows `a concrete pain point`, hurting `a business or UX metric`.
 
-- **现状**：一句话描述现在怎么做
-- **痛点**：一句话说清哪里不够好
-- **目标**：一句话给出期望结果
+- **Today**: one line on how it works
+- **Pain**: one line on what falls short
+- **Goal**: one line on the expected outcome
 
-> 用一句话点明"为什么要做这件事"，让评审者立刻进入上下文。
+> One line on why this matters, so reviewers land in the context at once.
 
 <br/>
 
-## 🏗️ 二. 方案
+## 🏗️ 2. Approach
 
-用一段话讲清整体思路，再分点展开：
+Summarise the idea in a paragraph, then break it down:
 
-1. **核心思路**：一句话概括方案本质
-2. **模块划分**：说明各模块职责与交互关系
-3. **关键流程**：用图胜过千言万语
+1. **Core idea**: the essence in one line
+2. **Modules**: responsibilities and interactions
+3. **Flow**: a diagram beats prose
 
 ```mermaid
 flowchart LR
-    A[输入] --> B[处理模块] --> C[输出]
-    B --> D[(存储)]
+    A[Input] --> B[Process] --> C[Output]
+    B --> D[(Storage)]
 ```
 
 <br/>
 
-## ⚖️ 三. 关键取舍
+## ⚖️ 3. Trade-offs
 
-没有银弹，写清楚每个选择的代价：
+There is no silver bullet; name the cost of each choice:
 
-| 选项 | 优势 | 代价 | 结论 |
+| Option | Pros | Cost | Verdict |
 | --- | --- | --- | --- |
-| 方案 A | 实现简单、易维护 | 扩展性一般 | ✅ 推荐 |
-| 方案 B | 灵活可扩展 | 复杂度高、成本高 | 暂缓 |
-| 方案 C | 性能最优 | 学习成本高 | 备选 |
+| A | Simple, maintainable | Limited scalability | ✅ Chosen |
+| B | Flexible, extensible | Complex and costly | Deferred |
+| C | Best performance | Steep learning curve | Fallback |
 
-> **结论**：综合当前规模与团队情况，选择 **方案 A**。
+> **Verdict**: at the current scale and team size, go with **A**.
 
 <br/>
 
-## 🚀 四. 落地与验证
+## 🚀 4. Delivery and validation
 
-- **实施步骤**：1. 改造 A；2. 迁移 B；3. 灰度验证。
-- **验证指标**：用数据或现象说明怎么判断方案成功（如响应时间下降 30%）。
-- **回滚预案**：出问题时如何退回旧方案。
+- **Steps**: 1. rework A; 2. migrate B; 3. canary checks.
+- **Signals**: data or observations that prove success (e.g. latency down 30%).
+- **Rollback**: how to return to the old design.
 
 ```bash
-# 验证命令示例
-hugo build --gc --minify && echo '构建通过'
+# validation example
+hugo build --gc --minify && echo 'build ok'
 ```
 
 ---
 
-*设计是权衡的艺术，记录选择，也记录放弃的理由。*
+*Design is the art of trade-offs: record what you chose, and why you let the rest go.*

@@ -1,4 +1,4 @@
-{{- /* 站点统计：国内百度统计 + 国外 Google Analytics 4 / Microsoft Clarity。账号留空则不加载。 */ -}}
+{{- /* Analytics: Baidu Tongji, GA4 or Clarity; an empty id loads nothing. */ -}}
 {{- with site.Params.analytics -}}
 {{- $baidu := .baidu_site_id | default "" | strings.TrimSpace -}}
 {{- $ga := .google_measurement_id | default "" | strings.TrimSpace -}}

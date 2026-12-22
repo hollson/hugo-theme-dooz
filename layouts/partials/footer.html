@@ -1,6 +1,6 @@
 {{- $tagline := .Site.Params.footerTagline | default (i18n "footerTagline") -}}
 
-{{- /* 页脚社交入口：必须显式配置 footerSocial；未配置则显示占位 */ -}}
+{{- /* Footer social links: a placeholder shows until footerSocial is set */ -}}
 {{- $social := slice -}}
 {{- with .Site.Params.footerSocial -}}
 {{- $social = . -}}
@@ -8,12 +8,12 @@
 {{- $social = slice (dict "name" "social1" "url" "#") (dict "name" "social2" "url" "#") (dict "name" "social3" "url" "#") -}}
 {{- end -}}
 
-{{- /* 页脚链接分组：可用 footerGroups 覆盖；每个分组包含 title 和 items */ -}}
+{{- /* Footer groups: override with footerGroups, each has title and items */ -}}
 {{- $groups := slice -}}
 {{- with .Site.Params.footerGroups -}}
 {{- $groups = . -}}
 {{- else -}}
-{{- /* 未配置 footerGroups 时显示无关的演示文字，提示用户自行配置 */ -}}
+{{- /* Without footerGroups, demo text prompts configuration */ -}}
 {{- $groups = slice
     (dict "title" (i18n "footerGroupDemo1") "items" (slice
         (dict "name" "link1" "url" "#")
@@ -83,5 +83,4 @@
     </div>
 </footer>
 
-<!-- 回到顶部（火箭） -->
 <a id="rocket" href="#top" aria-label="{{ i18n "footerTop" }}" title="{{ i18n "footerTop" }}"><i></i></a>

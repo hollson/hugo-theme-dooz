@@ -1,13 +1,13 @@
 /*
- * Dooz 主题前端行为：
- * 1. 基础交互（评论位置、外链、微信弹窗、目录联动、导航、打赏）
- * 2. 代码块工具栏（复制 / 展开）
- * 3. 回到顶部火箭
+ * Dooz front-end behaviour:
+ * 1. Base interactions (comments, external links, WeChat modal, TOC sync, nav, tipping)
+ * 2. Code-block toolbar (copy / expand)
+ * 3. Back-to-top rocket
  */
 (function () {
     'use strict';
 
-// 零依赖实现：外链新窗口打开、微信弹窗开关
+// No dependencies: external links in a new tab, WeChat modal toggle
 document.addEventListener('DOMContentLoaded', () => {
     const comments = document.getElementById('comments');
     const contentColumns = document.querySelector('.content-columns');
@@ -31,13 +31,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 正文外链加 target=_blank 与 rel=noopener
+    // Add target=_blank and rel=noopener to external links in the body
     document.querySelectorAll('.content a[href^="http"]').forEach(a => {
         a.setAttribute('target', '_blank');
         a.setAttribute('rel', 'noopener');
     });
 
-    // 打开微信弹窗
+    // Open the WeChat modal
     document.querySelectorAll('.modal-wechat').forEach(el => {
         el.addEventListener('click', () => {
             const targetId = el.dataset.target;
@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 点击遮罩或关闭按钮关闭弹窗
+    // Scrim or close button closes the modal
     document.querySelectorAll('.modal-background, .modal-close').forEach(el => {
         el.addEventListener('click', () => {
             const modal = el.closest('.modal');
@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Esc 关闭弹窗
+    // Esc closes the modal
     document.addEventListener('keydown', event => {
         if (event.key !== 'Escape') return;
         document.querySelectorAll('.modal.is-active').forEach(modal => {
@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// 文章目录滚动联动：正文滚动时高亮当前章节
+// TOC sync: highlight the section in view while scrolling
 document.addEventListener('DOMContentLoaded', () => {
     const toc = document.querySelector('.toc-tree');
     if (!toc) return;
@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // 滚到页面底部时，高亮最后一个章节
+        // At the bottom of the page, highlight the last section
         if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
             current = headings[headings.length - 1];
         }
@@ -172,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// 打赏弹窗：零依赖实现
+// Tipping modal, no dependencies
 document.addEventListener('DOMContentLoaded', () => {
     const dshangBg = document.querySelector('.zs-modal-bg');
     const dshangBox = document.querySelector('.zs-modal-box');
@@ -225,8 +225,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-    /* ===== 代码块工具栏：语言、复制、展开 ===== */
-/* 代码块工具栏：语言、复制、展开 */
+    /* ===== Code-block toolbar: language, copy, expand ===== */
+/* Code-block toolbar: language, copy, expand */
 (function () {
     'use strict';
 
@@ -322,8 +322,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 })();
 
-    /* ===== 回到顶部：火箭按钮 ===== */
-/* 回到顶部：火箭按钮，滚动后淡入，点击点火上飞并平滑回到顶部 */
+    /* ===== Back to top: rocket button ===== */
+/* Back to top: the rocket fades in after scrolling, ignites and flies up on click */
 (function () {
     'use strict';
 
@@ -364,7 +364,7 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 })();
 
-/* ===== 推荐阅读：30 分钟时间桶轮换 ===== */
+/* ===== Further reading: 30-minute time buckets ===== */
 (function () {
     'use strict';
 
@@ -473,7 +473,7 @@ document.addEventListener('DOMContentLoaded', () => {
         init();
     }
 
-    // 文章列表摘要：超过两行时，按实际字符宽度截断，并在省略号后留出约 1 个汉字空白
+    // List summary: past two lines, truncate by measured width and reserve about one character after the ellipsis
     var summarySource = new WeakMap();
 
     function measureSummaryText(container, text) {
@@ -539,7 +539,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // 2em = 省略号约 1em + 其后预留的 1em 空白
+            // 2em = about 1em for the ellipsis plus 1em reserved after it
             var limitRight = clone.getBoundingClientRect().left + width - fontSize * 2;
             var chars = Array.from(fullText);
             var low = 0;
