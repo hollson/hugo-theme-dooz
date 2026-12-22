@@ -2798,19 +2798,57 @@ body.has-background-light {
 
 
 
+/* 正文标题字号阶梯（统一 rem，避免与 Bulma 的 em 默认值混用后层级倒置）
+   26px > 24 > 19 > 16 > 14.4 > 13.6，相邻差 5/3/1.6px，h4 起靠字重与竖线区分 */
 .content h2 {
-    margin: 2.2rem 0 0.7rem;
+    margin: 2.2rem 0 0.8rem;
     padding-bottom: 0;
     border-bottom: 0;
-    font-size: 1.4rem;
-    line-height: 1.55;
+    font-size: 1.25rem;
+    line-height: 1.4;
     font-weight: 600;
 }
 
 .content h3 {
-    margin-top: 1.6rem;
-    font-size: 1.15rem;
+    margin: 1.8rem 0 0.5rem;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.content h4 {
+    margin: 1.5rem 0 0.4rem;
+    font-size: 0.9375rem;
     line-height: 1.6;
+    font-weight: 600;
+}
+
+.content h5 {
+    margin: 1.2rem 0 0.3rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    font-weight: 600;
+}
+
+.content h6 {
+    margin: 1.1rem 0 0.3rem;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    font-weight: 600;
+    color: var(--c-ink-soft);
+}
+
+/* 正文 1 级标题：render-heading.html 把 # 输出为 h2.h1，
+   这里沿用原 h1（Bulma .content h1：2em / 1.125 / 上下 1em / .5em）的规格，保证视觉不变 */
+.content h2.h1 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    font-weight: 600;
+    margin: 1.8rem 0 0.6rem;
+}
+
+.content h2.h1:first-child {
+    margin-top: 0;
 }
 
 /* 首页欢迎区：压缩标题与列表之间的默认标题 / 分割线留白 */

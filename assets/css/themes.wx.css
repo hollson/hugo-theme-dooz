@@ -22,10 +22,11 @@
 
 /* ---------- 标题 ---------- */
 
-.md-body[data-md-theme] h1 {
+.md-body[data-md-theme] h1,
+.md-body[data-md-theme] h2.h1 {
     margin: 26px 0 20px;
     padding: 0 0 12px;
-    font-size: 21px;
+    font-size: 24px;
     font-weight: 700;
     line-height: 1.5;
     color: var(--md-heading);
@@ -39,7 +40,7 @@
 .md-body[data-md-theme] h2 {
     margin: 30px 0 16px;
     padding: 0 0 9px;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 700;
     line-height: 1.5;
     color: var(--md-heading);
@@ -53,13 +54,13 @@
 .md-body[data-md-theme] h3 {
     margin: 22px 0 10px;
     padding-left: 10px;
-    font-size: 16px;
     font-weight: 700;
     line-height: 1.5;
     color: var(--md-heading);
     text-align: left;
     letter-spacing: .3px;
     border-left: 3px solid var(--md-accent);
+    font-size: 17px;
 }
 
 .md-body[data-md-theme] h4 {
@@ -504,12 +505,12 @@
  * ============================================================ */
 
 /* pill：Meetup 活力橙 / Meetup 极光紫 / 节日喜庆红 */
-.md-body[data-md-theme="meetup-vibrant"] h1,
-.md-body[data-md-theme="meetup-aurora"] h1,
-.md-body[data-md-theme="daily-festive-red"] h1 {
+.md-body[data-md-theme="meetup-vibrant"] :is(h1, h2.h1),
+.md-body[data-md-theme="meetup-aurora"] :is(h1, h2.h1),
+.md-body[data-md-theme="daily-festive-red"] :is(h1, h2.h1) {
     margin: 20px 0 22px;
     padding: 14px 18px;
-    font-size: 20px;
+    font-size: 22px;
     color: #ffffff;
     text-align: center;
     background-color: var(--md-accent);
@@ -529,7 +530,7 @@
     max-width: 100%;
     margin: 30px auto 16px;
     padding: 6px 22px;
-    font-size: 16.5px;
+    font-size: 18px;
     color: #ffffff;
     text-align: center;
     background-color: var(--md-accent);
