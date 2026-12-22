@@ -1,1 +1,20 @@
-<img src="{{ .Destination | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- /* 正文图片：补 loading/decoding，能从资源里取到尺寸时再补 width/height，减少加载前的布局位移。
+       尺寸只取真实存在的资源（page bundle 或 assets），取不到就只输出 loading/decoding。 */ -}}
+{{- $dest := .Destination -}}
+{{- $w := 0 -}}
+{{- $h := 0 -}}
+{{- with .Page.Resources.GetMatch $dest -}}
+    {{- if eq .ResourceType "image" -}}
+        {{- $w = .Width -}}
+        {{- $h = .Height -}}
+    {{- end -}}
+{{- end -}}
+{{- if eq $w 0 -}}
+    {{- with resources.Get (strings.TrimPrefix "/" $dest) -}}
+        {{- if eq .ResourceType "image" -}}
+            {{- $w = .Width -}}
+            {{- $h = .Height -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $w }} width="{{ $w }}" height="{{ $h }}"{{ end }} loading="lazy" decoding="async">

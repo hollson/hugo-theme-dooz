@@ -1,0 +1,23 @@
+{{- /* 多个 asset 按给定顺序拼成一个指纹化产物。
+       入参：paths（相对 assets/ 的路径切片，顺序即层叠顺序）、target（产物路径）。
+       站点在 assets/ 下放同名文件即可覆盖主题同名资源，与单文件模式行为一致。 */ -}}
+{{- $paths := .paths -}}
+{{- $target := .target -}}
+{{- if not $target -}}
+    {{- errorf "asset-bundle: target 不能为空" -}}
+{{- end -}}
+{{- $parts := slice -}}
+{{- range $paths -}}
+    {{- $r := resources.Get . -}}
+    {{- if not $r -}}
+        {{- errorf "Asset not found: %s" . -}}
+    {{- else -}}
+        {{- $parts = $parts | append $r -}}
+    {{- end -}}
+{{- end -}}
+{{- $bundle := resources.Concat $target $parts -}}
+{{- if eq hugo.Environment "production" -}}
+    {{- $bundle = $bundle | resources.Minify -}}
+{{- end -}}
+{{- $bundle = $bundle | resources.Fingerprint -}}
+{{- return dict "url" $bundle.RelPermalink "integrity" $bundle.Data.Integrity -}}

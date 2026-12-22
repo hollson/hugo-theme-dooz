@@ -79,7 +79,8 @@ enableEmoji = true                         # Enable :emoji: shorthand
   # 2.4 Theme announcement (broadcast from the theme author, not your own notice)
   # ------------------------------------------------------------
   themeAnnouncement = true                # On by default; checked at most once per day, non-blocking
-  themeAnnouncementURL = "https://cdn.jsdelivr.net/gh/hollson/hugo-theme-dooz@master/announcement.json"
+  # Data comes from the theme's bundled assets/announcement.json (shipped with each release).
+  # Set themeAnnouncementURL only to redirect it to a remote JSON for one-off broadcasts.
 
   # ------------------------------------------------------------
   # 2.5 Home hero and copy

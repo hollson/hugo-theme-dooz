@@ -43,45 +43,53 @@
             --logo-font-weight: {{ $logoWeight }};
         }
     </style>
-    {{ $bulma := partial "asset" (dict "path" "css/bulma.min.css") }}
-    <link rel="stylesheet" href="{{ $bulma.url }}" integrity="{{ $bulma.integrity }}" />
+    {{- /* 单产物：11 个样式表按层叠顺序拼成一个 bundle，顺序不可调整。
+           themes.wx.css 原本按页条件加载，合并后全站统一带上（gzip 约 4.4 KB）。 */ -}}
+    {{ $cssPaths := slice
+        "css/bulma.min.css"
+        "css/dooz.css"
+        "css/tokens.css"
+        "css/base.css"
+        "css/layout.css"
+        "css/components.css"
+        "css/presets.css"
+        "css/color-themes.css"
+        "css/themes.wx.css"
+        "css/theme-switcher.css"
+        "css/dooz.override.css"
+    }}
+    {{ $cssBundle := partial "asset-bundle" (dict "paths" $cssPaths "target" "css/bundle.css") }}
+    <link rel="stylesheet" href="{{ $cssBundle.url }}" integrity="{{ $cssBundle.integrity }}" />
 
-    {{ $doozCSS := partial "asset" (dict "path" "css/dooz.css") }}
-    <link rel="stylesheet" href="{{ $doozCSS.url }}" integrity="{{ $doozCSS.integrity }}" />
-    {{ $themeCSS := partial "asset" (dict "path" "css/theme.css") }}
-    <link rel="stylesheet" href="{{ $themeCSS.url }}" integrity="{{ $themeCSS.integrity }}" />
-    {{ $presetsCSS := partial "asset" (dict "path" "css/presets.css") }}
-    <link rel="stylesheet" href="{{ $presetsCSS.url }}" integrity="{{ $presetsCSS.integrity }}" />
-    {{ $presetCSS := partial "asset" (dict "path" "css/color-themes.css") }}
-    <link rel="stylesheet" href="{{ $presetCSS.url }}" integrity="{{ $presetCSS.integrity }}" />
-    {{- if or .Params.mdTheme .Site.Params.markdownTheme .IsPage }}
-    {{ $mdThemesCSS := partial "asset" (dict "path" "css/themes.wx.css") }}
-    <link rel="stylesheet" href="{{ $mdThemesCSS.url }}" integrity="{{ $mdThemesCSS.integrity }}" />
-    {{- end }}
-    {{ $switcherCSS := partial "asset" (dict "path" "css/theme-switcher.css") }}
-    <link rel="stylesheet" href="{{ $switcherCSS.url }}" integrity="{{ $switcherCSS.integrity }}" />
-    {{ $overrideCSS := partial "asset" (dict "path" "css/dooz.override.css") }}
-    <link rel="stylesheet" href="{{ $overrideCSS.url }}" integrity="{{ $overrideCSS.integrity }}" />
+    {{- /* 首屏配色：必须在样式表之后同步执行，否则深色配色会先闪一下浅色。
+           这段逻辑与 theme-switcher.js 开头一致，此处内联以避免一次阻塞式请求。 */ -}}
+    <script>
+        (function () {
+            var root = document.documentElement;
+            try {
+                var theme = localStorage.getItem('dooz-demo-theme');
+                if (theme) root.setAttribute('data-color-theme', theme);
+                if (localStorage.getItem('dooz-demo-slim') === '1') root.classList.add('demo-slim');
+            } catch (e) { }
+        })();
+    </script>
 
-    {{ $switcherJS := partial "asset" (dict "path" "js/theme-switcher.js") }}
-    <script src="{{ $switcherJS.url }}" integrity="{{ $switcherJS.integrity }}"></script>
-    {{ $navJS := partial "asset" (dict "path" "js/nav.js") }}
-    <script defer src="{{ $navJS.url }}" integrity="{{ $navJS.integrity }}"></script>
-    {{ $searchJS := partial "asset" (dict "path" "js/search.js") }}
-    <script defer src="{{ $searchJS.url }}" integrity="{{ $searchJS.integrity }}"></script>
+    {{- /* 单产物：6 个脚本按执行顺序拼成一个 bundle，defer 执行顺序与内部顺序一致。 */ -}}
+    {{ $jsPaths := slice
+        "js/theme-switcher.js"
+        "js/nav.js"
+        "js/search.js"
+        "js/dooz.js"
+        "js/theme-announcement.js"
+        "js/ocean-life.js"
+    }}
+    {{ $jsBundle := partial "asset-bundle" (dict "paths" $jsPaths "target" "js/bundle.js") }}
+    <script defer src="{{ $jsBundle.url }}" integrity="{{ $jsBundle.integrity }}"></script>
 
     <!--Head Extend-->
     {{ block "headex" . }}{{ end }}
 
-    <!-- 远程 Open Sans 已停用，改用系统字体栈（theme.css） -->
-    {{ $doozJS := partial "asset" (dict "path" "js/dooz.js") }}
-    <script defer src="{{ $doozJS.url }}" integrity="{{ $doozJS.integrity }}"></script>
-    {{ if or (not (isset .Site.Params "themeannouncement")) .Site.Params.themeAnnouncement }}
-    {{ $themeAnnouncementJS := partial "asset" (dict "path" "js/theme-announcement.js") }}
-    <script defer src="{{ $themeAnnouncementJS.url }}" integrity="{{ $themeAnnouncementJS.integrity }}"></script>
-    {{ end }}
-    {{ $oceanLifeJS := partial "asset" (dict "path" "js/ocean-life.js") }}
-    <script defer src="{{ $oceanLifeJS.url }}" integrity="{{ $oceanLifeJS.integrity }}"></script>
+    <!-- 远程 Open Sans 已停用，改用系统字体栈（base.css） -->
     {{ partial "console-banner" . }}
     {{ partial "analytics" . }}
 </head>

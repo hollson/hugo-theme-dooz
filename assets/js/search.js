@@ -14,6 +14,7 @@
     var failed = false;
     var loading = false;
     var pendingQuery = '';
+    var activeIndex = -1;
 
     function esc(str) {
         return String(str).replace(/[&<>"']/g, function (c) {
@@ -87,11 +88,13 @@
     }
 
     function close() {
+        activeIndex = -1;
         box.classList.remove('is-open');
         box.innerHTML = '';
     }
 
     function render(q) {
+        activeIndex = -1;
         if (failed) {
             box.innerHTML = '<div class="search-empty">' + esc(indexError) + '</div>';
             box.classList.add('is-open');
@@ -205,11 +208,53 @@
             }
         }, 180);
     });
+    /* 当前键盘选中的结果序号，-1 表示没有选中 */
+    function listItems() {
+        return box.querySelectorAll('.search-item');
+    }
+
+    function setActive(items) {
+        for (var i = 0; i < items.length; i++) {
+            items[i].classList.toggle('is-active', i === activeIndex);
+        }
+        if (items[activeIndex]) items[activeIndex].scrollIntoView({ block: 'nearest' });
+    }
+
     input.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') { close(); input.blur(); }
+        /* 中文/日文输入法正在组词时，回车是上屏候选、方向键是选词：
+           一律让给输入法，不参与搜索交互 */
+        if (e.isComposing || e.keyCode === 229) return;
+        if (e.key === 'Escape') { close(); input.blur(); return; }
+        var items = listItems();
+        if (!items.length) return;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            var step = e.key === 'ArrowDown' ? 1 : -1;
+            activeIndex = activeIndex < 0
+                ? (step > 0 ? 0 : items.length - 1)
+                : (activeIndex + step + items.length) % items.length;
+            setActive(items);
+            return;
+        }
         if (e.key === 'Enter') {
-            var first = box.querySelector('.search-item');
-            if (first) window.location.href = first.getAttribute('href');
+            e.preventDefault();
+            /* 选中了就跳选中的那项，没动过键盘才退回第一条 */
+            var target = items[activeIndex >= 0 ? activeIndex : 0];
+            if (target) window.location.href = target.getAttribute('href');
+        }
+    });
+
+    /* 鼠标移到某项上时同步键盘选中位置，避免两套高亮各指一处 */
+    box.addEventListener('mouseover', function (e) {
+        var item = e.target.closest ? e.target.closest('.search-item') : null;
+        if (!item) return;
+        var items = listItems();
+        for (var i = 0; i < items.length; i++) {
+            if (items[i] === item) {
+                activeIndex = i;
+                setActive(items);
+                break;
+            }
         }
     });
 

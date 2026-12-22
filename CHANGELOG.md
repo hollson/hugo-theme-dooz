@@ -8,13 +8,20 @@ All notable changes to Dooz are documented here. The format follows
 
 ### Added
 
+- **Spacing scale**: `--space-1`…`--space-8` (4px base) in `tokens.css`. New components can use it; existing hard-coded values are untouched.
+- **Image dimensions**: the `render-image` hook now emits `width`/`height` when the image resolves as a resource, further reducing layout shift. Images under `static/` are unaffected.
 - **Category index page**: `/categories/` now renders a card grid of categories with post counts instead of redirecting home. Order follows `categoriesOrder`; the page reuses the standard list skeleton, sidebar included.
 - **Microsoft Clarity**: `params.analytics.clarity_project_id` loads Clarity alongside Baidu Tongji and GA4, sharing the same switch and local-preview skip.
 - **`noCategories`** i18n key for the empty state.
 
 ### Changed
 
+- **CSS split by responsibility**: `theme.css` (5171 lines) is now `tokens.css` / `base.css` / `layout.css` / `components.css`. Rules moved verbatim — same selectors, same values, same precedence. Verified two ways: the four files contain exactly the same 740 rule blocks as the original, and the development bundle (unminified) is byte-for-byte identical to a plain concatenation of the eleven sources in order.
+- **Bundled assets**: the stylesheets (11 files) and 6 scripts are now concatenated into one fingerprinted CSS and one fingerprinted JS (`resources.Concat`). `<head>` drops from 8 `<link>` to 1 and from 6 `<script>` to 1. Production gzip: CSS 86.6 KB → 62.8 KB, JS 19.1 KB → 8.9 KB.
+  - `themes.wx.css` was previously page-conditional; it now ships in the bundle for every page (about 4.4 KB gzip on list pages) in exchange for a single request. Every selector in that file is scoped under `.md-body[data-md-theme]`, so pages without a rendered body are unaffected.
+  - The first-paint colour logic of `theme-switcher.js` is inlined in `<head>` so the dark preset no longer flashes; the remaining scripts still run deferred, in their original order. `resources.Concat` inserts a `;` at each script boundary to guard against ASI hazards.
 - **Taxonomy page titles** resolve through i18n (`categories`, `tags`, `archives`), so Chinese sites no longer show English plural names in `<title>` and `og:title`.
+- **Announcement no longer defaults to jsDelivr**: announcement data now comes from the theme's bundled `assets/announcement.json` and ships with each release. `themeAnnouncementURL` remains as an opt-in override for one-off remote broadcasts. Sites relying on the old default keep working, but announcement updates now follow theme releases. The JSON is served fingerprinted, so editing it also changes its URL; a visitor whose browser already ran today's check may still see the previously cached copy until the next one.
 
 ## [0.3.0] - 2026-12-20
 

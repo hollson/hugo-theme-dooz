@@ -2,7 +2,7 @@
    约定：页面唯一的 h1 来自 front matter 的 title，正文不写 1 级标题。
    1 级标题（Markdown 的 #）在这里做三件事：
    - 语义上降为二级，避免一页出现多个 h1（SEO / 文档大纲）
-   - 视觉上由 theme.css 的 .content h2.h1 沿用原 h1 规格，兼容旧文，观感不变
+   - 视觉上由 base.css 的 .content h2.h1 沿用原 h1 规格，兼容旧文，观感不变
    - 编译时用 warnf 提示，每页只报一次，只告警不中断构建
    2 级及以下原样输出，属性（如 data-icon）与锚点 id 保持默认行为不变。
    注意：goldmark 开启 attribute 后 .Attributes 里已含 id，遍历时要跳过，避免输出重复 id */ -}}

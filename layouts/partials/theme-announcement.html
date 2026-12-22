@@ -2,8 +2,15 @@
 {{- if isset .Site.Params "themeannouncement" -}}
   {{- $enabled = .Site.Params.themeAnnouncement -}}
 {{- end -}}
-{{- $url := .Site.Params.themeAnnouncementURL | default "https://cdn.jsdelivr.net/gh/hollson/hugo-theme-dooz@master/announcement.json" -}}
-{{- if and $enabled .IsHome -}}
+{{- /* 公告数据默认取主题内置的 assets/announcement.json，随主题版本分发，不再默认请求 jsDelivr。
+       站点填 themeAnnouncementURL 可临时改走远程（如故障通知），无需发版。 */ -}}
+{{- $url := .Site.Params.themeAnnouncementURL -}}
+{{- if not $url -}}
+  {{- with resources.Get "announcement.json" -}}
+    {{- $url = (. | resources.Fingerprint).RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+{{- if and $enabled $url .IsHome -}}
 <div id="theme-announcement" class="theme-announcement-bar" role="note" data-announcement-url="{{ $url }}" hidden>
     <div class="container theme-announcement-inner">
         <div class="site-announcement-message theme-announcement-message"></div>
