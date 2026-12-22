@@ -10,20 +10,24 @@
 {{- with .Params.images }}{{ $image = index . 0 | absURL }}{{ end -}}
 {{- if and (not $image) .Params.hero_image }}{{ $image = .Params.hero_image | absURL }}{{ end -}}
 {{- if not $image }}{{ with .Site.Params.avatar }}{{ $image = . | absURL }}{{ end }}{{ end -}}
+{{- /* One Person entity shared by every page through @id; brand data stays site-side. */ -}}
+{{- $root := strings.TrimSuffix "/" .Site.BaseURL -}}
+{{- $personID := printf "%s/#person" $root -}}
+{{- $person := dict "@type" "Person" "@id" $personID "name" $author "url" ($root | default .Site.Params.github) -}}
+{{- with .Site.Params.alternateName }}{{ $person = merge $person (dict "alternateName" .) }}{{ end -}}
+{{- with $sameAs }}{{ $person = merge $person (dict "sameAs" .) }}{{ end -}}
 {{- if .IsHome -}}
 {{- $site := dict
-    "@context" "https://schema.org"
     "@type" "WebSite"
+    "@id" (printf "%s/#website" $root)
     "name" .Site.Title
     "url" $siteURL
     "description" .Site.Params.description
     "inLanguage" .Site.Language.Locale
-    "publisher" (dict "@type" "Person" "name" $author "url" (.Site.Params.github | default $siteURL)) -}}
-{{- /* Brand aliases and profiles stay site-side: alternateName from params, sameAs from social links. */ -}}
+    "publisher" (dict "@id" $personID) -}}
 {{- with .Site.Params.alternateName }}{{ $site = merge $site (dict "alternateName" .) }}{{ end -}}
-{{- with $sameAs }}{{ $site = merge $site (dict "sameAs" .) }}{{ end -}}
 <script type="application/ld+json">
-{{- $site | jsonify | safeJS }}
+{{- dict "@context" "https://schema.org" "@graph" (slice $person $site) | jsonify | safeJS }}
 </script>
 {{- else if .IsPage -}}
 <script type="application/ld+json">
@@ -36,8 +40,8 @@
     "datePublished" (.Date.Format "2006-01-02T15:04:05-07:00")
     "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")
     "inLanguage" .Site.Language.Locale
-    "author" (dict "@type" "Person" "name" $author "url" (.Site.Params.github | default $siteURL))
-    "publisher" (dict "@type" "Person" "name" $author)
+    "author" (dict "@id" $personID "name" $author)
+    "publisher" (dict "@id" $personID)
     "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
     "image" ($image | default "")
     "keywords" (delimit (.Params.tags | default slice) ", ")
