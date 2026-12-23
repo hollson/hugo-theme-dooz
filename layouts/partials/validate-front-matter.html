@@ -14,3 +14,21 @@
     {{- if $strict }}{{ errorf "%s" $msg }}{{ else }}{{ warnf "%s" $msg }}{{ end -}}
   {{- end -}}
 {{- end -}}
+{{- /* Category vs directory: categories[0] must equal the first directory under content/post */ -}}
+{{- $rootSeg := site.Params.categoriesRoot | default "post" -}}
+{{- with .File -}}
+  {{- $segs := split (replace .Path "\\" "/") "/" -}}
+  {{- if and (gt (len $segs) 2) (eq (index $segs 0) $rootSeg) -}}
+    {{- $dirCat := index $segs 1 -}}
+    {{- with $.Params.categories -}}
+      {{- if reflect.IsSlice . -}}
+        {{- if gt (len .) 0 -}}
+          {{- $cat := index . 0 -}}
+          {{- if ne $cat $dirCat -}}
+            {{- warnf "[dooz] %s: categories = %q, but the top-level directory is %q; they must match (categories follows the top-level directory, sub-directories stay out of it)" $.Path $cat $dirCat -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
