@@ -1,12 +1,31 @@
-{{- /* Further reading: exact series match when series exists, otherwise the tag intersection */ -}}
+{{- /* Further reading: exact series match when series exists, otherwise the tag intersection.
+   Series with `listOrder: "asc"` are read in order, so show a window around the current post
+   instead of the first N entries; everything else keeps newest first. */ -}}
 {{- $current := . -}}
 {{- $num_to_show := .Site.Params.related_content_limit | default 10 -}}
 {{- $related := partial "related-pages" $current -}}
-{{- with $related -}}
+{{- $items := first $num_to_show $related -}}
+{{- $asc := false -}}
+{{- with .Params.series -}}
+    {{- with $current.CurrentSection -}}
+        {{- with .Params.listOrder -}}{{- if eq (lower (printf "%v" .)) "asc" -}}{{- $asc = true -}}{{- end -}}{{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- if and $asc (gt (len $related) $num_to_show) -}}
+    {{- /* Index the current post would take in the ordered series: the count of earlier entries */ -}}
+    {{- $idx := 0 -}}
+    {{- range $related -}}{{- if lt .Date.Unix $current.Date.Unix -}}{{- $idx = add $idx 1 -}}{{- end -}}{{- end -}}
+    {{- $start := sub $idx (div $num_to_show 2) -}}
+    {{- $total := len $related -}}
+    {{- if lt $start 0 -}}{{- $start = 0 -}}{{- end -}}
+    {{- if gt (add $start $num_to_show) $total -}}{{- $start = sub $total $num_to_show -}}{{- end -}}
+    {{- $items = after $start $related | first $num_to_show -}}
+{{- end -}}
+{{- with $items -}}
 <div class="card widget-related">
   <div class="card-content">
     <h2 class="title is-6">{{ i18n "related" }}</h2>
-    {{ range first $num_to_show . }}
+    {{ range . }}
     <article class="media">
       <div class="media-content">
         <div class="content">

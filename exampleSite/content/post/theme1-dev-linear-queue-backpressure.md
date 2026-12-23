@@ -1,8 +1,8 @@
 ---
-title: "🎨 主题示例 - Linear 技术风"
+title: "🎨 主题示例1 - Linear 技术风"
 subtitle: "消息队列积压排查与背压设计"
 slug: "dev-linear-queue-backpressure"
-date: 2026-11-20T10:00:00+08:00
+date: 2026-11-10T09:00:00+08:00
 description: "主题示例（dev-linear Linear 技术风）：一篇工程排查文档，演示流程图、指标表格、代码块、检查清单与重点提示框。"
 keywords: "Linear 技术风, 消息队列, 背压, 排查手册, 主题示例"
 draft: false
@@ -19,7 +19,6 @@ libraries: ["mermaid"]
 archives: ["2026"]
 # 参考：https://markdown.com.cn/wechat/
 ---
-# 主题示例 - Linear 技术风：消息队列积压排查与背压设计
 
 一份可以直接照着做的排查文档：先定位是哪一段在堆，再决定是扩容、限流，还是把拒绝提前到入口。以下指标与代码均为排版示例[^1]。
 

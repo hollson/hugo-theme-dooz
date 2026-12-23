@@ -1,6 +1,7 @@
 {{- $subs := .Sections -}}
 {{- $pages := .RegularPagesRecursive -}}
 {{- if not $subs -}}{{- $pages = .RegularPages -}}{{- end -}}
+{{- $pages = partial "order-pages.html" (dict "pages" $pages "page" .) -}}
 {{- $paginator := .Paginate $pages -}}
 {{- $eyebrow := "" -}}
 {{- $isPath := false -}}

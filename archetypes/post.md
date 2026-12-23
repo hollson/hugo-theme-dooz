@@ -31,7 +31,7 @@ categories: []                       # exactly one top-level category, e.g. ["Te
 # hide_toc: false                     # Hide the table of contents in the body
 # enable_toc_content: false           # Expand the table of contents by default
 # libraries: ["mermaid", "katex"]     # Load diagrams / math on demand
-# weight: 100    # Sort weight, lower first, may be negative; default 100; order: pinned > weight > date
+# weight: 100    # Sort weight, lower first, may be negative; default 100; order: pinned > weight > date. Section-wide: it re-ranks the whole group, so leave it out unless intended
 # lastmod: {{ now.Format "2006-01-02T15:04:05Z07:00" }}  # Last modified
 ---
 

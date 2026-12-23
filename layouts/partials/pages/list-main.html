@@ -1,4 +1,5 @@
-{{ $paginator := .Paginator }}
+{{ $pages := partial "order-pages.html" (dict "pages" .Pages "page" .) }}
+{{ $paginator := .Paginate $pages }}
 <div class="tile is-child box">
     <div class="content">
         {{ range $paginator.Pages }}

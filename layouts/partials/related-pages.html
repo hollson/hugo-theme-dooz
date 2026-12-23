@@ -1,8 +1,15 @@
-{{- /* Compute related posts: by series when present, otherwise by tag intersection, always excluding the current page. */ -}}
+{{- /* Compute related posts: by series when present, otherwise by tag intersection, always excluding the current page.
+   A series follows the section's `listOrder: "asc"` when declared, so Further reading reads 01 -> NN;
+   otherwise Hugo's default order is kept. */ -}}
 {{- $current := . -}}
 {{- $related := slice -}}
 {{- with .Params.series -}}
     {{- $related = where $current.Site.RegularPages "Params.series" . -}}
+    {{- $asc := false -}}
+    {{- with $current.CurrentSection -}}
+        {{- with .Params.listOrder -}}{{- if eq (lower (printf "%v" .)) "asc" -}}{{- $asc = true -}}{{- end -}}{{- end -}}
+    {{- end -}}
+    {{- if $asc -}}{{- $related = $related.ByDate -}}{{- end -}}
 {{- else -}}
     {{- $related = where $current.Site.RegularPages ".Params.tags" "intersect" $current.Params.tags -}}
 {{- end -}}

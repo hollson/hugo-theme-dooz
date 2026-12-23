@@ -14,11 +14,8 @@ author: "Hollson"
 libraries: ["mermaid", "katex"]
 categories: ["Writing Guides"]
 tags: ["markdown"]
-series: "主题示例"
 archives: ["2026"]
 ---
-
-# Mermaid and KaTeX Showcase: Chart Types and Math Typesetting
 
 This post does one thing: it lays out every chart the theme can draw and every formula it can typeset, all in one place.
 

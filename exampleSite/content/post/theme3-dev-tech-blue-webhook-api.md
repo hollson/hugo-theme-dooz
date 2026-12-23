@@ -1,8 +1,8 @@
 ---
-title: "🎨 主题示例 - 极简科技蓝"
+title: "🎨 主题示例3 - 极简科技蓝"
 subtitle: "Webhook 事件订阅 API v2 接入指南"
 slug: "dev-tech-blue-webhook-api"
-date: 2026-11-13T09:00:00+08:00
+date: 2026-11-08T09:00:00+08:00
 description: "主题示例（dev-tech-blue 极简科技蓝）：一篇 API 接入文档，演示端点表格、时序图、请求示例、错误码表与参数说明。"
 keywords: "科技蓝, API 文档, Webhook, 接入指南, 主题示例"
 draft: false
@@ -18,7 +18,6 @@ libraries: ["mermaid"]
 archives: ["2026"]
 # 参考：https://markdown.com.cn/wechat/
 ---
-# 主题示例 - 极简科技蓝：Webhook 事件订阅 API v2 接入指南
 
 本文演示一份接口文档在「极简科技蓝」下的密度与层次：端点用表格，时序用图，参数用列表，错误码单独成表。所有地址、字段与密钥均为示例[^1]。
 

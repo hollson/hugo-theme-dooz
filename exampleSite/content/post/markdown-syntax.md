@@ -19,9 +19,6 @@ archives: ["2026"]
 libraries: ["mermaid", "katex"]
 ---
 
-
-# Markdown Syntax Guide and Examples
-
 Markdown is a popular lightweight markup language: a handful of symbols produce headings, lists, links and more, so your attention stays on the writing itself. What follows is a tour of Markdown with plenty of live examples, enough for a beginner to read through and start using it right away.
 
 ## Features

@@ -18,10 +18,6 @@ pinned: false
 archives: ["2024"]
 ---
 
-
-# Hugo Static Blog Guide
-
-
 <br/>
 
 ## 📖 1. What Hugo is

@@ -20,7 +20,7 @@ categories: []                       # exactly one top-level category, e.g. ["Te
 # pinned: true                       # Pin to the top
 # enable_toc: true                    # Generate a table of contents
 # libraries: ["mermaid", "katex"]    # Diagrams / math
-# weight: 100                        # Sort weight, lower first, default 100
+# weight: 100                        # Sort weight, lower first, default 100. Section-wide: it re-ranks the whole group, so leave it out unless intended
 # lastmod: {{ now.Format "2006-01-02T15:04:05Z07:00" }}
 ---
 

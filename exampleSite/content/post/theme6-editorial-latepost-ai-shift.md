@@ -1,8 +1,8 @@
 ---
-title: "🎨 主题示例 - 晚点编辑风"
+title: "🎨 主题示例6 - 晚点编辑风"
 subtitle: "AI 应用层的第一轮洗牌"
 slug: "editorial-latepost-ai-shift"
-date: 2026-11-19T10:00:00+08:00
+date: 2026-11-05T09:00:00+08:00
 description: "主题示例（editorial-latepost 晚点编辑风）：一篇行业特稿，演示衬线正文、1.9 行高、01/02 分节、三线表与引语的排版。"
 keywords: "晚点编辑风, 行业特稿, AI 应用, 主题示例"
 draft: false
@@ -17,7 +17,6 @@ series: "主题示例"
 archives: ["2026"]
 # 参考：https://markdown.com.cn/wechat/
 ---
-# 主题示例 - 晚点编辑风：AI 应用层的第一轮洗牌
 
 导语：过去一年，应用层的故事从「做一个 AI 产品」变成了「让 AI 进入流程」。前者比的是想象力，后者比的是算账能力。
 

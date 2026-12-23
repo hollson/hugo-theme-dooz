@@ -1,8 +1,8 @@
 ---
-title: "🎨 主题示例 - GitHub 原生"
+title: "🎨 主题示例2 - GitHub 原生"
 subtitle: "hugo-theme-dooz 配置参考"
 slug: "plain-github-config-reference"
-date: 2026-11-17T09:00:00+08:00
+date: 2026-11-09T09:00:00+08:00
 description: "主题示例（plain-github GitHub 原生）：一篇 README 式配置手册，演示参数表格、目录树、代码块、术语表与检查清单。"
 keywords: "GitHub 原生, 配置参考, README, Hugo 主题, 主题示例"
 draft: false
@@ -18,8 +18,6 @@ series: "主题示例"
 archives: ["2026"]
 # 参考：https://markdown.com.cn/wechat/
 ---
-
-# 主题示例 - GitHub 原生：hugo-theme-dooz 配置参考
 
 一份按「仓库文档」写的配置手册：左对齐、直角、无多余装饰，所有参数一张表说完。示例值以 `hugo-theme-dooz` 为准[^1]。
 

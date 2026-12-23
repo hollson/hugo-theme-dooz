@@ -22,9 +22,6 @@ pinned: false
 archives: ["2026"]
 ---
 
-# 3D Gaussian Splatting: Turn Photos into 3D Scenes
-
-
 > Imagine taking a few hundred photos of a building, and a few minutes later the computer has turned that building into a 3D scene you can spin around and walk through. That is what 3D Gaussian Splatting (3DGS) does.
 
 By the end of this article you will understand four things: what it actually is, how it differs from AI image generation, how photos become a scene step by step, and what it is good at versus what it is not.

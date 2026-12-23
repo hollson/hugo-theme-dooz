@@ -1,8 +1,8 @@
 ---
-title: "🎨 主题示例 - 少数派编辑风"
+title: "🎨 主题示例5 - 少数派编辑风"
 subtitle: "RSS 为什么又回来了"
 slug: "editorial-sspai-rss"
-date: 2026-11-18T10:00:00+08:00
+date: 2026-11-06T09:00:00+08:00
 description: "主题示例（editorial-sspai 少数派编辑风）：一篇产品评论长文，用真实场景演示标题层级、数据表格、引用与提示框、图片、脚注的排版效果。"
 keywords: "少数派编辑风, RSS, 产品评论, 主题示例"
 draft: false
@@ -17,7 +17,6 @@ series: "主题示例"
 archives: ["2026"]
 # 参考：https://markdown.com.cn/wechat/
 ---
-# 主题示例 - 少数派编辑风：RSS 为什么又回来了
 
 > 一套为长评论准备的排版：主色克制、正文 1.8 行高、引用与表格都留足呼吸。以下内容为排版示例，不必当真。
 

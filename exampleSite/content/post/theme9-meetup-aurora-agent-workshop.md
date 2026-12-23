@@ -1,8 +1,8 @@
 ---
-title: "🎨 主题示例 - 极光紫"
+title: "🎨 主题示例9 - 极光紫"
 subtitle: "AI Agent 实战工作坊（线上直播场）"
 slug: "meetup-aurora-agent-workshop"
-date: 2026-11-15T09:00:00+08:00
+date: 2026-11-02T09:00:00+08:00
 description: "主题示例（meetup-aurora 极光紫）：一篇线上工作坊招募页，演示信息卡、日程表、适合人群说明与报名提示。"
 keywords: "极光紫, 工作坊, AI Agent, 线上活动, 主题示例"
 draft: false
@@ -17,7 +17,6 @@ series: "主题示例"
 archives: ["2026"]
 # 参考：https://markdown.com.cn/wechat/
 ---
-# 主题示例 - 极光紫：AI Agent 实战工作坊（线上直播场）
 
 > **📌 活动信息**
 > 🗓 **时间**：2026 年 12 月 6 日（周日）19:30 - 21:30

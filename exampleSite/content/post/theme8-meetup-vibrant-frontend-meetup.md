@@ -1,8 +1,8 @@
 ---
-title: "🎨 主题示例 - 活力橙"
+title: "🎨 主题示例8 - 活力橙"
 subtitle: "2026 秋季前端工程化线下 Meetup"
 slug: "meetup-vibrant-frontend-meetup"
-date: 2026-11-21T10:00:00+08:00
+date: 2026-11-03T09:00:00+08:00
 description: "主题示例（meetup-vibrant 活力橙）：一篇线下活动通知，演示信息卡、议程表格、嘉宾提示框与报名须知。"
 keywords: "活力橙, Meetup, 活动通知, 前端工程化, 主题示例"
 draft: false
@@ -18,7 +18,6 @@ series: "主题示例"
 archives: ["2026"]
 # 参考：https://markdown.com.cn/wechat/
 ---
-# 主题示例 - 活力橙：2026 秋季前端工程化线下 Meetup
 
 > **📌 活动信息卡**
 > ⏰ **时间**：2026 年 12 月 12 日（周六）13:30 - 17:30

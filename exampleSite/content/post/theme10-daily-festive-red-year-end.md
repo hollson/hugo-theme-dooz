@@ -1,8 +1,8 @@
 ---
-title: "🎨 主题示例 - 节庆红"
+title: "🎨 主题示例10 - 节庆红"
 subtitle: "年末更新计划与春节放假安排"
 slug: "daily-festive-red-year-end"
-date: 2026-11-16T09:00:00+08:00
+date: 2026-11-01T09:00:00+08:00
 description: "主题示例（daily-festive-red 节庆红）：一篇节日公告与年末总结，演示公告卡片、数据表格、放假安排与订阅提示。"
 keywords: "节庆红, 年末总结, 放假安排, 公告, 主题示例"
 hero_image: "/assets/hero-sky.webp"
@@ -19,7 +19,6 @@ series: "主题示例"
 archives: ["2026"]
 # 参考：https://markdown.com.cn/wechat/
 ---
-# 主题示例 - 节庆红：年末更新计划与春节放假安排
 
 > **🧧 一句话公告**
 > 十二月保持每周一更，春节前后停更三周，恢复后先补一篇年度复盘。以下为排版示例。
