@@ -29,3 +29,9 @@ help: Makefile
 	@echo
 	@echo "Available Commands:"
 	@sed -n "s/^##//p" $< | column -t -s '@' | grep --color=auto "^[[:space:]][a-z]\+[[:space:]]"
+	@echo
+	@echo "Example Sites:"
+	@echo "  https://dooz.mafool.com"
+	@echo "  https://hollson.netlify.app"
+	@echo "  https://dooz.hollson.workers.dev"
+	@echo
