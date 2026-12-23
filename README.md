@@ -175,7 +175,7 @@ draft: false                              # true marks a draft, never published
 
 _See `archetypes/post.md` for the full list._
 
-**Note**: one- or two-level categories only. The directory layout under `content/post` is the category structure, and posts in deeper directories count as the second level.
+**Note**: the categories in the sidebar and the nav are decided by the section tree under `content/post` only; `categories` only decides which archive page a post belongs to, and must match the post's first directory name.
 
 <br/>
 

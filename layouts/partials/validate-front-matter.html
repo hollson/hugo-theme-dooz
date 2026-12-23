@@ -1,16 +1,17 @@
 {{- /*
-  Front matter check: categories holds one top-level value as an array; more than one fails the build
-  (strictCategories = false downgrades it to a warning). The taxonomy model is two directory levels:
-  content/post/<top>/<sub>/.
+  Front matter check: categories holds one value as an array; more than one fails the build
+  (strictCategories = false downgrades it to a warning). categories is a single taxonomy
+  dimension and must equal the post's first directory under content/post — directory depth
+  is not a category level; a sub-directory is a section only when it holds an _index.md.
 */ -}}
 {{- $strict := true -}}
 {{- if isset .Site.Params "strictcategories" }}{{ $strict = .Site.Params.strictCategories }}{{ end -}}
 {{- $path := .Path | default "unknown" -}}
 {{- with .Params.categories -}}
   {{- if eq (printf "%T" .) "string" -}}
-    {{- warnf "[dooz] %s: categories must be an array with exactly one top-level category, e.g. [\"Tech\"]" $path -}}
+    {{- warnf "[dooz] %s: categories must be an array with exactly one value, the first directory name under content/post, e.g. [\"Tech\"]" $path -}}
   {{- else if gt (len .) 1 -}}
-    {{- $msg := printf "[dooz] %s: categories allows one top-level category only (%d given: %v); nest deeper levels as directories under content/post" $path (len .) . -}}
+    {{- $msg := printf "[dooz] %s: categories allows one value only (%d given: %v); the value is the first directory under content/post, deeper sub-directories stay out of it" $path (len .) . -}}
     {{- if $strict }}{{ errorf "%s" $msg }}{{ else }}{{ warnf "%s" $msg }}{{ end -}}
   {{- end -}}
 {{- end -}}

@@ -11,7 +11,7 @@ draft: true                          # set to false to publish
 # ===== 2. Taxonomy (common) =====
 # series: "MySQL for Beginners"      # Posts in a series feed each other's Further reading, before tag matching
 tags: []                             # e.g. ["Hugo", "Tutorial"]
-categories: []                       # exactly one top-level category, e.g. ["Tech"] (as an array)
+categories: []                       # the first directory under content/post, one value only, e.g. ["Tech"] (as an array)
 # archives: ["2026"]                 # Archive year; defaults to the year of the date
 
 # ===== 3. Cover images (optional) =====
@@ -43,7 +43,7 @@ Today is {{ now.Format "2006-01-02" }}. Happy writing.
 ## Quick start
 
 1. **Write the summary**: turn front matter `description` into the post's abstract (used by search engines and list pages).
-2. **Set taxonomy**: `categories` is **one top-level category** (e.g. `["Tech"]`, as an array); `tags` takes several, e.g. `["Hugo", "Tutorial"]`.
+2. **Set taxonomy**: `categories` is **one value, the first directory under content/post** (e.g. `["Tech"]`, as an array); it only feeds the `/categories/` pages, while a directory becomes a section only when it holds an `_index.md`. `tags` takes several, e.g. `["Hugo", "Tutorial"]`.
 3. **Write the body**: start on the next line in Markdown, with a blank line between paragraphs.
 4. **Add images**: put files under `static/post/` and reference them as `![alt](/post/xxx.jpg)`.
 5. **Preview**: `hugo server -D`, then open `http://localhost:1313`.

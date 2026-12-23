@@ -7,7 +7,7 @@ keywords: ""                           # Search keywords, comma separated
 date: {{ now.Format "2006-01-02T15:04:05Z07:00" }}
 draft: true                          # set to false to publish
 tags: []                             # e.g. ["Life", "Diary"]
-categories: []                       # exactly one top-level category, e.g. ["Diary"]
+categories: []                       # the first directory under content/post, one value only, e.g. ["Diary"]
 
 # ===== Optional (uncomment as needed) =====
 hero_image: "/post/photo.jpg"        # Keep the file under static/post/ and swap it before publishing

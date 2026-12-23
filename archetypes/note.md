@@ -7,7 +7,7 @@ keywords: ""                           # Search keywords, comma separated
 date: {{ now.Format "2006-01-02T15:04:05Z07:00" }}
 draft: true                          # set to false to publish
 tags: []                             # e.g. ["Notes", "Productivity"]
-categories: []                       # exactly one top-level category, e.g. ["Tech"]
+categories: []                       # the first directory under content/post, one value only, e.g. ["Tech"]
 
 # ===== Optional (uncomment as needed) =====
 # cover_image: "/post/cover.jpg"      # List thumbnail

@@ -177,7 +177,7 @@ draft: false                      # true 为草稿，不参与发布
 
 _更多内容，参考 `archetypes/post.md`_
 
-**重要提醒**：我们主张对文章仅做一级或二级分类，`content/post` 下的目录结构就是分类结构，更深目录的文章都会视作二级分类。
+**重要提醒**：侧栏、导航中文章分类仅由 `content/post` 的 section 树决定；`categories` 只决定文章在归档页的归属，且必须等于文章的一级目录名。
 
 <br/>
 

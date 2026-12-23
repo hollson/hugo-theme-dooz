@@ -9,7 +9,7 @@ draft: true                          # set to false to publish
 
 # ===== 2. Taxonomy (common) =====
 tags: []                             # e.g. ["Hugo", "Tutorial"]
-categories: []                       # exactly one top-level category, e.g. ["Tech"]
+categories: []                       # the first directory under content/post, one value only, e.g. ["Tech"]
 
 # ===== 3. Optional (uncomment as needed) =====
 # author: "{{ .Site.Params.author | default "Mafool" }}"
@@ -27,4 +27,4 @@ categories: []                       # exactly one top-level category, e.g. ["Te
 
 Today is {{ now.Format "2006-01-02" }}. Happy writing.
 
-> How to write: fill in `description`, `tags` and `categories` (exactly one top-level value), write the body in Markdown with a blank line between paragraphs, preview with `hugo server -D`, then set `draft` to `false` to publish. Uncomment `libraries` when you need diagrams or math.
+> How to write: fill in `description`, `tags` and `categories` (one value, the first directory under content/post), write the body in Markdown with a blank line between paragraphs, preview with `hugo server -D`, then set `draft` to `false` to publish. Uncomment `libraries` when you need diagrams or math.
