@@ -1,0 +1,38 @@
+{{- /* Previous / next inside a series, shown under the article body.
+   Direction follows writing order (older = previous, newer = next), which is what readers expect
+   whether or not the series list itself is declared listOrder: "asc". */ -}}
+{{- $page := . -}}
+{{- $prev := false -}}
+{{- $next := false -}}
+{{- with .Params.series -}}
+    {{- $key := . -}}
+    {{- if reflect.IsSlice . -}}{{- $key = index . 0 -}}{{- end -}}
+    {{- $series := where site.RegularPages "Params.series" $key -}}
+    {{- if eq (len $series) 0 -}}{{- $series = where site.RegularPages ".Params.series" "intersect" (slice $key) -}}{{- end -}}
+    {{- $series = $series.ByDate -}}
+    {{- $total := len $series -}}
+    {{- $pos := 0 -}}
+    {{- range $i, $p := $series -}}{{- if eq $p.Permalink $page.Permalink -}}{{- $pos = $i -}}{{- end -}}{{- end -}}
+    {{- if gt $pos 0 -}}{{- $prev = index $series (sub $pos 1) -}}{{- end -}}
+    {{- if lt (add $pos 1) $total -}}{{- $next = index $series (add $pos 1) -}}{{- end -}}
+{{- end -}}
+{{- if or $prev $next -}}
+<nav class="series-nav" aria-label="{{ i18n "series" }}">
+    {{- with $prev }}
+    <a class="series-nav-item is-prev" href="{{ .RelPermalink }}">
+        <span class="series-nav-text">
+            <span class="series-nav-label">{{ i18n "prevPost" }}</span>
+            <span class="series-nav-title">{{ .Title }}</span>
+        </span>
+    </a>
+    {{- end }}
+    {{- with $next }}
+    <a class="series-nav-item is-next" href="{{ .RelPermalink }}">
+        <span class="series-nav-text">
+            <span class="series-nav-label">{{ i18n "nextPost" }}</span>
+            <span class="series-nav-title">{{ .Title }}</span>
+        </span>
+    </a>
+    {{- end }}
+</nav>
+{{- end -}}

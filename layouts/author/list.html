@@ -4,8 +4,6 @@
 
 {{ define "main" }}
 {{ $pages := where .Site.RegularPages "Section" "post" }}
-{{ $words := 0 }}
-{{ range $pages }}{{ $words = add $words .WordCount }}{{ end }}
 {{ $cats := .Site.Taxonomies.categories }}
 {{ $tags := .Site.Taxonomies.tags }}
 <div id="layout" class="columns page-layout">
@@ -30,10 +28,6 @@
                 <div class="author-home-stat"><b>{{ len $pages }}</b><span>{{ i18n "authorPosts" }}</span></div>
                 <div class="author-home-stat"><b>{{ len $cats }}</b><span>{{ i18n "categories" }}</span></div>
                 <div class="author-home-stat"><b>{{ len $tags }}</b><span>{{ i18n "tags" }}</span></div>
-                <div class="author-home-stat">
-                    <b>{{ if eq .Site.Language.Lang "en" }}{{ printf "%.0f" (div (float $words) 1000) }}{{ else }}{{ printf "%.1f" (div (float $words) 10000) }}{{ end }}</b>
-                    <span>{{ i18n "authorWords" }}</span>
-                </div>
             </div>
 
             {{ with $cats }}

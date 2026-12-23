@@ -3,14 +3,6 @@
 {{- $page := .page -}}
 {{- $kind := .kind -}}
 {{- $count := len $posts -}}
-{{- $words := 0 -}}
-{{- range $posts }}{{ $words = add $words .WordCount }}{{ end -}}
-{{- $wordsText := "" -}}
-{{- if eq site.Language.Lang "en" -}}
-{{- $wordsText = printf "%.0fk" (div (float $words) 1000) -}}
-{{- else -}}
-{{- $wordsText = printf "%.1f万" (div (float $words) 10000) -}}
-{{- end -}}
 {{- $eyebrow := .eyebrow -}}
 {{- if not $eyebrow -}}
 {{- $eyebrow = i18n "categories" -}}
@@ -29,6 +21,5 @@
     {{- end }}
     <ul class="list-intro-stats">
         <li><b>{{ $count }}</b><span>{{ i18n "listPostsUnit" }}</span></li>
-        <li><b>{{ $wordsText }}</b><span>{{ i18n "listWordsUnit" }}</span></li>
     </ul>
 </header>

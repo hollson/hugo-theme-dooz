@@ -108,6 +108,12 @@ other = "{{.Count}} 篇文章"
 [prevPage]
 other = "上一页"
 
+[nextPost]
+other = "下一篇"
+
+[prevPost]
+other = "上一篇"
+
 [archiveSince]
 other = "始于 {{.Year}}"
 
@@ -291,8 +297,6 @@ other = "预览效果：填写 Giscus 配置后显示真实评论。"
 [authorPosts]
 other = "文章"
 
-[authorWords]
-other = "万字"
 
 [authorWechat]
 other = "扫码加微信"
@@ -312,8 +316,6 @@ other = "还没有精选文章"
 [listPostsUnit]
 other = "篇文章"
 
-[listWordsUnit]
-other = "字"
 
 [listSpan]
 other = "时间跨度"

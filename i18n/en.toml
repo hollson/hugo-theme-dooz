@@ -111,6 +111,12 @@ other = "{{.Count}} posts"
 [prevPage]
 other = "Previous"
 
+[nextPost]
+other = "Next post"
+
+[prevPost]
+other = "Previous post"
+
 [archiveSince]
 other = "Since {{.Year}}"
 
@@ -297,8 +303,6 @@ other = "Preview only: configure Giscus to load real comments."
 [authorPosts]
 other = "Posts"
 
-[authorWords]
-other = "k words"
 
 [authorWechat]
 other = "Scan to add WeChat"
@@ -318,8 +322,6 @@ other = "No featured posts yet"
 [listPostsUnit]
 other = "posts"
 
-[listWordsUnit]
-other = "words"
 
 [listSpan]
 other = "time span"
