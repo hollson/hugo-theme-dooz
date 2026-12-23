@@ -92,7 +92,7 @@ Navigation, colour themes and full i18n coverage.
 
 ### Added
 
-- `demosite` field in `theme.toml` pointing to <https://mafool.com>.
+- `demosite` field in `theme.toml` pointing to <https://dooz.mafool.com>.
 - Configurable nav links, category ordering, archives widget and a build-time console banner.
 
 ## [0.1.0] - 2026-11-28

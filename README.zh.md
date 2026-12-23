@@ -25,9 +25,11 @@ Dooz 是一款专注阅读与写作的 [Hugo](https://gohugo.io) 博客主题。
 
 ---
 
-<p align="center"><em>排版跟着文章走，配色跟着心情走。</em></p>
+<p align="center">在线预览：<a href="https://dooz.mafool.com/"><b>dooz.mafool.com</b></a> · 示例站点：<a href="https://mafool.com/"><b>mafool.com</b></a></p>
+
 
 ![排版跟着文章走，配色跟着心情走](https://raw.githubusercontent.com/hollson/hugo-theme-dooz/master/images/screenshot.jpg)
+<p align="center"><em>排版跟着文章走，配色跟着心情走。</em></p>
 
 <br/>
 

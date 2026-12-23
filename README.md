@@ -23,9 +23,11 @@ Dooz is a [Hugo](https://gohugo.io) blog theme focused on reading and writing: t
 
 ---
 
-<p align="center"><em>Let the words set the type. Let the mood set the colour.</em></p>
+<p align="center">Live preview: <a href="https://dooz.mafool.com/"><b>dooz.mafool.com</b></a> · Sample site: <a href="https://mafool.com/"><b>mafool.com</b></a></p>
+
 
 ![Typography follows the words, colour follows the mood](https://raw.githubusercontent.com/hollson/hugo-theme-dooz/master/images/screenshot.jpg)
+<p align="center"><em>Let the words set the type. Let the mood set the colour.</em></p>
 
 <br/>
 
