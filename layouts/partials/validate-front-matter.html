@@ -1,35 +1,32 @@
 {{- /*
-  Front matter check: categories holds one value as an array; more than one fails the build
-  (strictCategories = false downgrades it to a warning). categories is a single taxonomy
-  dimension and must equal the post's first directory under content/post — directory depth
-  is not a category level; a sub-directory is a section only when it holds an _index.md.
+  Front matter check for categories.
+  - Single taxonomy value, written as an array.
+  - The value must equal the post's first directory under content/post; a sub-directory is a
+    section only when it holds an _index.md, so deeper directory names never belong here.
+  - strictCategories = false downgrades the first two checks to warnings; a value/directory
+    mismatch is always a warning.
+  Message shape: [dooz] <problem>: <file> — got <x>, want <y>.
 */ -}}
 {{- $strict := true -}}
 {{- if isset .Site.Params "strictcategories" }}{{ $strict = .Site.Params.strictCategories }}{{ end -}}
-{{- $path := .Path | default "unknown" -}}
-{{- with .Params.categories -}}
-  {{- if eq (printf "%T" .) "string" -}}
-    {{- warnf "[dooz] %s: categories must be an array with exactly one value, the first directory name under content/post, e.g. [\"Tech\"]" $path -}}
-  {{- else if gt (len .) 1 -}}
-    {{- $msg := printf "[dooz] %s: categories allows one value only (%d given: %v); the value is the first directory under content/post, deeper sub-directories stay out of it" $path (len .) . -}}
-    {{- if $strict }}{{ errorf "%s" $msg }}{{ else }}{{ warnf "%s" $msg }}{{ end -}}
-  {{- end -}}
-{{- end -}}
-{{- /* Category vs directory: categories[0] must equal the first directory under content/post */ -}}
+{{- $loc := .Path | default "unknown" -}}
+{{- with .File }}{{ $loc = .Path }}{{ end -}}
 {{- $rootSeg := site.Params.categoriesRoot | default "post" -}}
+{{- $dirCat := "" -}}
 {{- with .File -}}
   {{- $segs := split (replace .Path "\\" "/") "/" -}}
-  {{- if and (gt (len $segs) 2) (eq (index $segs 0) $rootSeg) -}}
-    {{- $dirCat := index $segs 1 -}}
-    {{- with $.Params.categories -}}
-      {{- if reflect.IsSlice . -}}
-        {{- if gt (len .) 0 -}}
-          {{- $cat := index . 0 -}}
-          {{- if ne $cat $dirCat -}}
-            {{- warnf "[dooz] %s: categories = %q, but the top-level directory is %q; they must match (categories follows the top-level directory, sub-directories stay out of it)" $.Path $cat $dirCat -}}
-          {{- end -}}
-        {{- end -}}
-      {{- end -}}
-    {{- end -}}
+  {{- if and (gt (len $segs) 2) (eq (index $segs 0) $rootSeg) }}{{ $dirCat = index $segs 1 }}{{ end -}}
+{{- end -}}
+{{- with .Params.categories -}}
+  {{- if eq (printf "%T" .) "string" -}}
+    {{- $want := "a one-item array" -}}
+    {{- with $dirCat }}{{ $want = printf "[%q]" . }}{{ end -}}
+    {{- $msg := printf "[dooz] categories must be an array: %s — got %q, want %s" $loc . $want -}}
+    {{- if $strict }}{{ errorf "%s" $msg }}{{ else }}{{ warnf "%s" $msg }}{{ end -}}
+  {{- else if gt (len .) 1 -}}
+    {{- $msg := printf "[dooz] categories takes one value only: %s — got %d, want 1" $loc (len .) -}}
+    {{- if $strict }}{{ errorf "%s" $msg }}{{ else }}{{ warnf "%s" $msg }}{{ end -}}
+  {{- else if and $dirCat (ne (index . 0) $dirCat) -}}
+    {{- warnf "[dooz] categories does not match the directory: %s — got %q, want %q" $loc (index . 0) $dirCat -}}
   {{- end -}}
 {{- end -}}
