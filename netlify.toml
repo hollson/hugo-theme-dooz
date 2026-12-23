@@ -1,0 +1,32 @@
+# Netlify build for the theme's example site.
+# The repo root is the theme itself, so the example site needs a themes directory
+# where this repo appears under the name used by `theme = "hugo-theme-dooz"`.
+[build]
+  command = "mkdir -p /tmp/themes && ln -sfn \"$PWD\" /tmp/themes/hugo-theme-dooz && cd exampleSite && hugo --gc --minify --cleanDestinationDir -b \"${DEPLOY_PRIME_URL:-$URL}\" --themesDir /tmp/themes"
+  publish = "exampleSite/public"
+
+[build.environment]
+  HUGO_VERSION = "0.169.0"
+  HUGO_ENV = "production"
+
+# Fingerprinted bundles can be cached hard; images under /assets/ keep their names,
+# so they get a short cache instead. HTML should stay fresh.
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
