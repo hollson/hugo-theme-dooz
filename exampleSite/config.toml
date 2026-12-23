@@ -51,7 +51,7 @@ enableEmoji = true                         # Enable :emoji: shorthand
 
   # Color presets: default | purple | navy | green | ocean | beacon | rose | autumn
   # Precedence: dooz.override.css > themeName > theme defaults.
-  themeName = "default"
+  themeName = "beacon"
   # themeSlim = true      # Slim mode
   # Navbar theme switcher (color preset / slim mode). Off by default; the demo turns it on.
   themeSwitcher = true
