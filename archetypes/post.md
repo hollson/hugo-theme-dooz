@@ -11,7 +11,7 @@ draft: true                          # set to false to publish
 # ===== 2. Taxonomy (common) =====
 # series: "MySQL for Beginners"      # Posts in a series feed each other's Further reading, before tag matching
 tags: []                             # e.g. ["Hugo", "Tutorial"]
-categories: []                       # the first directory under content/post, one value only, e.g. ["Tech"] (as an array)
+categories: []                       # categories in the sidebar and nav come from the section tree under content/post; categories only decides the archive page a post lands on and must match the post's first directory name
 # archives: ["2026"]                 # Archive year; defaults to the year of the date
 
 # ===== 3. Cover images (optional) =====

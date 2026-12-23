@@ -7,7 +7,7 @@ keywords: ""                           # Search keywords, comma separated
 date: {{ now.Format "2006-01-02T15:04:05Z07:00" }}
 draft: true                          # set to false to publish
 tags: []                             # e.g. ["Architecture", "Design"]
-categories: []                       # the first directory under content/post, one value only, e.g. ["Tech"]
+categories: []                       # categories in the sidebar and nav come from the section tree under content/post; categories only decides the archive page a post lands on and must match the post's first directory name
 
 # ===== Optional (uncomment as needed) =====
 # hero_image: "/post/cover.jpg"

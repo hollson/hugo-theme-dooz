@@ -9,7 +9,7 @@ draft: true                          # set to false to publish
 
 # ===== 2. Taxonomy (common) =====
 tags: []                             # e.g. ["Hugo", "Tutorial"]
-categories: []                       # the first directory under content/post, one value only, e.g. ["Tech"]
+categories: []                       # categories in the sidebar and nav come from the section tree under content/post; categories only decides the archive page a post lands on and must match the post's first directory name
 
 # ===== 3. Optional (uncomment as needed) =====
 # author: "{{ .Site.Params.author | default "Mafool" }}"
