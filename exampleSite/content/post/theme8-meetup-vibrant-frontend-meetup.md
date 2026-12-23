@@ -12,7 +12,7 @@ enable_toc_content: false
 author: "Hollson"
 hero_image: "/assets/hero-sky.webp"
 categories: ["Theme Demos"]
-tags: ["Events"]
+tags: ["theme"]
 mdTheme: "meetup-vibrant"
 series: "主题示例"
 archives: ["2026"]

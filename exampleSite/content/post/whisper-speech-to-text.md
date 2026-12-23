@@ -12,7 +12,7 @@ featured: true
 hero_image: "/assets/blog2.jpg"
 cover_image: "/post/whisper-speech-to-text-cover.webp"
 categories: ["Artificial Intelligence"]
-tags: ["whisper"]
+tags: ["AI"]
 archives: ["2026"]
 ---
 

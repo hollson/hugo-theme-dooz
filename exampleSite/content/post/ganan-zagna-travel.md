@@ -17,7 +17,7 @@ hero_image: "/post/zhagana.jpg"
 cover_image: "/post/zhagana.jpg"
 # cover_position: "right"
 categories: ["Travel Notes"]
-tags: ["Zhagana"]
+tags: ["travel"]
 archives: ["2026"]
 ---
 

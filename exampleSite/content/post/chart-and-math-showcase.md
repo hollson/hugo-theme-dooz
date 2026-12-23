@@ -13,7 +13,7 @@ enable_toc_content: false
 author: "Hollson"
 libraries: ["mermaid", "katex"]
 categories: ["Writing Guides"]
-tags: ["markdown"]
+tags: ["writing"]
 archives: ["2026"]
 ---
 

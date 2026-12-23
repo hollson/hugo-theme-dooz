@@ -14,6 +14,7 @@ hero_image: "/assets/hero-sky.webp"
 categories: ["Theme Demos"]
 mdTheme: "dev-linear"
 mdThemeNumbering: false
+tags: ["theme"]
 series: "主题示例"
 libraries: ["mermaid"]
 archives: ["2026"]

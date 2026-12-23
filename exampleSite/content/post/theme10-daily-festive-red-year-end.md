@@ -12,10 +12,9 @@ enable_toc: true
 enable_toc_content: false
 author: "Hollson"
 categories: ["Theme Demos"]
-tags: ["Events"]
 mdTheme: "daily-festive-red"
+tags: ["theme"]
 series: "主题示例"
-# weight: 30
 archives: ["2026"]
 # 参考：https://markdown.com.cn/wechat/
 ---

@@ -14,7 +14,7 @@ author: "Hollson"
 hero_image: "/assets/blog4.jpg"
 weight: 12
 categories: ["Writing Guides"]
-tags: ["markdown"]
+tags: ["writing"]
 archives: ["2026"]
 libraries: ["mermaid", "katex"]
 ---

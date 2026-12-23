@@ -13,6 +13,7 @@ author: "Hollson"
 hero_image: "/assets/hero-sky.webp"
 categories: ["Theme Demos"]
 mdTheme: "editorial-sspai"
+tags: ["theme"]
 series: "主题示例"
 archives: ["2026"]
 # 参考：https://markdown.com.cn/wechat/

@@ -13,6 +13,7 @@ author: "Hollson"
 hero_image: "/assets/hero-sky.webp"
 categories: ["Theme Demos"]
 mdTheme: "dev-tech-blue"
+tags: ["theme"]
 series: "主题示例"
 libraries: ["mermaid"]
 archives: ["2026"]
