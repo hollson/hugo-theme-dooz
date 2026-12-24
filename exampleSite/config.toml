@@ -4,7 +4,7 @@
 # ==============================================================
 # 1. Site basics (Hugo top-level)
 # ==============================================================
-baseURL = "https://example.com/"           # Site root, must start with a scheme and end with /
+baseURL = "https://dooz.mafool.com/"       # Site root, must start with a scheme and end with /
 title = "Dooz"                             # Site title: browser tab and hero heading
 theme = "hugo-theme-dooz"                  # Theme directory name under themes/
 locale = "en-US"                           # Language/region code (en-US / zh-CN) for dates and numbers

@@ -3,14 +3,13 @@
 <a href="https://gohugo.io/"><img src="https://img.shields.io/badge/Built%20for-Hugo-ff4088?style=flat-square&logo=hugo&logoColor=white" alt="Hugo"></a>
 <a href="https://themes.gohugo.io/themes/hugo-theme-dooz/"><img src="https://img.shields.io/badge/Hugo%20Themes-hugo--theme--dooz-07c160?style=flat-square&logo=hugo&logoColor=white" alt="Hugo Themes"></a>
 <a href="https://dooz.mafool.com/"><img src="https://img.shields.io/badge/Demo-dooz.mafool.com-0f766e?style=flat-square&logo=cloudflare&logoColor=white" alt="Live Demo"></a>
-<a href="https://commonmark.org/"><img src="https://img.shields.io/badge/Markdown-supported-000000?style=flat-square&logo=markdown&logoColor=white" alt="Markdown"></a>
 <a href="https://github.com/hollson/hugo-theme-dooz/tree/master/exampleSite/content/post"><img src="https://img.shields.io/badge/Typography-per%20article-6f42c1?style=flat-square" alt="Typography"></a>
-<a href="https://github.com/hollson/hugo-theme-dooz/blob/master/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License"></a>
 <br/>
 <b>一款注重阅读体验、可自由定制的 Hugo 博客主题</b><br/><br/>
 <a href="README.md">English</a> | <a href="README.zh.md">中文</a>
 <br/><br/>
 </div>
+
 
 <br/>
 
