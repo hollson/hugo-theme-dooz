@@ -12,7 +12,7 @@ enable_toc: true
 enable_toc_content: false
 author: "Hollson"
 libraries: ["mermaid", "katex"]
-categories: ["Writing Guides"]
+categories: ["WritingGuides"]
 tags: ["writing"]
 archives: ["2026"]
 ---

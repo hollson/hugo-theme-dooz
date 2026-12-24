@@ -110,13 +110,12 @@ enableEmoji = true                         # 支持 :emoji: 简写
   sidebarTags = ["categories", "archives"]
   sidebarArchives = ["categories", "tags"]
 
-  # 分类排序：按此顺序展示；未列出的分类自动追加到末尾
+  # 可选:人为干预一级分类排序，未列出的分类自动追加到末尾
   categoriesOrder = [
-    "Artificial Intelligence",
-    "Theme Demos",
-    "Writing Guides",
-    "Software Engineering",
-    "Travel Notes",
+    "ArtificialIntelligence",
+    "ThemeDemos",
+    "WritingGuides",
+    # "TravelNotes",
   ]
 
   # 文章目录显示层级：支持 "H1"~"H6" 或 1~6；

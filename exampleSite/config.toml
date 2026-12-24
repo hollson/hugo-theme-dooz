@@ -112,14 +112,12 @@ enableEmoji = true                         # Enable :emoji: shorthand
   sidebarTags = ["categories", "archives"]
   sidebarArchives = ["categories", "tags"]
 
-  # Category order: listed names first, the rest appended automatically.
-  # Names must match the directories under content/post.
+  # Optional: manually order top-level categories; unlisted ones are appended at the end.
   categoriesOrder = [
-    "Artificial Intelligence",
-    "Theme Demos",
-    "Writing Guides",
-    "Software Engineering",
-    "Travel Notes",
+    "ArtificialIntelligence",
+    "ThemeDemos",
+    "WritingGuides",
+    # "TravelNotes",  # will be appended at the end
   ]
 
   # Headings shown in the table of contents: "H1"~"H6" or 1~6.

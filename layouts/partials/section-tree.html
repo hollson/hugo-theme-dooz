@@ -1,20 +1,24 @@
 {{- /*
   Category tree: level 1 are directories under the category root, level 2 their children; deeper posts count
-  towards their level-2 parent. categoriesOrder first, the rest by post count descending. Falls back to a flat
+  towards their level-2 parent. categoriesOrder first (spaces in names are ignored), the rest by post count
+  descending. Falls back to a flat
   list from the categories taxonomy when the root has no subdirectories.
   Returns: slice of dict{title, url, count, children[]{title, url, count}}
 */ -}}
 {{- $rootPath := site.Params.categoriesRoot | default "post" -}}
 {{- $root := site.GetPage (printf "/%s" $rootPath) -}}
 {{- $order := site.Params.categoriesOrder | default (slice) -}}
+{{- $orderKeys := slice -}}
+{{- range $n := $order -}}{{- $orderKeys = $orderKeys | append (partial "category-key.html" $n) -}}{{- end -}}
 {{- $items := slice -}}
 
 {{- with $root -}}
   {{- range $sec := .Sections -}}
     {{- $name := $sec.LinkTitle | default $sec.Title -}}
+    {{- $key := partial "category-key.html" $name -}}
     {{- $rank := 900 -}}
-    {{- range $i, $n := $order -}}
-      {{- if eq $n $name -}}{{- $rank = $i -}}{{- end -}}
+    {{- range $i, $n := $orderKeys -}}
+      {{- if eq $n $key -}}{{- $rank = $i -}}{{- end -}}
     {{- end -}}
 
     {{- $children := slice -}}
@@ -47,9 +51,10 @@
 {{- if not $items -}}
   {{- range $term := site.Taxonomies.categories -}}
     {{- $name := $term.Page.LinkTitle | default $term.Page.Title -}}
+    {{- $key := partial "category-key.html" $name -}}
     {{- $rank := 900 -}}
-    {{- range $i, $n := $order -}}
-      {{- if eq $n $name -}}{{- $rank = $i -}}{{- end -}}
+    {{- range $i, $n := $orderKeys -}}
+      {{- if eq $n $key -}}{{- $rank = $i -}}{{- end -}}
     {{- end -}}
     {{- $items = $items | append (dict
           "key"      (printf "%03d|%06d" $rank (sub 999999 (len $term.Pages)))

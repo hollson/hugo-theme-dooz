@@ -16,7 +16,7 @@ cover_position: "right"
 hero_image: "/assets/blog.jpg"
 weight: 11
 libraries: ["mermaid"]
-categories: ["Artificial Intelligence"]
+categories: ["ArtificialIntelligence"]
 tags: ["3DGS"]
 pinned: false
 archives: ["2026"]

@@ -14,7 +14,7 @@ enable_toc_content: false
 author: "Hollson"
 featured: true
 pinned: true
-categories: ["Writing Guides"]
+categories: ["WritingGuides"]
 archives: ["2026"]
 ---
 
@@ -208,7 +208,7 @@ Which modules appear in the sidebar is controlled by `sidebarHome`, `sidebarArti
 sidebarArticle = ["toc", "related", "recommended"]
 ```
 
-Category ordering is driven by `categoriesOrder`; anything not listed is appended at the end.
+Category ordering is driven by `categoriesOrder`; spaces in a name are ignored, so a display title (`Theme Demos`) and its directory (`ThemeDemos`) share one entry, and anything not listed is appended at the end.
 
 Colour presets are selected through `themeName`: `default`, `purple`, `navy`, `green`, `ocean`, `beacon`, `rose` and `autumn`. To hide the home hero and keep only the navigation, set `themeSlim` to `true`.
 

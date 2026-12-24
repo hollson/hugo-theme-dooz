@@ -2,7 +2,7 @@
 title: "🎨 主题示例2 - GitHub 原生"
 subtitle: "hugo-theme-dooz 配置参考"
 slug: "plain-github-config-reference"
-date: 2026-11-09T09:00:00+08:00
+date: 2026-11-02T09:00:00+08:00
 description: "主题示例（plain-github GitHub 原生）：一篇 README 式配置手册，演示参数表格、目录树、代码块、术语表与检查清单。"
 keywords: "GitHub 原生, 配置参考, README, Hugo 主题, 主题示例"
 draft: false
@@ -11,7 +11,7 @@ enable_toc: true
 enable_toc_content: false
 author: "Hollson"
 hero_image: "/assets/hero-sky.webp"
-categories: ["Theme Demos"]
+categories: ["ThemeDemos"]
 tags: ["Hugo","theme"]
 mdTheme: "plain-github"
 series: "主题示例"

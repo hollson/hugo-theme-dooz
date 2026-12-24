@@ -1,14 +1,17 @@
-{{- /* Category overview: names and counts, ordered by categoriesOrder; counts come from each taxonomy page. */ -}}
+{{- /* Category overview: names and counts, ordered by categoriesOrder (spaces in names are ignored);
+       counts come from each taxonomy page. */ -}}
 {{- $order := site.Params.categoriesOrder | default (slice) -}}
+{{- $orderKeys := slice -}}
+{{- range $name := $order -}}{{- $orderKeys = $orderKeys | append (partial "category-key.html" $name) -}}{{- end -}}
 {{- $terms := .Pages -}}
 {{- $sorted := slice -}}
-{{- range $name := $order -}}
+{{- range $name := $orderKeys -}}
     {{- range $terms -}}
-        {{- if eq .Title $name -}}{{- $sorted = $sorted | append . -}}{{- end -}}
+        {{- if eq (partial "category-key.html" .Title) $name -}}{{- $sorted = $sorted | append . -}}{{- end -}}
     {{- end -}}
 {{- end -}}
 {{- range $terms -}}
-    {{- if not (in $order .Title) -}}{{- $sorted = $sorted | append . -}}{{- end -}}
+    {{- if not (in $orderKeys (partial "category-key.html" .Title)) -}}{{- $sorted = $sorted | append . -}}{{- end -}}
 {{- end -}}
 {{- $total := len (where site.RegularPages "Type" "post") -}}
 <div class="tile is-child box">

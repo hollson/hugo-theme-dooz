@@ -2,7 +2,7 @@
 title: "🎨 主题示例10 - 节庆红"
 subtitle: "年末更新计划与春节放假安排"
 slug: "daily-festive-red-year-end"
-date: 2026-11-01T09:00:00+08:00
+date: 2026-11-10T09:00:00+08:00
 description: "主题示例（daily-festive-red 节庆红）：一篇节日公告与年末总结，演示公告卡片、数据表格、放假安排与订阅提示。"
 keywords: "节庆红, 年末总结, 放假安排, 公告, 主题示例"
 hero_image: "/assets/hero-sky.webp"
@@ -11,7 +11,7 @@ hide_toc: false
 enable_toc: true
 enable_toc_content: false
 author: "Hollson"
-categories: ["Theme Demos"]
+categories: ["ThemeDemos"]
 mdTheme: "daily-festive-red"
 tags: ["theme"]
 series: "主题示例"

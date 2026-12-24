@@ -13,6 +13,7 @@ All notable changes to Dooz are documented here. The format follows
 - **Category index page**: `/categories/` now renders a card grid of categories with post counts instead of redirecting home. Order follows `categoriesOrder`; the page reuses the standard list skeleton, sidebar included.
 - **Microsoft Clarity**: `params.analytics.clarity_project_id` loads Clarity alongside Baidu Tongji and GA4, sharing the same switch and local-preview skip.
 - **`noCategories`** i18n key for the empty state.
+- **`category-key.html`**: names in `categoriesOrder` are compared with spaces ignored, so a category's display title and its directory name rank the same in the navbar dropdown, the sidebar tree and `/categories/`.
 
 ### Changed
 

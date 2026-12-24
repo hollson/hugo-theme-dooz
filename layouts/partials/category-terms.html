@@ -3,16 +3,20 @@
 {{- $pages := slice -}}
 {{- $known := slice -}}
 
+{{- /* Names in categoriesOrder are compared with spaces ignored, so the display title and the
+       directory name of a category both match the same entry. */ -}}
 {{- range $order -}}
-  {{- $name := . -}}
-  {{- with site.GetPage (printf "/categories/%s" $name) -}}
-    {{- $pages = $pages | append . -}}
-    {{- $known = $known | append .Title -}}
+  {{- $key := partial "category-key.html" . -}}
+  {{- range $term := $taxonomy -}}
+    {{- if and (eq (partial "category-key.html" $term.Page.Title) $key) (not (in $known $key)) -}}
+      {{- $pages = $pages | append $term.Page -}}
+      {{- $known = $known | append $key -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 
 {{- range $taxonomy -}}
-  {{- if not (in $known .Page.Title) -}}
+  {{- if not (in $known (partial "category-key.html" .Page.Title)) -}}
     {{- $pages = $pages | append .Page -}}
   {{- end -}}
 {{- end -}}

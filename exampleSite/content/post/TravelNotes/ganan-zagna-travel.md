@@ -16,7 +16,7 @@ author: "Hollson"
 hero_image: "/post/zhagana.jpg"
 cover_image: "/post/zhagana.jpg"
 # cover_position: "right"
-categories: ["Travel Notes"]
+categories: ["TravelNotes"]
 tags: ["travel"]
 archives: ["2026"]
 ---

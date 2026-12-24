@@ -2,7 +2,7 @@
 title: "🎨 主题示例6 - 晚点编辑风"
 subtitle: "AI 应用层的第一轮洗牌"
 slug: "editorial-latepost-ai-shift"
-date: 2026-11-05T09:00:00+08:00
+date: 2026-11-06T09:00:00+08:00
 description: "主题示例（editorial-latepost 晚点编辑风）：一篇行业特稿，演示衬线正文、1.9 行高、01/02 分节、三线表与引语的排版。"
 keywords: "晚点编辑风, 行业特稿, AI 应用, 主题示例"
 draft: false
@@ -11,7 +11,7 @@ enable_toc: true
 enable_toc_content: false
 author: "Hollson"
 hero_image: "/assets/hero-sky.webp"
-categories: ["Theme Demos"]
+categories: ["ThemeDemos"]
 mdTheme: "editorial-latepost"
 tags: ["theme"]
 series: "主题示例"
