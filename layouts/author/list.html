@@ -7,7 +7,7 @@
 {{ $cats := .Site.Taxonomies.categories }}
 {{ $tags := .Site.Taxonomies.tags }}
 {{ $featured := where $pages "Params.featured" true }}
-{{- $qr := .Site.Params.wechat -}}
+{{- $qr := "" -}}
 {{- with .Site.Params.authorLinks -}}
 {{- range . }}{{ if eq (partial "social-key.html" .) "wechat" }}{{ $qr = .url }}{{ end }}{{ end -}}
 {{- end }}
@@ -23,9 +23,8 @@
                 {{ with .Site.Params.aphorism }}<p class="author-home-motto">{{ . }}</p>{{ end }}
                 {{- $mail := "" -}}
                 <div class="author-home-links">
-                    {{- $links := .Site.Params.authorLinks -}}
-                    {{- if $links -}}
-                    {{- range $links -}}
+                    {{- with .Site.Params.authorLinks -}}
+                    {{- range . -}}
                     {{- $key := partial "social-key.html" . -}}
                     {{- if and (ne $key "wechat") (ne $key "mail") -}}
                     <a class="author-home-link" href="{{ .url | default "" }}" target="_blank" rel="noopener me">{{ partial "icon.html" (dict "name" $key "size" 16) }}<span>{{ .name }}</span></a>
@@ -34,10 +33,6 @@
                     {{- $mail = cond (in $url "@") (printf "mailto:%s" $url) $url -}}
                     {{- end -}}
                     {{- end -}}
-                    {{- else -}}
-                    {{ with .Site.Params.github }}<a class="author-home-link" href="{{ . }}" target="_blank" rel="noopener me">{{ partial "icon.html" (dict "name" "github" "size" 16) }}<span>GitHub</span></a>{{ end }}
-                    {{ with .Site.Params.csdn }}<a class="author-home-link" href="{{ . }}" target="_blank" rel="noopener me">{{ partial "icon.html" (dict "name" "csdn" "size" 16) }}<span>CSDN</span></a>{{ end }}
-                    {{ with .Site.Params.cnblog }}<a class="author-home-link" href="{{ . }}" target="_blank" rel="noopener me">{{ partial "icon.html" (dict "name" "cnblog" "size" 16) }}<span>CNBlog</span></a>{{ end }}
                     {{- end }}
                     {{ with .Site.Params.email }}{{ $mail = printf "mailto:%s" . }}{{ end }}
                 </div>

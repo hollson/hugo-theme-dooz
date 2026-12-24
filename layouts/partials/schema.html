@@ -6,10 +6,6 @@
 {{- range . -}}
 {{- with .url }}{{ if hasPrefix . "http" }}{{ $sameAs = $sameAs | append . }}{{ end }}{{ end -}}
 {{- end -}}
-{{- else -}}
-{{- range (slice .Site.Params.github .Site.Params.csdn .Site.Params.cnblog) -}}
-{{- with . }}{{ $sameAs = $sameAs | append . }}{{ end -}}
-{{- end -}}
 {{- end -}}
 {{- $desc := .Description | default .Summary | default .Site.Params.description -}}
 {{- $image := "" -}}
@@ -19,7 +15,7 @@
 {{- /* One Person entity shared by every page through @id; brand data stays site-side. */ -}}
 {{- $root := strings.TrimSuffix "/" .Site.BaseURL -}}
 {{- $personID := printf "%s/#person" $root -}}
-{{- $person := dict "@type" "Person" "@id" $personID "name" $author "url" ($root | default .Site.Params.github) -}}
+{{- $person := dict "@type" "Person" "@id" $personID "name" $author "url" $root -}}
 {{- with .Site.Params.alternateName }}{{ $person = merge $person (dict "alternateName" .) }}{{ end -}}
 {{- with $sameAs }}{{ $person = merge $person (dict "sameAs" .) }}{{ end -}}
 {{- if .IsHome -}}

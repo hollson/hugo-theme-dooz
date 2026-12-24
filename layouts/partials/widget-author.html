@@ -1,11 +1,4 @@
 {{- $links := .Site.Params.authorLinks -}}
-{{- if not $links -}}
-  {{- $links = slice -}}
-  {{- with .Site.Params.github }}{{ $links = $links | append (dict "name" "GitHub" "url" .) }}{{ end -}}
-  {{- with .Site.Params.wechat }}{{ $links = $links | append (dict "name" (i18n "authorWechat") "icon" "wechat" "url" .) }}{{ end -}}
-  {{- with .Site.Params.csdn }}{{ $links = $links | append (dict "name" "CSDN" "icon" "csdn" "url" .) }}{{ end -}}
-  {{- with .Site.Params.cnblog }}{{ $links = $links | append (dict "name" "cnblogs" "icon" "cnblog" "url" .) }}{{ end -}}
-{{- end -}}
 
 {{- $qr := "" -}}
 <div id="widget_author" class="card">
