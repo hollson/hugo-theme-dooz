@@ -152,7 +152,7 @@ enableEmoji = true                         # Enable :emoji: shorthand
   footerSocial = [
     { name = "Cloudflare", url = "https://www.cloudflare.com" },
     { name = "Netlify", url = "https://www.netlify.com" },
-    { name = "X", url = "https://x.com/hollson" },
+    { name = "X", url = "https://x.com/shongshengs" },
     { name = "LinkedIn", url = "https://www.linkedin.com/in/hollson" },
   ]
 
