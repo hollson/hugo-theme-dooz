@@ -646,6 +646,11 @@
         transition: transform 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
     }
 
+    /* While a finger drags the drawer, position comes from the inline transform only */
+    .site-header #nav-menu.is-dragging {
+        transition: none;
+    }
+
     body.nav-open {
         overflow: hidden;
     }

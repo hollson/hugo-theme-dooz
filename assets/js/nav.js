@@ -222,10 +222,11 @@
 
     if (scrim) scrim.addEventListener('click', function () { setOpen(false); });
 
-    /* Touch gestures: a right swipe opens the drawer, a left swipe steps back inside it.
-       The screen edge belongs to the system back gesture, so opening starts a little inwards,
-       and horizontal scrollers keep their own swipe. */
-    var swipe = null;
+    /* Touch gestures: the drawer follows the finger. A right swipe anywhere on the page pulls it in
+       (clear of the system back edge); a left swipe inside it pushes it back. Release snaps by distance.
+       Horizontal scrollers keep their own swipe. */
+    var drag = null;
+    var swallowClick = false;
 
     function drawerWidth() {
         return window.matchMedia('(max-width: 1023px)').matches;
@@ -237,42 +238,91 @@
         ));
     }
 
+    /* progress: 0 = fully closed, 1 = fully open */
+    function paintDrawer(progress) {
+        var width = menu.offsetWidth || 1;
+        menu.style.transition = 'none';
+        menu.style.visibility = 'visible';
+        menu.style.transform = 'translate3d(' + ((progress - 1) * width).toFixed(1) + 'px, 0, 0)';
+        if (scrim) {
+            scrim.style.opacity = progress.toFixed(3);
+            scrim.style.pointerEvents = 'none';
+        }
+    }
+
+    /* Hand the position back to the classes and let the transition finish the move from where it is */
+    function settleDrawer(open) {
+        var width = menu.offsetWidth || 1;
+        var target = open ? 'translate3d(0, 0, 0)' : 'translate3d(-' + width + 'px, 0, 0)';
+        menu.classList.remove('is-dragging');
+        menu.style.transition = '';
+        menu.style.visibility = '';
+        if (scrim) {
+            scrim.style.opacity = '';
+            scrim.style.pointerEvents = '';
+        }
+        setOpen(open);
+        /* Next frame, so the restored transition applies to the last step instead of snapping */
+        window.requestAnimationFrame(function () {
+            menu.style.transform = target;
+        });
+        window.setTimeout(function () { menu.style.transform = ''; }, 400);
+    }
+
     document.addEventListener('touchstart', function (e) {
         if (!drawerWidth() || e.touches.length !== 1) return;
+        swallowClick = false;
         var touch = e.touches[0];
-        if (menu.classList.contains('is-active')) {
-            if (menu.contains(e.target)) {
-                swipe = { x: touch.clientX, y: touch.clientY, mode: 'close' };
-            }
+        var open = menu.classList.contains('is-active');
+        if (open) {
+            if (!menu.contains(e.target)) return;
+        } else if (touch.clientX < 24 || inScroller(e.target)) {
             return;
         }
-        /* 24-80px from the left: clear of the system edge, still easy to reach with a thumb */
-        if (touch.clientX < 24 || touch.clientX > 80 || inScroller(e.target)) return;
-        swipe = { x: touch.clientX, y: touch.clientY, mode: 'open' };
+        drag = { x: touch.clientX, y: touch.clientY, open: open, axis: null, progress: open ? 1 : 0 };
     }, { passive: true });
 
     document.addEventListener('touchmove', function (e) {
-        if (!swipe) return;
+        if (!drag) return;
         var touch = e.touches[0];
-        var dx = touch.clientX - swipe.x;
-        if (Math.abs(touch.clientY - swipe.y) > Math.abs(dx)) { swipe = null; return; }
-        if (swipe.mode === 'open' && dx > 60) {
-            swipe = null;
-            burger.click();
-            return;
+        var dx = touch.clientX - drag.x;
+        var dy = touch.clientY - drag.y;
+        if (!drag.axis) {
+            if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+            /* One clean axis per gesture: a vertical scroll is never half a drawer */
+            drag.axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
+            if (drag.axis === 'y') { drag = null; return; }
+            menu.classList.add('is-dragging');
+            document.body.classList.add('nav-open');
         }
-        if (swipe.mode === 'close' && dx < -60) {
-            swipe = null;
-            var back = menu.querySelector('.nav-catmenu-back');
-            /* Sub-level first, then the category layer, then the drawer itself */
-            if (menu.classList.contains('is-cat') && back) back.click();
-            else setOpen(false);
-        }
-    }, { passive: true });
+        e.preventDefault();
+        var width = menu.offsetWidth || 1;
+        drag.progress = Math.max(0, Math.min(1, (drag.open ? width + dx : dx) / width));
+        paintDrawer(drag.progress);
+    }, { passive: false });
 
-    ['touchend', 'touchcancel'].forEach(function (ev) {
-        document.addEventListener(ev, function () { swipe = null; }, { passive: true });
-    });
+    function endDrag() {
+        if (!drag) return;
+        var moved = drag.axis === 'x';
+        var keepOpen = drag.progress > 0.5;
+        drag = null;
+        menu.classList.remove('is-dragging');
+        if (!moved) return;
+        /* A swipe must not also count as a tap on whatever sits under the finger */
+        swallowClick = true;
+        window.setTimeout(function () { swallowClick = false; }, 400);
+        settleDrawer(keepOpen);
+    }
+
+    document.addEventListener('touchend', endDrag, { passive: true });
+    document.addEventListener('touchcancel', endDrag, { passive: true });
+
+    document.addEventListener('click', function (e) {
+        if (!swallowClick) return;
+        swallowClick = false;
+        e.preventDefault();
+        e.stopPropagation();
+    }, true);
 
     var closeBtn = menu.querySelector('.nav-drawer-close');
     if (closeBtn) {
