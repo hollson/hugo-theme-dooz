@@ -12,6 +12,8 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
     }
 
+    var themed = [];
+
     document.querySelectorAll('.code-block').forEach(function (block) {
         if ((block.dataset.lang || '').toLowerCase() !== 'mermaid') return;
         var code = block.querySelector('code[data-lang]') || block.querySelector('.code-body code');
@@ -19,7 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var container = document.createElement('div');
         container.className = 'mermaid';
         container.textContent = mermaidSource(code);
-        applyCanvas(container);
+        themed.push({ node: container, vars: applyCanvas(container) });
         block.replaceWith(container);
     });
 
@@ -27,18 +29,43 @@ document.addEventListener('DOMContentLoaded', function () {
         var container = document.createElement('div');
         container.className = 'mermaid';
         container.textContent = code.textContent;
-        applyCanvas(container);
+        themed.push({ node: container, vars: applyCanvas(container) });
         code.parentElement.replaceWith(container);
     });
 
-    // A diagram may ask for its own canvas ("background" in an init directive). Mermaid ignores that
-    // value, so it is painted here; without it a dark-theme diagram sits on the light card and the
-    // labels wash out.
+    // A diagram may ask for its own colours in an init directive. Mermaid keeps only "background"
+    // and drops the rest, so a custom canvas would still get the theme's own fills on top of it.
+    // The declared values are parsed here and painted onto the rendered diagram afterwards.
     function applyCanvas(container) {
-        var match = /"background"\s*:\s*"([^"]+)"/.exec(container.textContent);
-        if (!match) return;
-        container.dataset.bg = match[1];
-        container.style.backgroundColor = match[1];
+        var vars = {};
+        var re = /"(background|primaryColor|primaryBorderColor|primaryTextColor|lineColor)"\s*:\s*"([^"]+)"/g;
+        var match;
+        while ((match = re.exec(container.textContent)) !== null) vars[match[1]] = match[2];
+        if (vars.background) {
+            container.dataset.bg = vars.background;
+            container.style.backgroundColor = vars.background;
+        }
+        return vars;
+    }
+
+    var NODE_SHAPES = 'g.node rect, g.node circle, g.node ellipse, g.node polygon, g.node path';
+    /* A label is a span holding a <p>, which the site's own paragraph colour would otherwise win */
+    var NODE_TEXT = 'g.node text, g.node .nodeLabel, g.node .nodeLabel *';
+
+    function paintVars(container, vars) {
+        var svg = container.querySelector('svg');
+        if (!svg) return;
+        var paint = [
+            [vars.primaryColor, NODE_SHAPES, 'fill'],
+            [vars.primaryBorderColor, NODE_SHAPES, 'stroke'],
+            [vars.primaryTextColor, NODE_TEXT, 'color'],
+            [vars.primaryTextColor, NODE_TEXT, 'fill'],
+            [vars.lineColor, '.edgePath path, .flowchart-link, marker path', 'stroke']
+        ];
+        paint.forEach(function (rule) {
+            if (!rule[0]) return;
+            svg.querySelectorAll(rule[1]).forEach(function (el) { el.style[rule[2]] = rule[0]; });
+        });
     }
 
     // Fallback: strip a line-number column, if any, before reading the text so mermaid does not parse it
@@ -54,25 +81,40 @@ document.addEventListener('DOMContentLoaded', function () {
     var diagrams = Array.prototype.slice.call(document.querySelectorAll('.mermaid'));
     if (!diagrams.length) return;
 
-    // Phones: render at the diagram's own size and let the container scroll.
-    // Fitting a wide or dark-themed diagram to the viewport shrinks the labels into a blob.
-    function unlockDiagramSize(node) {
+    // A diagram up to 1.35x the available width is scaled to fit, anything wider keeps its own size
+    // and scrolls: below that the labels stay above 12px, beyond it they shrink into a blur.
+    function sizeDiagram(node) {
         var svg = node.querySelector('svg');
         if (!svg || !svg.viewBox || !svg.viewBox.baseVal || !svg.viewBox.baseVal.width) return;
         var box = svg.viewBox.baseVal;
-        svg.style.maxWidth = 'none';
-        svg.setAttribute('width', Math.round(box.width));
+        var natural = Math.round(box.width);
+        var avail = node.clientWidth - 24; // the container's horizontal padding
+        svg.setAttribute('width', natural);
         svg.setAttribute('height', Math.round(box.height));
-        node.classList.add('mermaid-scroll');
+        if (avail > 0 && natural <= avail * 1.35) {
+            node.classList.remove('mermaid-scroll');
+            svg.style.maxWidth = '100%';
+            svg.style.height = 'auto';
+        } else {
+            node.classList.add('mermaid-scroll');
+            svg.style.maxWidth = 'none';
+        }
     }
 
     window.mermaid.initialize({
         startOnLoad: false,
         theme: {{ .Site.Params.mermaidTheme | default "default" | jsonify | safeJS }},
+        /* The same stack as the page: mermaid measures labels with this font, so a fallback would
+           make boxes too narrow for their own text */
+        fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif',
         securityLevel: 'loose'
     });
     window.mermaid.run({ nodes: diagrams }).then(function () {
-        if (window.matchMedia('(max-width: 768px)').matches) diagrams.forEach(unlockDiagramSize);
+        themed.forEach(function (item) {
+            paintVars(item.node, item.vars);
+            sizeDiagram(item.node);
+        });
+        document.dispatchEvent(new Event('dooz:figure-layout'));
     }).catch(function (error) {
         console.error('Failed to render Mermaid diagrams.', error);
     });

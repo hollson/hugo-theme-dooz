@@ -1,0 +1,171 @@
+<script>
+// Figures wider than the column scroll sideways; the ones that do can also be opened full screen,
+// where they zoom by pinch, wheel or double tap and pan by dragging.
+(function () {
+    var figures = null;
+    var overlay = null;
+    var stage = null;
+    var scale = 1;
+    var x = 0;
+    var y = 0;
+    var drag = null;
+    var pinch = null;
+    var tap = 0;
+
+    function paint() {
+        stage.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + scale + ')';
+    }
+
+    // Shrink to fit only while that stays readable; anything far wider opens at 1:1 and is panned
+    function fit() {
+        var width = stage.offsetWidth || 1;
+        var height = stage.offsetHeight || 1;
+        var toFit = Math.min((window.innerWidth * 0.94) / width, (window.innerHeight * 0.86) / height);
+        scale = toFit >= 0.75 ? Math.min(1, toFit) : 1;
+        // Overflowing content starts at its top-left corner, so the first part is the one on screen
+        x = width * scale > window.innerWidth ? 12 : (window.innerWidth - width * scale) / 2;
+        y = height * scale > window.innerHeight ? 12 : (window.innerHeight - height * scale) / 2;
+        paint();
+    }
+
+    function zoomAt(clientX, clientY, next) {
+        next = Math.max(0.4, Math.min(8, next));
+        x = clientX - (clientX - x) * next / scale;
+        y = clientY - (clientY - y) * next / scale;
+        scale = next;
+        paint();
+    }
+
+    function close() {
+        if (!overlay) return;
+        overlay.hidden = true;
+        stage.innerHTML = '';
+        document.documentElement.classList.remove('is-zoomed');
+    }
+
+    function open(source) {
+        if (!overlay) build();
+        var card = window.getComputedStyle(source);
+        var copy = source.cloneNode(true);
+        copy.classList.remove('is-overflow', 'is-more-right');
+        copy.style.background = card.backgroundColor;
+        copy.style.borderRadius = '10px';
+        copy.style.padding = '1rem';
+        stage.innerHTML = '';
+        stage.appendChild(copy);
+        overlay.hidden = false;
+        document.documentElement.classList.add('is-zoomed');
+        stage.style.transform = 'none';
+        fit();
+    }
+
+    function build() {
+        overlay = document.createElement('div');
+        overlay.className = 'figure-zoom';
+        overlay.hidden = true;
+        overlay.innerHTML = '<button class="figure-zoom-close" type="button" aria-label="Close">&times;</button>' +
+            '<div class="figure-zoom-stage"></div>';
+        document.body.appendChild(overlay);
+        stage = overlay.querySelector('.figure-zoom-stage');
+        overlay.querySelector('.figure-zoom-close').addEventListener('click', close);
+        overlay.addEventListener('click', function (event) {
+            if (event.target === overlay) close();
+        });
+        overlay.addEventListener('wheel', function (event) {
+            event.preventDefault();
+            zoomAt(event.clientX, event.clientY, scale * (event.deltaY < 0 ? 1.12 : 0.9));
+        }, { passive: false });
+        overlay.addEventListener('touchstart', function (event) {
+            if (event.touches.length === 2) {
+                var a = event.touches[0];
+                var b = event.touches[1];
+                pinch = { distance: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), scale: scale };
+                drag = null;
+            } else if (event.touches.length === 1) {
+                var touch = event.touches[0];
+                drag = { x: touch.clientX, y: touch.clientY, left: x, top: y };
+            }
+        }, { passive: false });
+        overlay.addEventListener('touchmove', function (event) {
+            event.preventDefault();
+            if (event.touches.length === 2 && pinch) {
+                var a = event.touches[0];
+                var b = event.touches[1];
+                var distance = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) || 1;
+                zoomAt((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2, pinch.scale * distance / pinch.distance);
+            } else if (drag) {
+                var touch = event.touches[0];
+                x = drag.left + touch.clientX - drag.x;
+                y = drag.top + touch.clientY - drag.y;
+                paint();
+            }
+        }, { passive: false });
+        overlay.addEventListener('touchend', function (event) {
+            if (pinch) {
+                pinch = null;
+                drag = null;
+                return;
+            }
+            if (!drag) return;
+            var touch = event.changedTouches[0];
+            var moved = Math.abs(touch.clientX - drag.x) + Math.abs(touch.clientY - drag.y) > 8;
+            drag = null;
+            if (moved) return;
+            var now = Date.now();
+            if (now - tap < 320) {
+                zoomAt(touch.clientX, touch.clientY, scale > 1.05 ? 1 : 2.4);
+                tap = 0;
+            } else {
+                tap = now;
+            }
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !overlay.hidden) close();
+        });
+    }
+
+    // A figure that still hides content on the right keeps an edge shadow as a scroll hint
+    function mark(figure) {
+        figure.classList.toggle('is-overflow', figure.scrollWidth - figure.clientWidth > 4);
+        figure.classList.toggle(
+            'is-more-right',
+            figure.scrollWidth - figure.clientWidth - figure.scrollLeft > 4
+        );
+        if (figure.dataset.zoomable) return;
+        figure.dataset.zoomable = '1';
+        figure.addEventListener('scroll', function () {
+            figure.classList.toggle(
+                'is-more-right',
+                figure.scrollWidth - figure.clientWidth - figure.scrollLeft > 4
+            );
+        }, { passive: true });
+        figure.addEventListener('click', function () {
+            if (!figure.classList.contains('is-overflow')) return;
+            if (String(window.getSelection())) return;
+            open(figure);
+        });
+    }
+
+    function refresh() {
+        if (figures) Array.prototype.forEach.call(figures, mark);
+    }
+
+    // The mermaid partial turns code blocks into figures on DOMContentLoaded, so this script has to
+    // wait for that listener to run rather than query at parse time.
+    function init() {
+        figures = document.querySelectorAll('.content .mermaid, .content .katex-display');
+        refresh();
+        document.addEventListener('dooz:figure-layout', refresh);
+        window.addEventListener('resize', refresh, { passive: true });
+        // KaTeX fonts and the mermaid render land after this script
+        window.setTimeout(refresh, 600);
+        window.setTimeout(refresh, 1600);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script>

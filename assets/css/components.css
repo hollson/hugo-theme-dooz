@@ -2347,6 +2347,68 @@ article.post-list-item:hover {
     padding: 0.15em 0;
 }
 
+/* A figure that still hides content on the right keeps a shadow as a scroll hint */
+.content .mermaid.is-more-right,
+.content .katex-display.is-more-right {
+    box-shadow: inset -18px 0 16px -16px rgba(0, 0, 0, 0.35);
+}
+
+/* Scrollable figures open full screen on click */
+.content .mermaid.is-overflow,
+.content .katex-display.is-overflow {
+    cursor: zoom-in;
+}
+
+.figure-zoom {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: rgba(10, 12, 16, 0.96);
+    color: #f2f4f8;
+    touch-action: none;
+}
+
+.figure-zoom[hidden] {
+    display: none;
+}
+
+.figure-zoom-stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+}
+
+.figure-zoom-stage svg {
+    max-width: none;
+    height: auto;
+}
+
+.figure-zoom-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+html.is-zoomed {
+    overflow: hidden;
+}
+
 
 /* Comments: breathing room from the body */
 .comments {

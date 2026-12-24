@@ -230,6 +230,10 @@
     var swallowClick = false;
     var dragFrame = 0;
     var settleTimer = 0;
+    /* Release past 30% of the travel opens, and so does a quick flick over a short distance */
+    var SNAP = 0.3;
+    var FLICK = 0.45;
+    var FLICK_MIN = 24;
 
     function drawerWidth() {
         return window.matchMedia('(max-width: 1023px)').matches;
@@ -309,6 +313,9 @@
         drag = {
             x: touch.clientX,
             y: touch.clientY,
+            lastX: touch.clientX,
+            lastT: Date.now(),
+            vx: 0,
             open: open,
             axis: null,
             mode: open ? 'close' : null,
@@ -322,6 +329,12 @@
         var touch = e.touches[0];
         var dx = touch.clientX - drag.x;
         var dy = touch.clientY - drag.y;
+        var now = Date.now();
+        if (now - drag.lastT >= 8) {
+            drag.vx = (touch.clientX - drag.lastX) / (now - drag.lastT);
+            drag.lastX = touch.clientX;
+            drag.lastT = now;
+        }
         if (!drag.axis) {
             if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
             /* One clean axis per gesture: a vertical scroll is never half a drawer */
@@ -351,9 +364,14 @@
         if (!drag) return;
         var moved = drag.axis === 'x';
         var mode = drag.mode;
-        var keepOpen = drag.progress > 0.5;
         var width = drag.width;
         var progress = drag.progress;
+        /* A flick decides before the finger covers half the distance, but only if it just happened */
+        var quick = Date.now() - drag.lastT < 120;
+        var flick = quick && Math.abs(drag.vx) > FLICK && Math.abs(drag.lastX - drag.x) > FLICK_MIN;
+        var rightward = drag.vx > 0;
+        /* A flick settles the gesture by its direction; without one, distance decides */
+        var keepOpen = flick ? (mode === 'open-cat' ? !rightward : rightward) : progress > SNAP;
         drag = null;
         if (dragFrame) {
             window.cancelAnimationFrame(dragFrame);
