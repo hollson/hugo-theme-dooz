@@ -6,6 +6,7 @@
 {{ $pages := where .Site.RegularPages "Section" "post" }}
 {{ $cats := .Site.Taxonomies.categories }}
 {{ $tags := .Site.Taxonomies.tags }}
+{{ $featured := where $pages "Params.featured" true }}
 <div id="layout" class="columns page-layout">
     <div class="column is-1"></div>
     <main id="main" class="column is-10 page-main">
@@ -28,6 +29,7 @@
                 <div class="author-home-stat"><b>{{ len $pages }}</b><span>{{ i18n "authorPosts" }}</span></div>
                 <div class="author-home-stat"><b>{{ len $cats }}</b><span>{{ i18n "categories" }}</span></div>
                 <div class="author-home-stat"><b>{{ len $tags }}</b><span>{{ i18n "tags" }}</span></div>
+                <a class="author-home-stat" href='{{ "featured/" | relURL }}'><b>{{ len $featured }}</b><span>{{ i18n "featured" }}</span></a>
             </div>
 
             {{ with $cats }}

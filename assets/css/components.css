@@ -3076,6 +3076,16 @@ article.post-list-item:hover {
     color: var(--c-meta);
 }
 
+a.author-home-stat {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+a.author-home-stat:hover span {
+    color: var(--c-accent);
+}
+
 /* — categories — */
 .author-home-sec {
     margin-top: 1.05rem;
