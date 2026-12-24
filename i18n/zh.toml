@@ -288,9 +288,6 @@ other = "这是一条示例评论，用来预览评论区的排版效果。"
 other = "预览效果：填写 Giscus 配置后显示真实评论。"
 
 
-[authorPosts]
-other = "文章"
-
 
 [authorWechat]
 other = "扫码加微信"
@@ -304,4 +301,8 @@ other = "还没有精选文章"
 [listPostsUnit]
 other = "篇文章"
 
+[authorPosts]
+other = "文章"
 
+[authorInterests]
+other = "兴趣"

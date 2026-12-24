@@ -293,9 +293,6 @@ other = "This is a sample comment that previews how the comment area looks."
 other = "Preview only: configure Giscus to load real comments."
 
 
-[authorPosts]
-other = "Posts"
-
 
 [authorWechat]
 other = "Scan to add WeChat"
@@ -309,4 +306,8 @@ other = "No featured posts yet"
 [listPostsUnit]
 other = "posts"
 
+[authorPosts]
+other = "Posts"
 
+[authorInterests]
+other = "Interests"

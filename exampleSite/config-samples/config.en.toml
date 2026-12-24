@@ -38,6 +38,7 @@ enableEmoji = true                         # Enable :emoji: shorthand
   city = "New York"                        # City shown on the author card
   avatar = "assets/avatar.jpg"             # Author avatar
   aphorism = "Write code. Live life."   # One-liner on the author card
+  interests = ["Photography", "Travel", "Music", "Hiking", "Reading", "Coffee"]   # Chips on the profile page
 
   # ------------------------------------------------------------
   # 2.2 Logo (navbar + footer)

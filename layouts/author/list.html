@@ -53,13 +53,11 @@
                 <a class="author-home-stat" href='{{ "featured/" | relURL }}'><b>{{ len $featured }}</b><span>{{ i18n "featured" }}</span></a>
             </div>
 
-            {{ with $cats }}
+            {{ with .Site.Params.interests }}
             <div class="author-home-sec">
-                <h2>{{ i18n "categories" }}</h2>
-                <div class="author-home-cats">
-                    {{ range .ByCount }}
-                    <a class="author-home-cat" href="{{ .Page.RelPermalink }}"><span>{{ .Page.Title }}</span><em>{{ .Count }}</em></a>
-                    {{ end }}
+                <h2>{{ i18n "authorInterests" }}</h2>
+                <div class="author-home-tags">
+                    {{ range . }}<span class="author-home-chip">{{ . }}</span>{{ end }}
                 </div>
             </div>
             {{ end }}
