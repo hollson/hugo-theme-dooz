@@ -1,5 +1,5 @@
 ---
-title: "About the Author"
+title: "About Author"
 date: 2020-03-20
 archives: ""
 author: "Demo Author"
