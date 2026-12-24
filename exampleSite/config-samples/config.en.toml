@@ -35,16 +35,16 @@ enableEmoji = true                         # Enable :emoji: shorthand
   favicon = "assets/favicon.ico"           # Site icon; falls back to assets/favicon.ico
   author = "Hollson"                       # Author name: author card, bylines
   email = "hello@example.com"              # Contact email
-  city = "Xi'an"                           # City shown on the author card
+  city = "New York"                        # City shown on the author card
   avatar = "assets/avatar.jpg"             # Author avatar
   aphorism = "Write code. Live life."   # One-liner on the author card
 
   # ------------------------------------------------------------
   # 2.2 Logo (navbar + footer)
   # ------------------------------------------------------------
-  logo = "assets/logo.png"                 # Image logo, takes precedence over logoText
-  logoFooter = ""                            # Footer logo, empty = reuse logo
-  logoText = "Dooz"                        # Text logo
+  logo = "assets/logo.png"                        # Image logo, takes precedence over logoText
+  logoFooter = ""                                 # Footer logo, empty = reuse logo
+  logoText = "Dooz"                               # Text logo
   logoFontFamily = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif'  # Font stack
   logoFontWeight = 980                     # Font weight
   repo = "https://github.com/hollson/hugo-theme-dooz"   # Navbar repo button
@@ -59,18 +59,16 @@ enableEmoji = true                         # Enable :emoji: shorthand
   # ------------------------------------------------------------
   # 2.3 Social links (leave empty or comment out to hide an entry)
   # ------------------------------------------------------------
-  github = "https://github.com/hollson"                # GitHub
-  csdn = ""                                            # CSDN (CN platform)
-  cnblog = ""                                          # CNBlogs (CN platform)
-  wechat = ""                                          # WeChat QR image, e.g. assets/dooz_qr.png
-  # Author-card icons (sidebar). Independent of the footer lists.
+  # The one place for social entries: the author card, the author page and the
+  # JSON-LD all read this list. Each entry is { name, url } plus an optional
+  # `icon`; footerSocial below is a separate, icon-less footer list.
   # Recognized names: github, x (twitter), linkedin, mastodon, stackoverflow,
   # devto, reddit, rss, mail (email), wechat, csdn, cnblog. Anything else
-  # renders a generic link icon; use `icon = "..."` to override the icon
-  # while keeping a friendly label.
+  # renders a generic link icon, and `icon = "..."` lets you keep a friendly
+  # label. A wechat entry takes a QR image path and opens it in a modal.
   authorLinks = [
     { name = "GitHub",   url = "https://github.com/hollson" },
-    { name = "X",        url = "https://x.com/hollson" },
+    { name = "X",        url = "https://x.com/shongshengs" },
     { name = "LinkedIn", url = "https://www.linkedin.com/in/hollson" },
     { name = "RSS",      url = "/index.xml" },
   ]
@@ -79,7 +77,8 @@ enableEmoji = true                         # Enable :emoji: shorthand
   # 2.4 Theme announcement (broadcast from the theme author, not your own notice)
   # ------------------------------------------------------------
   themeAnnouncement = true                # On by default; checked at most once per day, non-blocking
-  # themeAnnouncementURL = "https://example.com/announcement.json"      # Optional: broadcast from a remote JSON
+  # Data comes from the theme's bundled assets/announcement.json (shipped with each release).
+  # Set themeAnnouncementURL only to redirect it to a remote JSON for one-off broadcasts.
 
   # ------------------------------------------------------------
   # 2.5 Home hero and copy
@@ -147,7 +146,8 @@ enableEmoji = true                         # Enable :emoji: shorthand
   # Build credit line (Markdown links allowed)
   footerCredit = "Built with [Hugo](https://gohugo.io) and [Dooz](https://github.com/hollson/hugo-theme-dooz)"
 
-  # Footer social entries. Must be set explicitly; placeholders appear otherwise.
+  # Footer text links: plain labels, no icons, and never filled from authorLinks.
+  # Must be set explicitly; placeholders appear otherwise.
   footerSocial = [
     { name = "GitHub", url = "https://github.com/hollson" },
     { name = "X", url = "https://x.com/hollson" },
@@ -173,8 +173,12 @@ enableEmoji = true                         # Enable :emoji: shorthand
   # ------------------------------------------------------------
   # 2.8 SEO
   # ------------------------------------------------------------
-  homeTitle = "A blog worth coming back to"          # Home browser title suffix
+  # Browser title suffix on the home page: "<site title> | <homeTitle>", keep it under ~45 chars.
+  homeTitle = "A blog worth coming back to"
+  # Comma-separated, used when a page sets no keywords; 5-8 terms is enough.
   keywords = "Hugo theme, Dooz, blog theme, Markdown, typography, static site, bilingual"
+  # Meta description for the whole site and the JSON-LD fallback: a pitch, not a feature list.
+  # Aim for 150-160 chars, plain words, short clauses a stranger can repeat.
   description = "Dooz is a quiet place to write and an easy place to read: type follows the words, colour follows the mood, and every page looks the way it was meant to."
   # Optional brand aliases for the JSON-LD alternateName field
   # alternateName = ["Short name", "English name"]

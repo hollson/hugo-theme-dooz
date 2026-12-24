@@ -2,8 +2,14 @@
 {{- $author := .Site.Params.author | default .Site.Title -}}
 {{- $siteURL := .Site.BaseURL -}}
 {{- $sameAs := slice -}}
+{{- with .Site.Params.authorLinks -}}
+{{- range . -}}
+{{- with .url }}{{ if hasPrefix . "http" }}{{ $sameAs = $sameAs | append . }}{{ end }}{{ end -}}
+{{- end -}}
+{{- else -}}
 {{- range (slice .Site.Params.github .Site.Params.csdn .Site.Params.cnblog) -}}
 {{- with . }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+{{- end -}}
 {{- end -}}
 {{- $desc := .Description | default .Summary | default .Site.Params.description -}}
 {{- $image := "" -}}

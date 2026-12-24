@@ -31,9 +31,6 @@ other = "选项卡"
 [pagination]
 other = "分页导航"
 
-[gotoPage]
-other = "前往第 {{.Count}} 页"
-
 [codeCollapse]
 other = "收起"
 
@@ -134,9 +131,6 @@ other = "更多标签"
 
 [termCount]
 other = "{{.Count}} 个条目"
-
-[termPostCount]
-other = "共 {{.Count}} 篇文章"
 
 [termPinned]
 other = "置顶"
@@ -316,7 +310,4 @@ other = "还没有精选文章"
 [listPostsUnit]
 other = "篇文章"
 
-
-[listSpan]
-other = "时间跨度"
 

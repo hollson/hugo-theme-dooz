@@ -1,5 +1,5 @@
-# Dooz 示例站配置（中文）— 复制到站点根目录并命名为 config.toml（若已有 config/ 目录需先移走）；
-# 英文版见 config-samples/config.en.toml。
+# Dooz 示例配置（中文）— 复制到站点根目录并命名为 config.toml（若已有 config/ 目录需先移走）；
+# 英文版：config.en.toml。
 
 # ==============================================================
 # 1. 站点基础（Hugo 顶层配置）
@@ -8,7 +8,7 @@ baseURL = "https://example.com/"           # 站点根地址，必须以协议�
 title = "Dooz·乐园"                         # 站点标题，显示在浏览器标签和 hero 区
 theme = "hugo-theme-dooz"                  # 使用的主题目录名（themes/ 下）
 locale = "zh-CN"                           # 语言/地区代码(zh-CN / en-US) ，用于日期、数字等
-defaultContentLanguage = "zh"              # 默认内容语言（zh/en），用于 i18n 多语言
+defaultContentLanguage = "zh"              # 默认内容语言（zh/en），用于 i18n
 hasCJKLanguage = true                      # 中日韩语言：影响摘要字数统计等
 enableEmoji = true                         # 支持 :emoji: 简写
 
@@ -35,18 +35,18 @@ enableEmoji = true                         # 支持 :emoji: 简写
   favicon = "assets/favicon.ico"           # 站点图标，留空则用默认 assets/favicon.ico
   author = "Hollson"                       # 作者名，显示在作者卡片、署名等处
   email = "hello@example.com"              # 联系邮箱
-  city = "Xian"                            # 所在城市，显示在作者卡片
+  city = "BeiJing"                         # 所在城市，显示在作者卡片
   avatar = "assets/avatar.jpg"             # 作者头像
-  aphorism = "写代码，也写生活"              # 作者格言，显示在作者卡片
+  aphorism = "写代码，也写生活"               # 作者格言，显示在作者卡片
 
   # ------------------------------------------------------------
   # 2.2 站点 Logo（导航 + 页脚）
   # ------------------------------------------------------------
   logo = "assets/logo.png"                 # 图片 Logo，优先级高于 logoText
-  logoFooter = ""                            # 页脚 Logo，留空则沿用 logo
+  logoFooter = ""                          # 页脚 Logo，留空则沿用 logo
   logoText = "Dooz"                        # 文字 Logo
   logoFontFamily = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif'  # 字体栈
-  logoFontWeight = 980                     # 字重,即字体加粗
+  logoFontWeight = 980                     # 字重，即字体加粗
   repo = "https://github.com/hollson/hugo-theme-dooz"   # 导航栏主题按钮
 
   # 主题色预设：default（松烟） | purple（檀几） | navy（夜航） | green（竹露） | ocean（深海） | beacon（烽火） | rose（樱雾） | autumn（金秋）
@@ -57,16 +57,14 @@ enableEmoji = true                         # 支持 :emoji: 简写
   themeSwitcher = true
 
   # ------------------------------------------------------------
-  # 2.3 社交链接（不需要的留空或注释掉即可隐藏对应入口）
+  # 2.3 社交链接（不需要的删掉或注释掉即可隐藏对应入口）
   # ------------------------------------------------------------
-  github = "https://github.com/hollson"                # GitHub
-  csdn = "https://blog.csdn.net/example"               # CSDN
-  cnblog = "https://www.cnblogs.com/example/"          # 博客园
-  wechat = "assets/dooz_qr.png"                        # 微信二维码图片，配置后显示入口与弹窗
-  # 作者卡图标（侧栏），与页脚的两组列表相互独立。
+  # 社交入口只在这里配：作者卡、作者页与 JSON-LD 都读这一份列表。
+  # 每条就是 { name, url }，icon 可选；下面的 footerSocial 是页脚的文字列表，与此无关。
   # 可识别的 name：github、x（twitter）、linkedin、mastodon、stackoverflow、
   # devto、reddit、rss、mail（邮箱）、wechat、csdn、cnblog；其他 name 用通用
   # 链接图标兜底。想保留中文标签又想用正确图标时，加 icon = "..." 覆盖。
+  # wechat 条目填二维码图片路径，点击后弹窗展示。
   authorLinks = [
     { name = "GitHub", url = "https://github.com/hollson" },
     { name = "博客园", icon = "cnblog", url = "https://www.cnblogs.com/example/" },
@@ -78,33 +76,34 @@ enableEmoji = true                         # 支持 :emoji: 简写
   # 2.4 主题公告（主题作者向使用者广播，不是站点公告）
   # ------------------------------------------------------------
   themeAnnouncement = true                # 默认开启；浏览器每天最多检查一次，不阻塞页面
-  # themeAnnouncementURL = "https://example.com/announcement.json"      # 可选：改从远程 JSON 广播
+  # 公告数据来自主题内置的 assets/announcement.json，随版本发布。
+  # 只有需要改从远程 JSON 广播时，才设置 themeAnnouncementURL。
 
   # ------------------------------------------------------------
   # 2.5 首页 Hero 与文案
   # ------------------------------------------------------------
-  hero = "assets/hero.jpg"                             # Hero 背景图
-  # 按配色覆盖 Hero：不配则沿用上面的 hero；主题内置了 rose（樱雾）的两张童话图
-  heroByTheme.rose = "assets/hero-rose-castle.webp"     # assets/hero-rose-castle.webp
+  hero = "assets/hero.jpg"                                # Hero 背景图
+  # 按配色覆盖 Hero：不配则沿用上面的 hero
+  heroByTheme.rose = "assets/hero-rose-castle.webp"       # 樱雾：童话城堡
   heroByTheme.beacon = "assets/hero-beacon.webp"          # 烽火：直升机绳降 + 绿色信号烟
   heroByTheme.ocean = "assets/hero-ocean.webp"            # 深海：水下光柱与珊瑚剪影
   heroByTheme.navy = "assets/hero-navy.webp"              # 夜航：星轨与海平线
   heroByTheme.green = "assets/hero-green.webp"            # 竹露：竹林晨雾逆光
   heroByTheme.purple = "assets/hero-purple.webp"          # 檀几：紫檀书案与青烟
   heroByTheme.autumn = "assets/hero-autumn.webp"          # 金秋：夕照麦田与红枫
-  heroTitle = ""        # 首页 hero 大标题；留空回退站点 title
-  slogan = "分享点滴心得，温暖每一段探索之路。"             # 首页副标题
-  # welcome = "欢迎来到我的博客！"                       # 首页文章列表上方欢迎语
-  timeOfMonth = "2006年1月"                            # 日期显示格式（月）
-  timeOfDay = "2006年1月2日"                           # 日期显示格式（日）
+  heroTitle = ""                                        # 首页 hero 大标题；留空回退站点 title
+  slogan = "分享点滴心得，温暖每一段探索之路。"               # 首页副标题
+  # welcome = "欢迎来到我的博客！"                         # 首页文章列表上方欢迎语
+  timeOfMonth = "2006年1月"                              # 日期显示格式（月）
+  timeOfDay = "2006年1月2日"                             # 日期显示格式（日）
 
   # ------------------------------------------------------------
   # 2.6 功能开关
   # ------------------------------------------------------------
-  # 侧边栏位置：left / right，默认 left
-  # sidebarPosition = "right"                            # 站点默认；文章 front matter 可单独覆盖
+  # 侧边栏位置：left / right，默认 left；文章 front matter 可单独覆盖
+  # sidebarPosition = "right"
 
-  # 侧边栏模块：featured / recent / categories / tags / archives / toc / related(即series，相关文章) / recommended(推荐阅读)
+  # 侧边栏模块：featured / recent / categories / tags / archives / toc / related(即 series，相关文章) / recommended(推荐阅读)
   sidebarHome = ["featured", "categories", "tags"]
   sidebarArticle = ["toc", "related", "recommended", "categories", "tags"]
   sidebarTags = ["categories", "archives"]
@@ -129,7 +128,7 @@ enableEmoji = true                         # 支持 :emoji: 简写
   # mermaid = true
   # mermaidTheme = "default"               # 可选，Mermaid 主题名
 
-  # KaTeX 数学公式：全局开启写 true；也可只在文章 front matter 写 math=true
+  # KaTeX 数学公式：全局开启写 true；也可只在文章 front matter 写 math = true
   # math = true
 
   # ------------------------------------------------------------
@@ -137,16 +136,17 @@ enableEmoji = true                         # 支持 :emoji: 简写
   # ------------------------------------------------------------
   footerTagline = "代码是手艺，笔记是章法"             # 页脚标语
 
-  # 版权主体（公司/个人名），显示在版权行；不配置默认 Mafool
+  # 版权主体（公司/个人名），显示在版权行；默认 Mafool
   copyright = "Mafool科技"
 
-  # 备案号（显示在页脚，链接到工信部）：国内站点按需填写
-  icp = "京ICP证000000号"
+  # 备案号（显示在页脚并链接到工信部）：国内站点按需填写，如 京ICP备00000000号；留空则隐藏
+  icp = ""
 
   # 页脚构建信息（支持 Markdown 链接）
   footerCredit = "由 [Hugo](https://gohugo.io) 与 [Dooz](https://github.com/hollson/hugo-theme-dooz) 构建"
 
-  # 页脚社交入口：必须显式配置，未配置则显示 social1/social2 占位
+  # 页脚社交入口：纯文字链接，直接写显示名，不显示图标，也不会自动复用 authorLinks；
+  # 不配置则显示 social1/social2 占位
   footerSocial = [
     { name = "GitHub", url = "https://github.com/example" },
     { name = "博客园", url = "https://www.cnblogs.com/example/" },
@@ -171,9 +171,15 @@ enableEmoji = true                         # 支持 :emoji: 简写
   # ------------------------------------------------------------
   # 2.8 SEO
   # ------------------------------------------------------------
-  homeTitle = "一个值得反复回访的博客"                       # 首页浏览器标题后缀
-  keywords = "Hugo 主题,Dooz,博客主题,Markdown,排版,静态站点,双语" # 全站默认关键词
-  description = "Dooz 是一个安静写作、轻松阅读的地方：排版跟着文章走，配色跟着心情走，每个页面都保持它该有的样子。"  # 全站默认描述
+  # 首页浏览器标题后缀，整行形如「站点标题 | homeTitle」，控制在 45 字以内
+  homeTitle = "一个值得反复回访的博客"
+  # 全站默认关键词，文章未单独设置时使用；写 5~8 个即可
+  keywords = "Hugo 主题,Dooz,博客主题,Markdown,排版,静态站点,双语"
+  # 全站默认描述，也是 JSON-LD 的兜底：写招徕语，不要写功能清单
+  # 控制在 150~160 字符，用大白话短句，让人一句话能复述
+  description = "Dooz 是一个安静写作、轻松阅读的地方：排版跟着文章走，配色跟着心情走，每个页面都保持它该有的样子。"
+  # 可选：品牌别名，用于 JSON-LD 的 alternateName 字段
+  # alternateName = ["简称", "英文名"]
 
   # ------------------------------------------------------------
   # 2.9 评论（Giscus / Waline 二选一；账号和 ID 先留空）
@@ -201,10 +207,8 @@ enableEmoji = true                         # 支持 :emoji: 简写
 
   # ------------------------------------------------------------
   # 2.10 站点统计（国内 + 国外，账号留空则不加载）
-  # 国内：百度统计（tongji.baidu.com）
-  # 国外：Google Analytics 4（analytics.google.com）
-  # 两套数据分别统计，不合并；本地 localhost 预览会自动跳过
-  # 两者都默认使用 Cookie；面向欧盟等地区时请自行配置隐私同意
+  # 百度统计、Google Analytics 4 与 Microsoft Clarity 各自独立统计，互不合并。
+  # 三者都使用 Cookie；面向欧盟等地区时请自行配置隐私同意。
   # ------------------------------------------------------------
   [params.analytics]
     enable = true                           # 总开关；没有填写任何 ID 时不会发请求
@@ -236,9 +240,9 @@ enableEmoji = true                         # 支持 :emoji: 简写
   post = "/post/:slug/"                    # 文章 URL 结构；也可在文章 front matter 用 url 覆盖
 
 [taxonomies]
-  tag = "tags"                             # 标签
-  category = "categories"                  # 分类
-  archive = "archives"                     # 归档
+  tag = "tags"
+  category = "categories"
+  archive = "archives"
 
 
 # ==============================================================

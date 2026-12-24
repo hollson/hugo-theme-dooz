@@ -7,6 +7,10 @@
 {{ $cats := .Site.Taxonomies.categories }}
 {{ $tags := .Site.Taxonomies.tags }}
 {{ $featured := where $pages "Params.featured" true }}
+{{- $qr := .Site.Params.wechat -}}
+{{- with .Site.Params.authorLinks -}}
+{{- range . }}{{ if eq (partial "social-key.html" .) "wechat" }}{{ $qr = .url }}{{ end }}{{ end -}}
+{{- end }}
 <div id="layout" class="columns page-layout">
     <div class="column is-1"></div>
     <main id="main" class="column is-10 page-main">
@@ -18,9 +22,21 @@
                 <p class="author-home-name">{{ .Site.Params.author }}</p>
                 {{ with .Site.Params.aphorism }}<p class="author-home-motto">{{ . }}</p>{{ end }}
                 <div class="author-home-links">
+                    {{- $links := .Site.Params.authorLinks -}}
+                    {{- if $links -}}
+                    {{- range $links -}}
+                    {{- $key := partial "social-key.html" . -}}
+                    {{- if ne $key "wechat" -}}
+                    {{- $url := .url | default "" -}}
+                    {{- if and (eq $key "mail") (in $url "@") -}}{{- $url = printf "mailto:%s" $url -}}{{- end -}}
+                    <a class="author-home-link" href="{{ $url }}"{{ if ne $key "mail" }} target="_blank" rel="noopener me"{{ end }}>{{ partial "icon.html" (dict "name" $key "size" 16) }}<span>{{ .name }}</span></a>
+                    {{- end -}}
+                    {{- end -}}
+                    {{- else -}}
                     {{ with .Site.Params.github }}<a class="author-home-link" href="{{ . }}" target="_blank" rel="noopener me">{{ partial "icon.html" (dict "name" "github" "size" 16) }}<span>GitHub</span></a>{{ end }}
                     {{ with .Site.Params.csdn }}<a class="author-home-link" href="{{ . }}" target="_blank" rel="noopener me">{{ partial "icon.html" (dict "name" "csdn" "size" 16) }}<span>CSDN</span></a>{{ end }}
                     {{ with .Site.Params.cnblog }}<a class="author-home-link" href="{{ . }}" target="_blank" rel="noopener me">{{ partial "icon.html" (dict "name" "cnblog" "size" 16) }}<span>CNBlog</span></a>{{ end }}
+                    {{- end }}
                     {{ with .Site.Params.email }}<a class="author-home-link" href="mailto:{{ . }}">{{ partial "icon.html" (dict "name" "mail" "size" 16) }}<span>{{ . }}</span></a>{{ end }}
                 </div>
             </div>
@@ -44,7 +60,7 @@
             {{ end }}
 
             <div class="author-home-foot">
-                {{ with .Site.Params.wechat }}
+                {{ with $qr }}
                 <div class="author-home-qr">
                     <img src="{{ . | relURL }}" alt="{{ i18n "wechatQrCode" }}">
                     <p>{{ i18n "authorWechat" }}</p>

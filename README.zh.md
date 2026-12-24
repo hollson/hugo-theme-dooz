@@ -111,8 +111,7 @@ title   = "我的博客"
   # 导航栏的配色/简洁模式切换按钮，默认关闭
   themeSwitcher = true
 
-  # 社交链接：作者卡图标与页脚链接，留空即隐藏
-  github = "https://github.com/you"
+  # 社交链接：作者卡、作者页与 JSON-LD 共用这一份列表
   authorLinks = [
     { name = "GitHub", url = "https://github.com/you" },
     { name = "RSS",    url = "/index.xml" },

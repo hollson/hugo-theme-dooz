@@ -59,18 +59,16 @@ enableEmoji = true                         # Enable :emoji: shorthand
   # ------------------------------------------------------------
   # 2.3 Social links (leave empty or comment out to hide an entry)
   # ------------------------------------------------------------
-  github = "https://github.com/hollson"                # GitHub
-  csdn = ""                                            # CSDN (CN platform)
-  cnblog = ""                                          # CNBlogs (CN platform)
-  wechat = ""                                          # WeChat QR image, e.g. assets/dooz_qr.png
-  # Author-card icons (sidebar). Independent of the footer lists.
+  # The one place for social entries: the author card, the author page and the
+  # JSON-LD all read this list. Each entry is { name, url } plus an optional
+  # `icon`; footerSocial below is a separate, icon-less footer list.
   # Recognized names: github, x (twitter), linkedin, mastodon, stackoverflow,
   # devto, reddit, rss, mail (email), wechat, csdn, cnblog. Anything else
-  # renders a generic link icon; use `icon = "..."` to override the icon
-  # while keeping a friendly label.
+  # renders a generic link icon, and `icon = "..."` lets you keep a friendly
+  # label. A wechat entry takes a QR image path and opens it in a modal.
   authorLinks = [
     { name = "GitHub",   url = "https://github.com/hollson" },
-    { name = "X",        url = "https://x.com/hollson" },
+    { name = "X",        url = "https://x.com/shongshengs" },
     { name = "LinkedIn", url = "https://www.linkedin.com/in/hollson" },
     { name = "RSS",      url = "/index.xml" },
   ]
@@ -148,7 +146,8 @@ enableEmoji = true                         # Enable :emoji: shorthand
   # Build credit line (Markdown links allowed)
   footerCredit = "Built with [Hugo](https://gohugo.io) and [Dooz](https://github.com/hollson/hugo-theme-dooz)"
 
-  # Footer social entries. Must be set explicitly; placeholders appear otherwise.
+  # Footer text links: plain labels, no icons, and never filled from authorLinks.
+  # Must be set explicitly; placeholders appear otherwise.
   footerSocial = [
     { name = "Cloudflare", url = "https://www.cloudflare.com" },
     { name = "Netlify", url = "https://www.netlify.com" },

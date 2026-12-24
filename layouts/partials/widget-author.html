@@ -6,20 +6,7 @@
   {{- with .Site.Params.csdn }}{{ $links = $links | append (dict "name" "CSDN" "icon" "csdn" "url" .) }}{{ end -}}
   {{- with .Site.Params.cnblog }}{{ $links = $links | append (dict "name" "cnblogs" "icon" "cnblog" "url" .) }}{{ end -}}
 {{- end -}}
-{{- $icons := dict
-  "github" "github" "gh" "github"
-  "x" "x" "twitter" "x"
-  "linkedin" "linkedin" "in" "linkedin"
-  "mastodon" "mastodon" "fediverse" "mastodon"
-  "stackoverflow" "stackoverflow" "stack overflow" "stackoverflow" "so" "stackoverflow"
-  "devto" "devto" "dev.to" "devto" "dev" "devto"
-  "reddit" "reddit"
-  "rss" "rss" "feed" "rss"
-  "mail" "mail" "email" "mail" "e-mail" "mail"
-  "wechat" "wechat" "weixin" "wechat"
-  "csdn" "csdn"
-  "cnblog" "cnblog" "cnblogs" "cnblog"
--}}
+
 {{- $qr := "" -}}
 <div id="widget_author" class="card">
     <div class="card-content container has-text-centered">
@@ -42,8 +29,7 @@
         <div class="author-social-list">
             {{ range . }}
             {{- $label := .name | default "" -}}
-            {{- $key := lower (replace (.icon | default $label) "." "") -}}
-            {{- $icon := index $icons $key | default "link" -}}
+            {{- $icon := partial "social-key.html" . -}}
             {{- $url := .url | default "" -}}
             {{- $href := $url -}}
             {{- if and (eq $icon "mail") (in $url "@") -}}{{- $href = printf "mailto:%s" $url -}}{{- end -}}

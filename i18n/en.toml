@@ -32,9 +32,6 @@ other = "Tab"
 [pagination]
 other = "Pagination"
 
-[gotoPage]
-other = "Go to page {{.Count}}"
-
 [codeCollapse]
 other = "Collapse"
 
@@ -138,10 +135,6 @@ other = "More tags"
 [termCount]
 one = "{{.Count}} entry"
 other = "{{.Count}} entries"
-
-[termPostCount]
-one = "{{.Count}} post"
-other = "{{.Count}} posts"
 
 [termPinned]
 other = "Pinned"
@@ -322,7 +315,4 @@ other = "No featured posts yet"
 [listPostsUnit]
 other = "posts"
 
-
-[listSpan]
-other = "time span"
 

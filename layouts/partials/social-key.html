@@ -1,0 +1,18 @@
+{{- /* Icon key for a social entry: an explicit `icon` wins, else the lower-cased
+       name; unknown names fall back to a generic link icon. */ -}}
+{{- $icons := dict
+  "github" "github" "gh" "github"
+  "x" "x" "twitter" "x"
+  "linkedin" "linkedin" "in" "linkedin"
+  "mastodon" "mastodon" "fediverse" "mastodon"
+  "stackoverflow" "stackoverflow" "stack overflow" "stackoverflow" "so" "stackoverflow"
+  "devto" "devto" "dev.to" "devto" "dev" "devto"
+  "reddit" "reddit"
+  "rss" "rss" "feed" "rss"
+  "mail" "mail" "email" "mail" "e-mail" "mail"
+  "wechat" "wechat" "weixin" "wechat"
+  "csdn" "csdn"
+  "cnblog" "cnblog" "cnblogs" "cnblog"
+-}}
+{{- $key := lower (replace (.icon | default .name | default "") "." "") -}}
+{{- return (index $icons $key | default "link") -}}

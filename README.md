@@ -109,8 +109,7 @@ title   = "My Blog"
   # navbar colour / slim mode switcher, off by default
   themeSwitcher = true
 
-  # social links: author-card icons and footer links; leave empty to hide
-  github = "https://github.com/you"
+  # social links: one list behind the author card, author page and JSON-LD
   authorLinks = [
     { name = "GitHub", url = "https://github.com/you" },
     { name = "RSS",    url = "/index.xml" },
