@@ -19,6 +19,9 @@ Reading and navigation on small screens, plus a leaner asset pipeline.
 - **Analytics**: Microsoft Clarity joins Baidu Tongji and GA4.
 - **Assets**: one fingerprinted CSS and JS bundle instead of many requests, and
   shared spacing tokens for new components.
+- **Category order**: the dropdown, the sidebar and `/categories/` follow the
+  `weight` in each category directory's `_index.md`, then the title, at both
+  levels; `categoriesOrder` is gone.
 
 ## [0.3.0] - 2026-12-20
 

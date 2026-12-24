@@ -1,8 +1,0 @@
-{{- /*
-  Normalize a category name for `categoriesOrder` matching. Spaces are ignored, so the display title
-  ("Theme Demos") and the directory name ("ThemeDemos") rank the same in one config entry.
-  Usage: {{ $key := partial "category-key.html" "Theme Demos" }}  // "ThemeDemos"
-*/ -}}
-{{- $key := replace (printf "%v" .) " " "" -}}
-{{- $key = replace $key "\t" "" -}}
-{{- return $key -}}

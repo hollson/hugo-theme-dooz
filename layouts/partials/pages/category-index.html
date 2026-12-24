@@ -1,18 +1,29 @@
-{{- /* Category overview: names and counts, ordered by categoriesOrder (spaces in names are ignored);
-       counts come from each taxonomy page. */ -}}
-{{- $order := site.Params.categoriesOrder | default (slice) -}}
-{{- $orderKeys := slice -}}
-{{- range $name := $order -}}{{- $orderKeys = $orderKeys | append (partial "category-key.html" $name) -}}{{- end -}}
-{{- $terms := .Pages -}}
-{{- $sorted := slice -}}
-{{- range $name := $orderKeys -}}
-    {{- range $terms -}}
-        {{- if eq (partial "category-key.html" .Title) $name -}}{{- $sorted = $sorted | append . -}}{{- end -}}
+{{- /* Category overview: names and counts, ordered like the nav. A term takes the weight of its category
+       directory (matched by title or folder name, spaces and case ignored) or its own page weight, then
+       falls back to title; counts come from each taxonomy page. */ -}}
+{{- $rootPath := site.Params.categoriesRoot | default "post" -}}
+{{- $root := site.GetPage (printf "/%s" $rootPath) -}}
+{{- $items := slice -}}
+{{- range $term := .Pages -}}
+    {{- $w := 100 -}}
+    {{- if isset $term.Params "weight" -}}{{- $w = int (index $term.Params "weight") -}}{{- end -}}
+    {{- $tkey := lower (replaceRE `\s+` "" $term.Title) -}}
+    {{- with $root -}}
+        {{- range $sec := .Sections -}}
+            {{- $sname := lower (replaceRE `\s+` "" ($sec.LinkTitle | default $sec.Title)) -}}
+            {{- $sdir := "" -}}
+            {{- with $sec.File -}}{{- $sdir = lower (path.Base (strings.TrimSuffix "/" .Dir)) -}}{{- end -}}
+            {{- if or (eq $sname $tkey) (and $sdir (eq $sdir $tkey)) -}}
+                {{- if isset $sec.Params "weight" -}}{{- $w = int (index $sec.Params "weight") -}}{{- end -}}
+            {{- end -}}
+        {{- end -}}
     {{- end -}}
+    {{- $items = $items | append (dict
+        "key"  (printf "%09d|%s|%s" (add $w 1000000) $tkey $term.Title)
+        "page" $term) -}}
 {{- end -}}
-{{- range $terms -}}
-    {{- if not (in $orderKeys (partial "category-key.html" .Title)) -}}{{- $sorted = $sorted | append . -}}{{- end -}}
-{{- end -}}
+{{- $sorted := slice -}}
+{{- range sort $items "key" -}}{{- $sorted = $sorted | append .page -}}{{- end -}}
 {{- $total := len (where site.RegularPages "Type" "post") -}}
 <div class="tile is-child box">
     <div class="content category-index">

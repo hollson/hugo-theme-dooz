@@ -110,13 +110,6 @@ enableEmoji = true                         # Enable :emoji: shorthand
   sidebarTags = ["categories", "archives"]
   sidebarArchives = ["categories", "tags"]
 
-  # Optional: manually order top-level categories; unlisted ones are appended at the end.
-  categoriesOrder = [
-    "ArtificialIntelligence",
-    "ThemeDemos",
-    "WritingGuides",
-    # "TravelNotes",  # will be appended at the end
-  ]
 
   # Headings shown in the table of contents: "H1"~"H6" or 1~6.
   # ["H2","H3"] shows levels 2-3 only; listing only ["H3"] pulls its parents in.

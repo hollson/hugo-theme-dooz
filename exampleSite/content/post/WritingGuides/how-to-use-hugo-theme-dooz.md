@@ -208,7 +208,7 @@ Which modules appear in the sidebar is controlled by `sidebarHome`, `sidebarArti
 sidebarArticle = ["toc", "related", "recommended"]
 ```
 
-Category ordering is driven by `categoriesOrder`; spaces in a name are ignored, so a display title (`Theme Demos`) and its directory (`ThemeDemos`) share one entry, and anything not listed is appended at the end.
+Category order comes from `weight` in each category directory's `_index.md` (default 100, lower first), for both levels; ties fall back to the title, compared with spaces and letter case ignored.
 
 Colour presets are selected through `themeName`: `default`, `purple`, `navy`, `green`, `ocean`, `beacon`, `rose` and `autumn`. To hide the home hero and keep only the navigation, set `themeSlim` to `true`.
 

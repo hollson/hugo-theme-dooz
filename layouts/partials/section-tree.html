@@ -1,30 +1,28 @@
 {{- /*
   Category tree: level 1 are directories under the category root, level 2 their children; deeper posts count
-  towards their level-2 parent. categoriesOrder first (spaces in names are ignored), the rest by post count
-  descending. Falls back to a flat
-  list from the categories taxonomy when the root has no subdirectories.
+  towards their level-2 parent. Both levels order by the section's own _index.md weight (default 100), then by
+  title with spaces and letter case ignored, so entries sharing a prefix such as "Go" stay together. Falls back
+  to a flat list from the categories taxonomy when the root has no subdirectories.
   Returns: slice of dict{title, url, count, children[]{title, url, count}}
 */ -}}
 {{- $rootPath := site.Params.categoriesRoot | default "post" -}}
 {{- $root := site.GetPage (printf "/%s" $rootPath) -}}
-{{- $order := site.Params.categoriesOrder | default (slice) -}}
-{{- $orderKeys := slice -}}
-{{- range $n := $order -}}{{- $orderKeys = $orderKeys | append (partial "category-key.html" $n) -}}{{- end -}}
 {{- $items := slice -}}
 
 {{- with $root -}}
   {{- range $sec := .Sections -}}
     {{- $name := $sec.LinkTitle | default $sec.Title -}}
-    {{- $key := partial "category-key.html" $name -}}
-    {{- $rank := 900 -}}
-    {{- range $i, $n := $orderKeys -}}
-      {{- if eq $n $key -}}{{- $rank = $i -}}{{- end -}}
-    {{- end -}}
+    {{- $w := 100 -}}
+    {{- if isset $sec.Params "weight" -}}{{- $w = int (index $sec.Params "weight") -}}{{- end -}}
 
     {{- $children := slice -}}
     {{- range $sub := $sec.Sections -}}
+      {{- $title := $sub.LinkTitle | default $sub.Title -}}
+      {{- $sw := 100 -}}
+      {{- if isset $sub.Params "weight" -}}{{- $sw = int (index $sub.Params "weight") -}}{{- end -}}
       {{- $children = $children | append (dict
-            "title" ($sub.LinkTitle | default $sub.Title)
+            "key"   (printf "%09d|%s|%s" (add $sw 1000000) (lower (replaceRE `\s+` "" $title)) $title)
+            "title" $title
             "url"   $sub.RelPermalink
             "count" (len $sub.RegularPagesRecursive)) -}}
       {{- if hugo.IsServer -}}
@@ -35,11 +33,11 @@
         {{- end -}}
       {{- end -}}
     {{- end -}}
-    {{- $children = sort $children "count" "desc" -}}
+    {{- $children = sort $children "key" -}}
 
     {{- $count := len $sec.RegularPagesRecursive -}}
     {{- $items = $items | append (dict
-          "key"      (printf "%03d|%06d" $rank (sub 999999 $count))
+          "key"      (printf "%09d|%s|%s" (add $w 1000000) (lower (replaceRE `\s+` "" $name)) $name)
           "title"    $name
           "url"      $sec.RelPermalink
           "count"    $count
@@ -51,13 +49,10 @@
 {{- if not $items -}}
   {{- range $term := site.Taxonomies.categories -}}
     {{- $name := $term.Page.LinkTitle | default $term.Page.Title -}}
-    {{- $key := partial "category-key.html" $name -}}
-    {{- $rank := 900 -}}
-    {{- range $i, $n := $orderKeys -}}
-      {{- if eq $n $key -}}{{- $rank = $i -}}{{- end -}}
-    {{- end -}}
+    {{- $w := 100 -}}
+    {{- if isset $term.Page.Params "weight" -}}{{- $w = int (index $term.Page.Params "weight") -}}{{- end -}}
     {{- $items = $items | append (dict
-          "key"      (printf "%03d|%06d" $rank (sub 999999 (len $term.Pages)))
+          "key"      (printf "%09d|%s|%s" (add $w 1000000) (lower (replaceRE `\s+` "" $name)) $name)
           "title"    $name
           "url"      $term.Page.RelPermalink
           "count"    (len $term.Pages)
