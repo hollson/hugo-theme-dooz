@@ -35,10 +35,16 @@ enableEmoji = true                         # Enable :emoji: shorthand
   favicon = "assets/favicon.ico"           # Site icon; falls back to assets/favicon.ico
   author = "Hollson"                       # Author name: author card, bylines
   email = "hello@example.com"              # Contact email
-  city = "New York"                        # City shown on the author card
   avatar = "assets/avatar.jpg"             # Author avatar
   aphorism = "Write code. Live life."   # One-liner on the author card
   interests = ["Photography", "Travel", "Music", "Hiking", "Reading", "Coffee"]   # Chips on the profile page
+  # Topics I follow; plain strings, or { name, url } pairs when you want links
+  # (keep every item in the array the same TOML type)
+  focus = [
+    { name = "AI",     url = "https://www.technologyreview.com/" },
+    { name = "Design", url = "https://www.smashingmagazine.com/" },
+    { name = "Travel", url = "https://www.atlasobscura.com/" },
+  ]
 
   # ------------------------------------------------------------
   # 2.2 Logo (navbar + footer)

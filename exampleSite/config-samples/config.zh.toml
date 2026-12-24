@@ -34,11 +34,17 @@ enableEmoji = true                         # 支持 :emoji: 简写
   # ------------------------------------------------------------
   favicon = "assets/favicon.ico"           # 站点图标，留空则用默认 assets/favicon.ico
   author = "Hollson"                       # 作者名，显示在作者卡片、署名等处
-  email = "hello@example.com"              # 联系邮箱
   city = "BeiJing"                         # 所在城市，显示在作者卡片
+  email = "hello@example.com"              # 联系邮箱
   avatar = "assets/avatar.jpg"             # 作者头像
   aphorism = "写代码，也写生活"               # 作者格言，显示在作者卡片
   interests = ["摄影", "旅行", "音乐", "徒步", "阅读", "咖啡"]   # 个人中心的兴趣标签
+  # 最近关注的方向；纯文本一行一个，也可写成 { name, url } 以带上链接
+  focus = [
+    { name = "人工智能", url = "https://www.qbitai.com/" },
+    { name = "设计",     url = "https://www.uisdc.com/" },
+    { name = "旅行",     url = "https://www.mafengwo.cn/" },
+  ]
 
   # ------------------------------------------------------------
   # 2.2 站点 Logo（导航 + 页脚）

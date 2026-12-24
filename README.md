@@ -98,9 +98,11 @@ title   = "My Blog"
 
 [params]
   author    = "Your Name"                       # shown on the author card and bylines
-  aphorism  = "Write code. Live life."          # author one-liner
   city      = "BeiJing"                         # shown on the author card
+  aphorism  = "Write code. Live life."          # author one-liner
   avatar    = "assets/avatar.jpg"               # author avatar
+  interests = ["Photography", "Travel"]         # chips on the profile page
+  focus     = ["AI", "Robotics", "Crypto"]      # topics I follow
   themeName = "default"                         # preset: default/purple/navy/green/ocean/beacon/rose/autumn
   hero      = "assets/hero.jpg"                 # home hero image, each preset ships its own
   slogan    = "Share small notes, warm every path."   # hero subtitle

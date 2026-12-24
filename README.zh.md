@@ -100,9 +100,11 @@ title   = "我的博客"
 
 [params]
   author    = "你的名字"                        # 作者名，显示在作者卡与文章署名
-  aphorism  = "写代码，也写生活"                 # 作者格言
   city      = "BeiJing"                        # 所在城市，显示在作者卡
+  aphorism  = "写代码，也写生活"                 # 作者格言
   avatar    = "assets/avatar.jpg"              # 头像
+  interests = ["摄影", "旅行"]                  # 个人中心的兴趣标签
+  focus     = ["人工智能", "机器人"]             # 最近关注的方向
   themeName = "default"                        # 配色：default/purple/navy/green/ocean/beacon/rose/autumn
   hero      = "assets/hero.jpg"                # 首页头图，每套配色都有配套图可换
   slogan    = "分享点滴心得，温暖每一段探索之路。"   # 首页副标题

@@ -306,3 +306,6 @@ other = "文章"
 
 [authorInterests]
 other = "兴趣"
+
+[authorFocus]
+other = "关注"

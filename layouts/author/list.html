@@ -62,6 +62,23 @@
             </div>
             {{ end }}
 
+            {{ with .Site.Params.focus }}
+            <div class="author-home-sec">
+                <h2>{{ i18n "authorFocus" }}</h2>
+                <ul class="author-home-focus">
+                    {{ range . }}
+                    {{- $name := . -}}
+                    {{- $url := "" -}}
+                    {{- if reflect.IsMap . -}}
+                        {{- $name = .name -}}
+                        {{- $url = .url | default "" -}}
+                    {{- end }}
+                    <li>{{ if $url }}{{ $href := $url }}{{ if not (hasPrefix $url "http") }}{{ $href = $url | relURL }}{{ end }}<a class="author-home-focus-link" href="{{ $href }}"{{ if hasPrefix $url "http" }} target="_blank" rel="noopener"{{ end }}>{{ $name }}</a>{{ else }}{{ $name }}{{ end }}</li>
+                    {{- end }}
+                </ul>
+            </div>
+            {{ end }}
+
             {{ with $qr }}
             <div class="author-home-foot">
                 <div class="author-home-qr">

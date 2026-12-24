@@ -311,3 +311,6 @@ other = "Posts"
 
 [authorInterests]
 other = "Interests"
+
+[authorFocus]
+other = "Focus"
