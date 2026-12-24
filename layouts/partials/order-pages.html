@@ -1,22 +1,16 @@
 {{- /*
   Collection order for a section / type list page.
-  Reads front matter `listOrder` on the list page (_index.md):
-    unset  - keep Hugo's default order (weight, then newest first);
-    "desc" - newest first explicitly;
-    "asc"  - oldest first, for numbered series that must read 01 -> NN.
-  Unknown values fall back to the default order with a build warning.
+  The order comes from `list-order.html`: an explicit `listOrder` on the list page wins, and a
+  section holding a single series reads oldest first on its own. Empty keeps Hugo's default
+  order (weight, then newest first).
   Usage: {{ $pages := partial "order-pages.html" (dict "pages" $pages "page" .) }}
 */ -}}
 {{- $pages := .pages -}}
 {{- $page := .page -}}
-{{- with $page.Params.listOrder -}}
-    {{- $v := lower (printf "%v" .) -}}
-    {{- if eq $v "asc" -}}
-        {{- $pages = $pages.ByDate -}}
-    {{- else if eq $v "desc" -}}
-        {{- $pages = $pages.ByDate.Reverse -}}
-    {{- else -}}
-        {{- warnf "[dooz] %s: listOrder = %v is not supported (use \"asc\" or \"desc\"); keeping the default order" $page.Path . -}}
-    {{- end -}}
+{{- $order := partial "list-order.html" $page -}}
+{{- if eq $order "asc" -}}
+    {{- $pages = $pages.ByDate -}}
+{{- else if eq $order "desc" -}}
+    {{- $pages = $pages.ByDate.Reverse -}}
 {{- end -}}
 {{- return $pages -}}

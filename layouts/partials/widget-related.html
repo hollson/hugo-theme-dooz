@@ -1,15 +1,13 @@
 {{- /* Further reading: exact series match when series exists, otherwise the tag intersection.
-   Series with `listOrder: "asc"` are read in order, so show a window around the current post
+   A series read oldest first (see `list-order.html`) shows a window around the current post
    instead of the first N entries; everything else keeps newest first. */ -}}
 {{- $current := . -}}
 {{- $num_to_show := .Site.Params.related_content_limit | default 10 -}}
 {{- $related := partial "related-pages" $current -}}
 {{- $items := first $num_to_show $related -}}
 {{- $asc := false -}}
-{{- with .Params.series -}}
-    {{- with $current.CurrentSection -}}
-        {{- with .Params.listOrder -}}{{- if eq (lower (printf "%v" .)) "asc" -}}{{- $asc = true -}}{{- end -}}{{- end -}}
-    {{- end -}}
+{{- with $current.CurrentSection -}}
+    {{- if eq (partial "list-order.html" .) "asc" -}}{{- $asc = true -}}{{- end -}}
 {{- end -}}
 {{- if and $asc (gt (len $related) $num_to_show) -}}
     {{- /* Index the current post would take in the ordered series: the count of earlier entries */ -}}

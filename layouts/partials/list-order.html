@@ -1,0 +1,40 @@
+{{- /*
+  Resolve the reading order of a list page.
+  1. An explicit `listOrder` on the list page wins ("asc" / "desc"); anything else warns.
+  2. Otherwise a section whose posts with a `series` all share the same one (two or more posts)
+     reads oldest first, so a series reads 01 -> NN without any front matter. Standalone posts
+     in that section are not excluded, they simply fall into date order too.
+  3. Everything else returns "" and keeps Hugo's default order (newest first).
+  Usage: {{ $order := partial "list-order.html" $listPage }}  // "asc" | "desc" | ""
+*/ -}}
+{{- $page := . -}}
+{{- $order := "" -}}
+{{- with $page.Params.listOrder -}}
+    {{- $v := lower (printf "%v" .) -}}
+    {{- if or (eq $v "asc") (eq $v "desc") -}}
+        {{- $order = $v -}}
+    {{- else -}}
+        {{- warnf "[dooz] %s: listOrder = %v is not supported (use \"asc\" or \"desc\"); keeping the default order" $page.Path . -}}
+    {{- end -}}
+{{- end -}}
+{{- if and (eq $order "") (eq $page.Kind "section") -}}
+    {{- $series := "" -}}
+    {{- $count := 0 -}}
+    {{- $oneSeries := true -}}
+    {{- range $page.RegularPages -}}
+        {{- $s := "" -}}
+        {{- with .Params.series -}}
+            {{- if reflect.IsSlice . -}}{{- $s = delimit . " / " -}}{{- else -}}{{- $s = printf "%v" . -}}{{- end -}}
+        {{- end -}}
+        {{- with $s -}}
+            {{- $count = add $count 1 -}}
+            {{- if eq $series "" -}}
+                {{- $series = . -}}
+            {{- else if ne $series . -}}
+                {{- $oneSeries = false -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+    {{- if and $oneSeries (ge $count 2) -}}{{- $order = "asc" -}}{{- end -}}
+{{- end -}}
+{{- return $order -}}
