@@ -3,5 +3,5 @@
 {{ end }}
 
 {{ define "main" }}
-{{ partial "layout/term-main.html" . }}
+{{ partial "layout/page-columns.html" (dict "page" . "mainPartial" "pages/term-archives-main.html") }}
 {{ end }}

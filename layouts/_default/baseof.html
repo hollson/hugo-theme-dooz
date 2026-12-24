@@ -94,11 +94,11 @@
 
 <body{{ block "bodyclass" . }}{{ end }}>
     {{ partial "theme-announcement" . }}
-    {{ partial "rose-bubbles" . }}
-    {{ partial "autumn-leaves" . }}
+    {{ partial "deco/rose-bubbles" . }}
+    {{ partial "deco/autumn-leaves" . }}
     {{- /* Ocean preset canvas; CSS hides it elsewhere. */ -}}
     <canvas id="doozSeaFish" class="dooz-sea" aria-hidden="true" focusable="false"></canvas>
-    {{ partial "hud-page" . }}
+    {{ partial "deco/hud-page" . }}
 
     {{ block "header" . }}
     {{ end }}
@@ -109,7 +109,7 @@
         </div>
     </div>
 
-    {{ partial "navy-stars" . }}
+    {{ partial "deco/navy-stars" . }}
 
     {{ partial "footer" . }}
 

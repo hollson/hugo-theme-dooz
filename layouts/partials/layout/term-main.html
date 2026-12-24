@@ -1,4 +1,0 @@
-{{- /* Term main area: regular terms list like posts, archives follow the timeline */ -}}
-{{- $main := "pages/term-post-main.html" -}}
-{{- if eq .Type "archives" -}}{{- $main = "pages/term-archives-main.html" -}}{{- end -}}
-{{ partial "layout/page-columns.html" (dict "page" . "mainPartial" $main) }}
