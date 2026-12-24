@@ -295,12 +295,6 @@ other = "文章"
 [authorWechat]
 other = "扫码加微信"
 
-[authorAbout]
-other = "关于我"
-
-[authorAboutSub]
-other = "履历 · 联系方式"
-
 [moreFeatured]
 other = "更多精选"
 

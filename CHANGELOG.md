@@ -22,6 +22,10 @@ Reading and navigation on small screens, plus a leaner asset pipeline.
 - **Category order**: the dropdown, the sidebar and `/categories/` follow the
   `weight` in each category directory's `_index.md`, then the title, at both
   levels; `categoriesOrder` is gone.
+- **Author page**: the "About me" card is gone, since `/about/` now covers the
+  site itself and the profile page covers the person.
+- **About page**: one panel of prose with a larger opening line and hairline
+  section rules, no avatar; the email sits on its own line under the links.
 
 ## [0.3.0] - 2026-12-20
 

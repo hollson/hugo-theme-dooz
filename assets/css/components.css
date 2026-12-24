@@ -2960,6 +2960,92 @@ html.is-zoomed {
     }
 }
 
+/* ===== About page (/about/): one panel of prose ===== */
+.about-panel {
+    max-width: 54rem;
+    margin: 0 auto;
+    padding: 3rem 3.5rem;
+    border: 1px solid var(--c-border-faint);
+    border-radius: 14px;
+    background: var(--c-surface);
+    color: var(--c-ink-soft);
+}
+
+.about-panel > :first-child { margin-top: 0; }
+
+.about-panel > :last-child { margin-bottom: 0; }
+
+/* Italics sit a step smaller, so they read as a change of voice, not a change of size */
+.content em,
+.content i {
+    font-size: 0.94em;
+}
+
+/* Links carry the accent and an underline, so they read as links against body grey */
+.about-panel a {
+    color: var(--c-accent-strong);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+}
+
+.about-panel a:hover {
+    color: var(--c-accent);
+}
+
+/* A logo or diagram sits centred above the text */
+.about-panel img {
+    display: block;
+    margin: 0 auto 1.75rem;
+    max-width: 14rem;
+    height: auto;
+}
+
+/* The opening line carries the page, so it gets a step up in size */
+.about-panel > p:first-child {
+    font-size: 1.15rem;
+    line-height: 1.85;
+    color: var(--c-ink);
+}
+
+.about-panel h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 1.9rem 0 0.7rem;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.about-panel h2::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 3px;
+    height: 1.05em;
+    border-radius: 2px;
+    background: var(--c-accent);
+}
+
+.about-panel ul {
+    margin: 0.2rem 0 0;
+    padding-left: 1.05rem;
+}
+
+.about-panel li + li { margin-top: 0.4rem; }
+
+@media screen and (max-width: 1023px) {
+    .about-panel { padding: 2.25rem 2rem; }
+}
+
+@media screen and (max-width: 767px) {
+    .about-panel {
+        padding: 1.5rem 1.25rem;
+        border-radius: 12px;
+    }
+
+    .about-panel > p:first-child { font-size: 1.05rem; }
+}
+
 /* ===== Author page (/author/): glass profile card, hairline stats, categories, about ===== */
 .author-home {
     position: relative;
@@ -2971,8 +3057,7 @@ html.is-zoomed {
 .author-home-head,
 .author-home-stats,
 .author-home-sec,
-.author-home-qr,
-.author-home-about {
+.author-home-qr {
     animation: ah-rise 0.52s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
 }
 
@@ -2980,7 +3065,6 @@ html.is-zoomed {
 .author-home-stats { animation-delay: 0.07s; }
 .author-home-sec { animation-delay: 0.12s; }
 .author-home-qr { animation-delay: 0.17s; }
-.author-home-about { animation-delay: 0.22s; }
 
 @keyframes ah-rise {
     from {
@@ -3081,6 +3165,25 @@ html.is-zoomed {
     transition: color 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease, transform 0.18s ease;
 }
 
+.author-home-mail {
+    margin-top: 0.55rem;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.author-home-mail a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    color: var(--c-meta);
+    transition: color 0.18s ease;
+}
+
+.author-home-mail a .icon-svg { flex: 0 0 auto; }
+
+.author-home-mail a:hover { color: var(--c-accent); }
+
 .author-home-link .icon-svg {
     flex: 0 0 auto;
     display: block;
@@ -3109,7 +3212,7 @@ html.is-zoomed {
 /* — two cards below: WeChat and about — */
 .author-home-foot {
     display: grid;
-    grid-template-columns: 1.45fr 1fr;
+    grid-template-columns: 1fr;
     gap: 1.05rem;
     margin-top: 1.05rem;
     align-items: stretch;
@@ -3312,72 +3415,6 @@ a.author-home-stat:hover span {
     vertical-align: 1px;
 }
 
-/* — about entry — */
-.author-home-about {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    margin-top: 0;
-    padding: 0.98rem 1.25rem;
-    border: 1px solid rgba(255, 255, 255, 0.72);
-    border-radius: 18px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.975), rgba(255, 255, 255, 0.935));
-    backdrop-filter: blur(14px) saturate(125%);
-    -webkit-backdrop-filter: blur(14px) saturate(125%);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 0 0 1px rgba(34, 34, 38, 0.03),
-        0 1px 2px rgba(16, 24, 32, 0.035),
-        0 8px 20px -18px rgba(16, 24, 32, 0.14);
-    font-size: 0.9rem;
-    letter-spacing: 0.02em;
-    color: var(--c-ink);
-    transition: color 0.16s ease, border-color 0.18s ease, box-shadow 0.2s ease;
-}
-
-.author-home-about .icon-svg {
-    flex: 0 0 auto;
-    color: var(--c-meta);
-    transition: color 0.16s ease;
-}
-
-.author-home-about-main {
-    display: flex;
-    flex-direction: column;
-    gap: 0.12rem;
-    line-height: 1.35;
-}
-
-.author-home-about-main em {
-    font-style: normal;
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-    color: var(--c-meta);
-    transition: color 0.16s ease;
-}
-
-.author-home-about-arrow {
-    margin-left: auto;
-    color: var(--c-meta);
-    transition: transform 0.18s ease, color 0.16s ease;
-}
-
-.author-home-about:hover {
-    color: var(--c-accent);
-    border-color: rgba(15, 118, 110, 0.35);
-    border-color: rgb(from var(--c-accent) r g b / 0.35);
-    background: linear-gradient(180deg, #fff, rgba(15, 118, 110, 0.06));
-    background: linear-gradient(180deg, #fff, rgb(from var(--c-accent) r g b / 0.06));
-}
-
-.author-home-about:hover .icon-svg,
-.author-home-about:hover .author-home-about-arrow {
-    color: var(--c-accent);
-}
-
-.author-home-about:hover .author-home-about-arrow {
-    transform: translateX(4px);
-}
 
 @media screen and (max-width: 600px) {
     .author-home-stats {
@@ -3394,10 +3431,6 @@ a.author-home-stat:hover span {
         height: 88px;
     }
 
-    .author-home-foot {
-        grid-template-columns: 1fr;
-    }
-
     .author-home-sec {
         padding: 1.05rem 1.05rem 0.85rem;
     }
@@ -3411,24 +3444,19 @@ a.author-home-stat:hover span {
         width: 80px;
         height: 80px;
     }
-
-    .author-home-about {
-        padding: 0.92rem 1.05rem;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .author-home-head,
     .author-home-stats,
     .author-home-sec,
-    .author-home-qr,
-    .author-home-about {
+    .author-home-qr {
         animation: none;
     }
 
     .author-home-link,
     .author-home-cat,
-    .author-home-about-arrow {
+    .author-home-mail a {
         transition: none;
     }
 }

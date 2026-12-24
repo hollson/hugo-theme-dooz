@@ -2,47 +2,11 @@
 {{ partial "header-norm" . }}
 {{ end }}
 
-{{ define "headex" }}
-<style>
-    .content img {
-        display: block;
-        max-width: 50%;
-        height: auto;
-        margin: 1.2em auto 1.5em;
-    }
-
-    .content p {
-        display: block;
-        max-width: 34em;
-        margin: 1.2em auto 1.5em;
-        text-align: center;
-    }
-
-    .content li,
-    .content h2 {
-        display: block;
-        height: auto;
-        max-width: 100%;
-        margin: 1em auto;
-    }
-
-    @media screen and (max-width: 767px) {
-        .content img {
-            max-width: 100%;
-        }
-    }
-</style>
-{{end}}
-
 {{ define "main" }}
 <div id="layout" class="columns page-layout">
     <div class="column is-1"></div>
     <main id="main" class="column is-10 page-main">
-        <div class="tile is-child box">
-            <div class="content">
-                {{ .Content }}
-            </div>
-        </div>
+        <article class="about-panel content">{{ .Content }}</article>
     </main>
 </div>
 {{ end }}

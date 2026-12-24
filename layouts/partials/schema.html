@@ -35,7 +35,7 @@
 <script type="application/ld+json">
 {{- dict "@context" "https://schema.org" "@graph" (slice $person $site) | jsonify | safeJS }}
 </script>
-{{- else if .IsPage -}}
+{{- else if and .IsPage (eq .Section (site.Params.categoriesRoot | default "post")) -}}
 <script type="application/ld+json">
 {{- dict
     "@context" "https://schema.org"

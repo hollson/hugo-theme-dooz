@@ -300,12 +300,6 @@ other = "Posts"
 [authorWechat]
 other = "Scan to add WeChat"
 
-[authorAbout]
-other = "About me"
-
-[authorAboutSub]
-other = "Bio · Contact"
-
 [moreFeatured]
 other = "More featured"
 
