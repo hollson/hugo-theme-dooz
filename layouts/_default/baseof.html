@@ -38,10 +38,12 @@
     <link rel="shortcut icon" href="{{ .Site.Params.favicon | default "assets/favicon.ico" | relURL }}">
     {{ $logoFont := .Site.Params.logoFontFamily | default "\"Fraunces\", serif" }}
     {{ $logoWeight := .Site.Params.logoFontWeight | default 700 }}
+    {{ $logoHeight := .Site.Params.logoHeight | default 42 }}
     <style>
         :root {
             --logo-font: {{ $logoFont | safeCSS }};
             --logo-font-weight: {{ $logoWeight }};
+            --logo-height: {{ $logoHeight }}px;
         }
     </style>
     {{- /* Cascade order is fixed; themes.wx.css ships site-wide (about 4.4 KB gzipped). */ -}}

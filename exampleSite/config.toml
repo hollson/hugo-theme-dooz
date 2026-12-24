@@ -51,6 +51,7 @@ enableEmoji = true                         # Enable :emoji: shorthand
   # ------------------------------------------------------------
   logo = "assets/logo.png"                        # Image logo, takes precedence over logoText
   logoFooter = "assets/logo-word-dark.png"        # Footer logo, empty = reuse logo
+  logoHeight = 42                                 # Navbar logo height (px), width follows the image ratio
   logoText = "Dooz"                               # Text logo
   logoFontFamily = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif'  # Font stack
   logoFontWeight = 980                     # Font weight

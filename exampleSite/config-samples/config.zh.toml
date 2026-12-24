@@ -50,6 +50,7 @@ enableEmoji = true                         # 支持 :emoji: 简写
   # ------------------------------------------------------------
   logo = "assets/logo.png"                 # 图片 Logo，优先级高于 logoText
   logoFooter = ""                          # 页脚 Logo，留空则沿用 logo
+  logoHeight = 42                          # 导航栏 Logo 高度（px），宽度随图片比例
   logoText = "Dooz"                        # 文字 Logo
   logoFontFamily = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif'  # 字体栈
   logoFontWeight = 980                     # 字重，即字体加粗

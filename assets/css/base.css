@@ -325,8 +325,8 @@ a {
 
 .dooz-logo img {
     display: block;
-    width: 132px;
-    height: 42px;          /* 3:1, matching the logo canvas */
+    width: auto;           /* Follow the image ratio; height drives the size */
+    height: var(--logo-height, 42px);   /* Set via params.logoHeight; width follows the image ratio */
     max-height: none;
     object-fit: contain;
 }
