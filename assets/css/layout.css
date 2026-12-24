@@ -103,6 +103,11 @@
     width: 187px;
 }
 
+/* No sub-categories: no second column, no empty gap */
+.nav-catmenu-l2.is-empty {
+    display: none;
+}
+
 /* Expanded: the left column squares its right edge so both read as one panel */
 .nav-catmenu-panel.has-subs .nav-catmenu-l1 {
     border-right-color: transparent;
@@ -225,7 +230,7 @@
     display: none;
 }
 
-/* Mobile: drawer levels. Tapping categories widens the drawer into two columns */
+/* Mobile: drawer levels. The drawer keeps one width; the category panel opens inside it */
 @media screen and (max-width: 1023px) {
     /* Collapsed by default and click-only: no hover preview on touch */
     .site-header #nav .nav-catmenu .nav-catmenu-panel,
@@ -233,12 +238,7 @@
         display: none;
     }
 
-    /* Entering the category level: the drawer widens (capped at 420px so tablets stay sane),
-          the nav menu steps aside and the panel fills the drawer */
-    .site-header #nav-menu.is-cat {
-        width: min(92vw, 420px);
-    }
-
+    /* The category level reuses the drawer width: the nav menu steps aside and the panel fills it */
     .site-header #nav-menu.is-cat .nav-drawer-head,
     .site-header #nav-menu.is-cat .navbar-end > *:not(.nav-catmenu),
     .site-header #nav-menu.is-cat .nav-catmenu > .navbar-link {
@@ -319,33 +319,41 @@
         margin-left: auto;
     }
 
-    /* Two columns: level 1 fixed at 106px, level 2 fluid, each scrolls on its own */
+    /* Two columns as one grid: level 1 takes what a category name needs, level 2 gets the rest.
+       Each column scrolls on its own; a panel without sub-levels falls back to a single column. */
     .nav-catmenu-body {
         flex: 1;
-        display: flex;
+        display: grid;
+        grid-template-columns: 1fr;
         min-height: 0;
+    }
+
+    /* Two columns of equal width, so the split reads as symmetrical for every category */
+    .nav-catmenu-panel.has-subs .nav-catmenu-body {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .nav-catmenu-l1,
     .nav-catmenu-panel.has-subs .nav-catmenu-l1 {
-        flex: 1 1 0;
         width: auto;
         min-width: 0;
         padding: 0.25rem 0 0.6rem;
         border: 0;
-        border-right: 1px solid rgba(255, 255, 255, 0.09);
         border-radius: 0;
         background: rgba(0, 0, 0, 0.16);
         overflow-y: auto;
         overscroll-behavior: contain;
     }
 
+    .nav-catmenu-panel.has-subs .nav-catmenu-l1 {
+        border-right: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
     .nav-catmenu-l2,
     .nav-catmenu-panel.has-subs .nav-catmenu-l2 {
         display: block;
-        flex: 1;
-        min-width: 0;
         width: auto;
+        min-width: 0;
         padding: 0 0.35rem 0.75rem;
         overflow-y: auto;
         overscroll-behavior: contain;
@@ -353,12 +361,6 @@
 
     .nav-catmenu-panel:not(.has-subs) .nav-catmenu-l2 {
         display: none;
-    }
-
-    .nav-catmenu-panel:not(.has-subs) .nav-catmenu-l1 {
-        flex: 1 1 auto;
-        width: auto;
-        border-right: 0;
     }
 
     /* Level 1: full-width rows */
@@ -369,9 +371,9 @@
     .nav-catmenu-title {
         position: relative;
         justify-content: space-between;
-        gap: 0.35rem;
+        gap: 0.25rem;
         margin: 0;
-        padding: 0.8rem 0.7rem 0.8rem 1.05rem;
+        padding: 0.8rem 0.55rem 0.8rem 0.8rem;
         border-radius: 0;
         /* Same size and colour as level 2; weight alone marks the active row */
         color: var(--site-nav-text, #ffffff);
@@ -382,6 +384,8 @@
 
     /* Level 1 uses the compact "name (n)" form, counts matching level 2 */
     .nav-catmenu-title .nav-catmenu-num {
+        /* The name keeps its room; only the count may give way */
+        flex: 0 0 auto;
         margin-left: 0;
         color: var(--site-nav-text, #ffffff);
         opacity: 0.45;
@@ -618,7 +622,7 @@
         left: 0;
         bottom: 0;
         z-index: 30;
-        width: min(63vw, 246px);
+        width: var(--drawer-w);
         height: 100%;
         height: 100dvh;
         margin: 0;
@@ -790,6 +794,21 @@
     .site-header #nav-menu .nav-catmenu-subs-head {
         color: rgba(255, 255, 255, 0.72) !important;
         opacity: 1;
+    }
+}
+
+/* Drawer width: one value shared by the menu and the category level, so opening
+   categories never makes the drawer jump wider */
+@media screen and (max-width: 1023px) {
+    .site-header #nav-menu {
+        --drawer-w: min(84vw, 320px);
+    }
+}
+
+/* Tablet portrait: the same drawer, simply wider */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+    .site-header #nav-menu {
+        --drawer-w: min(60vw, 380px);
     }
 }
 

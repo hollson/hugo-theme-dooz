@@ -6,6 +6,10 @@ All notable changes to Dooz are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **Mobile drawer sizing**: the drawer now keeps a single width (`--drawer-w`: `min(84vw, 320px)` on phones, `min(60vw, 380px)` on tablet portrait) instead of widening from 63vw to 92vw when categories open. The two category columns are one CSS grid with an equal `1fr / 1fr` split and a single-column fallback; a panel with no sub-categories drops the second column entirely instead of leaving an empty strip.
+
 ### Fixed
 
 - **Mermaid on phones**: diagrams keep their natural size and scroll inside the figure instead of being squeezed to the viewport, which turned wide or dark-themed diagrams into an unreadable blob. Desktop keeps the previous fit-to-width behaviour.

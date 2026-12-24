@@ -18,6 +18,9 @@
     /* Remember the last top-level category: re-entering the panel returns to it */
     var lastIndex = 0;
 
+    /* Nothing to list means no second column at all, not an empty dark strip */
+    if (l2 && !subsList.length) l2.classList.add('is-empty');
+
     function isMobile() {
         return window.innerWidth <= 1023 || window.matchMedia('(max-width: 1023px)').matches;
     }

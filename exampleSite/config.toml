@@ -175,9 +175,13 @@ enableEmoji = true                         # Enable :emoji: shorthand
   # ------------------------------------------------------------
   # 2.8 SEO
   # ------------------------------------------------------------
-  homeTitle = "A clean, elegant and flexible Hugo theme"          # Home browser title suffix
-  keywords = "Hugo, theme, blog, developer, static site"
-  description = "Dooz is a clean, elegant Hugo theme with built-in search, a code-block toolbar, table of contents and a responsive layout."
+  # Browser title suffix on the home page: "<site title> | <homeTitle>", keep it under ~45 chars.
+  homeTitle = "A blog worth coming back to"
+  # Comma-separated, used when a page sets no keywords; 5-8 terms is enough.
+  keywords = "Hugo theme, Dooz, blog theme, Markdown, typography, static site, bilingual"
+  # Meta description for the whole site and the JSON-LD fallback: a pitch, not a feature list.
+  # Aim for 150-160 chars, plain words, short clauses a stranger can repeat.
+  description = "Dooz is a quiet place to write and an easy place to read: type follows the words, colour follows the mood, and every page looks the way it was meant to."
   # Optional brand aliases for the JSON-LD alternateName field
   # alternateName = ["Short name", "English name"]
 
