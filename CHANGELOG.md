@@ -8,7 +8,7 @@ All notable changes to Dooz are documented here. The format follows
 
 ### Added
 
-- **Drawer swipe**: on phones and tablets a right swipe opens the left drawer and a left swipe steps back inside it (sub-level, then category layer, then the drawer). Opening starts 24-80px from the left so the system back gesture keeps the screen edge, and horizontal scrollers keep their own swipe.
+- **Drawer swipe**: on phones and tablets a right swipe anywhere on the page pulls the drawer in and follows the finger (clear of the 24px system back edge), while a quick left swipe opens the category panel directly; inside an open drawer a left swipe pushes it back and release snaps past the halfway point. Horizontal scrollers keep their own swipe, and a swipe never counts as a tap.
 
 ### Changed
 

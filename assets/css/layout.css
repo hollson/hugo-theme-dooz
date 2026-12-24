@@ -649,6 +649,7 @@
     /* While a finger drags the drawer, position comes from the inline transform only */
     .site-header #nav-menu.is-dragging {
         transition: none;
+        will-change: transform;
     }
 
     body.nav-open {

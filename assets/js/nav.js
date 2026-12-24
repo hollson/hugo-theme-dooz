@@ -222,11 +222,14 @@
 
     if (scrim) scrim.addEventListener('click', function () { setOpen(false); });
 
-    /* Touch gestures: the drawer follows the finger. A right swipe anywhere on the page pulls it in
-       (clear of the system back edge); a left swipe inside it pushes it back. Release snaps by distance.
+    /* Touch gestures.
+       Closed: a right swipe pulls the drawer in, a left swipe pulls the category panel in; both
+       follow the finger. Open: a left swipe pushes the drawer back. Release snaps past halfway.
        Horizontal scrollers keep their own swipe. */
     var drag = null;
     var swallowClick = false;
+    var dragFrame = 0;
+    var settleTimer = 0;
 
     function drawerWidth() {
         return window.matchMedia('(max-width: 1023px)').matches;
@@ -238,35 +241,54 @@
         ));
     }
 
-    /* progress: 0 = fully closed, 1 = fully open */
+    /* progress: 0 = fully closed, 1 = fully open. Width is cached per gesture: reading it on every
+       move would force a layout mid-drag and cost the frame. */
     function paintDrawer(progress) {
-        var width = menu.offsetWidth || 1;
-        menu.style.transition = 'none';
-        menu.style.visibility = 'visible';
-        menu.style.transform = 'translate3d(' + ((progress - 1) * width).toFixed(1) + 'px, 0, 0)';
-        if (scrim) {
-            scrim.style.opacity = progress.toFixed(3);
-            scrim.style.pointerEvents = 'none';
-        }
+        menu.style.transform = 'translate3d(' + ((progress - 1) * drag.width).toFixed(1) + 'px, 0, 0)';
+        if (scrim) scrim.style.opacity = progress.toFixed(3);
+    }
+
+    function schedulePaint() {
+        if (dragFrame) return;
+        dragFrame = window.requestAnimationFrame(function () {
+            dragFrame = 0;
+            if (drag) paintDrawer(drag.progress);
+        });
     }
 
     /* Hand the position back to the classes and let the transition finish the move from where it is */
-    function settleDrawer(open) {
+    function settleDrawer(open, before) {
         var width = menu.offsetWidth || 1;
         var target = open ? 'translate3d(0, 0, 0)' : 'translate3d(-' + width + 'px, 0, 0)';
         menu.classList.remove('is-dragging');
-        menu.style.transition = '';
         menu.style.visibility = '';
         if (scrim) {
             scrim.style.opacity = '';
             scrim.style.pointerEvents = '';
+            scrim.style.transition = '';
         }
         setOpen(open);
-        /* Next frame, so the restored transition applies to the last step instead of snapping */
+        if (before) before();
+        /* Next frame, so the restored transition animates the last step instead of snapping */
         window.requestAnimationFrame(function () {
             menu.style.transform = target;
         });
-        window.setTimeout(function () { menu.style.transform = ''; }, 400);
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(function () {
+            if (!drag) menu.style.transform = '';
+        }, 400);
+    }
+
+    /* The category trigger already knows how to enter that layer, so the gesture reuses it */
+    function openCategoryPanel() {
+        var trigger = menu.querySelector('.nav-catmenu > .navbar-link');
+        if (trigger) trigger.click();
+    }
+
+    /* A swipe must not also count as a tap on whatever sits under the finger */
+    function swallowNextClick() {
+        swallowClick = true;
+        window.setTimeout(function () { swallowClick = false; }, 400);
     }
 
     document.addEventListener('touchstart', function (e) {
@@ -279,7 +301,20 @@
         } else if (touch.clientX < 24 || inScroller(e.target)) {
             return;
         }
-        drag = { x: touch.clientX, y: touch.clientY, open: open, axis: null, progress: open ? 1 : 0 };
+        if (dragFrame) {
+            window.cancelAnimationFrame(dragFrame);
+            dragFrame = 0;
+        }
+        window.clearTimeout(settleTimer);
+        drag = {
+            x: touch.clientX,
+            y: touch.clientY,
+            open: open,
+            axis: null,
+            mode: open ? 'close' : null,
+            progress: open ? 1 : 0,
+            width: menu.offsetWidth || 1
+        };
     }, { passive: true });
 
     document.addEventListener('touchmove', function (e) {
@@ -292,26 +327,47 @@
             /* One clean axis per gesture: a vertical scroll is never half a drawer */
             drag.axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
             if (drag.axis === 'y') { drag = null; return; }
+            if (!drag.open) drag.mode = dx > 0 ? 'pull' : 'open-cat';
             menu.classList.add('is-dragging');
+            menu.style.visibility = 'visible';
             document.body.classList.add('nav-open');
+            if (scrim) {
+                /* The scrim fades over 0.2s by design; during a drag it must track the finger */
+                scrim.style.transition = 'none';
+                scrim.style.pointerEvents = 'none';
+            }
         }
         e.preventDefault();
-        var width = menu.offsetWidth || 1;
-        drag.progress = Math.max(0, Math.min(1, (drag.open ? width + dx : dx) / width));
-        paintDrawer(drag.progress);
+        if (drag.mode === 'open-cat') {
+            /* Inverted on purpose: the finger moves left, the panel travels its own width in */
+            drag.progress = Math.min(1, Math.max(0, -dx / (drag.width * 0.45)));
+        } else {
+            drag.progress = Math.min(1, Math.max(0, (drag.open ? drag.width + dx : dx) / drag.width));
+        }
+        schedulePaint();
     }, { passive: false });
 
     function endDrag() {
         if (!drag) return;
         var moved = drag.axis === 'x';
+        var mode = drag.mode;
         var keepOpen = drag.progress > 0.5;
+        var width = drag.width;
+        var progress = drag.progress;
         drag = null;
+        if (dragFrame) {
+            window.cancelAnimationFrame(dragFrame);
+            dragFrame = 0;
+        }
         menu.classList.remove('is-dragging');
         if (!moved) return;
-        /* A swipe must not also count as a tap on whatever sits under the finger */
-        swallowClick = true;
-        window.setTimeout(function () { swallowClick = false; }, 400);
-        settleDrawer(keepOpen);
+        /* Finish from the exact finger position, not from the last painted frame */
+        menu.style.transform = 'translate3d(' + ((progress - 1) * width).toFixed(1) + 'px, 0, 0)';
+        if (scrim) scrim.style.opacity = progress.toFixed(3);
+        /* Left swipe on a closed drawer lands on the category layer when it passes halfway */
+        settleDrawer(keepOpen, mode === 'open-cat' && keepOpen ? openCategoryPanel : null);
+        /* Set after the synthetic click inside settle, or the guard would swallow it */
+        swallowNextClick();
     }
 
     document.addEventListener('touchend', endDrag, { passive: true });
@@ -366,84 +422,6 @@
         var searchInput = searchBox.querySelector('.nav-search-input');
         if (searchInput) searchInput.addEventListener('focus', closeDrawerOnSearch);
     }
-
-    /* ===== Swipe-left to close: the panel follows the finger; release decides close or snap back ===== */
-    (function () {
-        var startX = 0, startY = 0, dx = 0, startTime = 0;
-        var decided = false, dragging = false;
-
-        function isMobileView() {
-            return window.innerWidth <= 1023;
-        }
-
-        function drawerWidth() {
-            return menu.getBoundingClientRect().width || 280;
-        }
-
-        function settle() {
-            menu.style.transition = '';
-            menu.style.transform = '';
-            if (scrim) {
-                scrim.style.transition = '';
-                scrim.style.opacity = '';
-            }
-        }
-
-        menu.addEventListener('touchstart', function (e) {
-            if (!isMobileView() || !menu.classList.contains('is-active')) return;
-            if (e.touches.length !== 1) return;
-            startX = e.touches[0].clientX;
-            startY = e.touches[0].clientY;
-            startTime = Date.now();
-            dx = 0;
-            decided = false;
-            dragging = false;
-        }, { passive: true });
-
-        menu.addEventListener('touchmove', function (e) {
-            if (!isMobileView() || !menu.classList.contains('is-active')) return;
-            if (e.touches.length !== 1) return;
-            var x = e.touches[0].clientX;
-            var y = e.touches[0].clientY;
-            var moveX = x - startX;
-            var moveY = y - startY;
-
-            /* Lock the axis first: only horizontal left swipes count, vertical goes to scrolling */
-            if (!decided) {
-                if (Math.abs(moveX) < 8 && Math.abs(moveY) < 8) return;
-                decided = true;
-                dragging = moveX < 0 && Math.abs(moveX) > Math.abs(moveY) * 1.2;
-                if (dragging) {
-                    menu.style.transition = 'none';
-                    if (scrim) scrim.style.transition = 'none';
-                }
-            }
-            if (!dragging) return;
-
-            e.preventDefault();
-            dx = Math.min(0, moveX);
-            menu.style.transform = 'translateX(' + dx + 'px)';
-            if (scrim) {
-                scrim.style.opacity = String(Math.max(0, 1 + dx / drawerWidth()));
-            }
-        }, { passive: false });
-
-        function endDrag() {
-            if (!dragging) return;
-            dragging = false;
-            var width = drawerWidth();
-            var elapsed = Math.max(1, Date.now() - startTime);
-            var velocity = dx / elapsed;
-            /* Past a third of the width, or a fast flick, it closes; otherwise it snaps back */
-            var close = dx < -width * 0.33 || (velocity < -0.5 && dx < -40);
-            settle();
-            if (close) setOpen(false);
-            decided = false;
-        }
-
-        menu.addEventListener('touchend', endDrag);
-        menu.addEventListener('touchcancel', endDrag);
-    })();
 
     window.addEventListener('resize', function () {
         if (window.innerWidth > 1023 && document.body.classList.contains('nav-open')) setOpen(false);
