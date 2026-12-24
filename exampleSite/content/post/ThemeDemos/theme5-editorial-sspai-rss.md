@@ -6,9 +6,6 @@ date: 2026-11-05T09:00:00+08:00
 description: "主题示例（editorial-sspai 少数派编辑风）：一篇产品评论长文，用真实场景演示标题层级、数据表格、引用与提示框、图片、脚注的排版效果。"
 keywords: "少数派编辑风, RSS, 产品评论, 主题示例"
 draft: false
-hide_toc: false
-enable_toc: true
-enable_toc_content: false
 author: "Hollson"
 hero_image: "/assets/hero-sky.webp"
 categories: ["ThemeDemos"]

@@ -5,9 +5,6 @@ date: 2026-09-17T10:02:00+08:00
 description: "A plain-language explanation of 3D Gaussian Splatting (3DGS): how it reconstructs ordinary photos into a walkable 3D scene, what the pipeline looks like, where it is used, what it still cannot do, and how it compares with NeRF."
 keywords: "3D Gaussian Splatting, 3DGS, 3D reconstruction, real-time rendering"
 draft: false
-hide_toc: false
-enable_toc: true
-enable_toc_content: false
 featured: true
 sidebar_position: "right"
 author: "Hollson"

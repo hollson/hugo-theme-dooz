@@ -102,8 +102,8 @@ enableEmoji = true                         # Enable :emoji: shorthand
   heroTitle = "Dooz World"                              # Hero heading; empty falls back to the site title
   slogan = "Figuring out how things actually work — and writing it down."   # Hero subtitle
   # welcome = "Welcome to my blog!"                     # Line shown above the home post list
-  timeOfMonth = "January 2006"                          # Date format (month)
-  timeOfDay = "January 2, 2006"                         # Date format (day)
+  timeOfMonth = "01-02"                                 # Month-day format, used by the archive timeline (e.g. "Jan 02")
+  timeOfDay = "2006.01.02"                              # Full date format, used by post lists (e.g. "Jan 2, 2006")
 
   # ------------------------------------------------------------
   # 2.6 Feature switches

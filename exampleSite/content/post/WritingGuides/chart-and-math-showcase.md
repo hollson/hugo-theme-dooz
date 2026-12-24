@@ -7,9 +7,6 @@ description: "Every chart and formula the theme supports on one page: flowcharts
 keywords: "Mermaid, KaTeX, diagrams, flowchart, class diagram, git flow, math, theme demo"
 hero_image: "/assets/hero-sky.webp"
 draft: false
-hide_toc: false
-enable_toc: true
-enable_toc_content: false
 author: "Hollson"
 libraries: ["mermaid", "katex"]
 categories: ["WritingGuides"]

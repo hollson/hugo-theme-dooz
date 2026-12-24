@@ -6,9 +6,6 @@ date: 2026-11-06T09:00:00+08:00
 description: "主题示例（editorial-latepost 晚点编辑风）：一篇行业特稿，演示衬线正文、1.9 行高、01/02 分节、三线表与引语的排版。"
 keywords: "晚点编辑风, 行业特稿, AI 应用, 主题示例"
 draft: false
-hide_toc: false
-enable_toc: true
-enable_toc_content: false
 author: "Hollson"
 hero_image: "/assets/hero-sky.webp"
 categories: ["ThemeDemos"]

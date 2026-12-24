@@ -6,9 +6,6 @@ date: 2026-11-08T09:00:00+08:00
 description: "主题示例（meetup-vibrant 活力橙）：一篇线下活动通知，演示信息卡、议程表格、嘉宾提示框与报名须知。"
 keywords: "活力橙, Meetup, 活动通知, 前端工程化, 主题示例"
 draft: false
-hide_toc: false
-enable_toc: true
-enable_toc_content: false
 author: "Hollson"
 hero_image: "/assets/hero-sky.webp"
 categories: ["ThemeDemos"]

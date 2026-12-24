@@ -6,9 +6,6 @@ date: 2026-11-01T09:00:00+08:00
 description: "主题示例（dev-linear Linear 技术风）：一篇工程排查文档，演示流程图、指标表格、代码块、检查清单与重点提示框。"
 keywords: "Linear 技术风, 消息队列, 背压, 排查手册, 主题示例"
 draft: false
-hide_toc: false
-enable_toc: true
-enable_toc_content: false
 author: "Hollson"
 hero_image: "/assets/hero-sky.webp"
 categories: ["ThemeDemos"]

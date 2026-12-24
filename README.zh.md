@@ -100,7 +100,6 @@ title   = "我的博客"
 
 [params]
   author    = "你的名字"                        # 作者名，显示在作者卡与文章署名
-  city      = "BeiJing"                        # 所在城市，显示在作者卡
   aphorism  = "写代码，也写生活"                 # 作者格言
   avatar    = "assets/avatar.jpg"              # 头像
   interests = ["摄影", "旅行"]                  # 个人中心的兴趣标签

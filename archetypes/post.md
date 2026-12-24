@@ -27,9 +27,7 @@ categories: []                       # categories in the sidebar and nav come fr
 # subtitle: "Subtitle"                 # Shown under the title
 # pinned: true                        # Pin to the top with a Pinned badge
 # featured: true                      # List in the sidebar Featured block, independent of pinned
-# enable_toc: true                    # Generate a table of contents (on by default)
-# hide_toc: false                     # Hide the table of contents in the body
-# enable_toc_content: false           # Expand the table of contents by default
+# showtoc: false                      # Hide the table of contents
 # libraries: ["mermaid", "katex"]     # Load diagrams / math on demand
 # weight: 100    # Sort weight, lower first, may be negative; default 100; order: pinned > weight > date. Section-wide: it re-ranks the whole group, so leave it out unless intended
 # lastmod: {{ now.Format "2006-01-02T15:04:05Z07:00" }}  # Last modified

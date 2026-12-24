@@ -34,7 +34,6 @@ enableEmoji = true                         # 支持 :emoji: 简写
   # ------------------------------------------------------------
   favicon = "assets/favicon.ico"           # 站点图标，留空则用默认 assets/favicon.ico
   author = "Hollson"                       # 作者名，显示在作者卡片、署名等处
-  city = "BeiJing"                         # 所在城市，显示在作者卡片
   email = "hello@example.com"              # 联系邮箱
   avatar = "assets/avatar.jpg"             # 作者头像
   aphorism = "写代码，也写生活"               # 作者格言，显示在作者卡片
@@ -101,8 +100,8 @@ enableEmoji = true                         # 支持 :emoji: 简写
   heroTitle = ""                                        # 首页 hero 大标题；留空回退站点 title
   slogan = "分享点滴心得，温暖每一段探索之路。"               # 首页副标题
   # welcome = "欢迎来到我的博客！"                         # 首页文章列表上方欢迎语
-  timeOfMonth = "2006年1月"                              # 日期显示格式（月）
-  timeOfDay = "2006年1月2日"                             # 日期显示格式（日）
+  timeOfMonth = "01-02"                                 # 月-日格式，用于归档时间线（如 "1月2日"）
+  timeOfDay = "2006.01.02"                              # 完整日期格式，用于文章列表（如 "2006年1月2日"）
 
   # ------------------------------------------------------------
   # 2.6 功能开关

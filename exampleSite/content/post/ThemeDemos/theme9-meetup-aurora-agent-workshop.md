@@ -6,9 +6,6 @@ date: 2026-11-09T09:00:00+08:00
 description: "主题示例（meetup-aurora 极光紫）：一篇线上工作坊招募页，演示信息卡、日程表、适合人群说明与报名提示。"
 keywords: "极光紫, 工作坊, AI Agent, 线上活动, 主题示例"
 draft: false
-hide_toc: false
-enable_toc: true
-enable_toc_content: false
 author: "Hollson"
 hero_image: "/assets/hero-sky.webp"
 categories: ["ThemeDemos"]

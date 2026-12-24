@@ -6,9 +6,6 @@ date: 2026-11-02T09:00:00+08:00
 description: "主题示例（plain-github GitHub 原生）：一篇 README 式配置手册，演示参数表格、目录树、代码块、术语表与检查清单。"
 keywords: "GitHub 原生, 配置参考, README, Hugo 主题, 主题示例"
 draft: false
-hide_toc: false
-enable_toc: true
-enable_toc_content: false
 author: "Hollson"
 hero_image: "/assets/hero-sky.webp"
 categories: ["ThemeDemos"]

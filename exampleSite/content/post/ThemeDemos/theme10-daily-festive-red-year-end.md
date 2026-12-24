@@ -7,9 +7,6 @@ description: "主题示例（daily-festive-red 节庆红）：一篇节日公告
 keywords: "节庆红, 年末总结, 放假安排, 公告, 主题示例"
 hero_image: "/assets/hero-sky.webp"
 draft: false
-hide_toc: false
-enable_toc: true
-enable_toc_content: false
 author: "Hollson"
 categories: ["ThemeDemos"]
 mdTheme: "daily-festive-red"

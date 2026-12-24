@@ -8,9 +8,6 @@ keywords: "Dooz, Hugo theme, blog theme, Hugo, static site"
 cover_image: "/assets/dooz_theme.png"
 hero_image: "/assets/blog.jpg"
 draft: false
-hide_toc: false
-enable_toc: true
-enable_toc_content: false
 author: "Hollson"
 featured: true
 pinned: true

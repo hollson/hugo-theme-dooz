@@ -4,9 +4,6 @@ slug: "whisper-speech-to-text"
 date: 2026-11-12T20:42:00+08:00
 description: "Need to turn a voice message, a meeting recording or an interview into text? This walkthrough uses OpenAI Whisper and Python to build a working transcription script, covering audio conversion, the 25 MB upload limit and language hints — run it and you get a searchable transcript."
 keywords: "Whisper, speech to text, transcription, Python, OpenAI, audio"
-hide_toc: false
-enable_toc: true
-enable_toc_content: false
 pinned: true
 featured: true
 hero_image: "/assets/blog2.jpg"

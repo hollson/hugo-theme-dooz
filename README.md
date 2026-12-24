@@ -98,7 +98,6 @@ title   = "My Blog"
 
 [params]
   author    = "Your Name"                       # shown on the author card and bylines
-  city      = "BeiJing"                         # shown on the author card
   aphorism  = "Write code. Live life."          # author one-liner
   avatar    = "assets/avatar.jpg"               # author avatar
   interests = ["Photography", "Travel"]         # chips on the profile page

@@ -6,9 +6,6 @@ date: 2026-11-03T09:00:00+08:00
 description: "主题示例（dev-tech-blue 极简科技蓝）：一篇 API 接入文档，演示端点表格、时序图、请求示例、错误码表与参数说明。"
 keywords: "科技蓝, API 文档, Webhook, 接入指南, 主题示例"
 draft: false
-hide_toc: false
-enable_toc: true
-enable_toc_content: false
 author: "Hollson"
 hero_image: "/assets/hero-sky.webp"
 categories: ["ThemeDemos"]

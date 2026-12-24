@@ -5,9 +5,6 @@ date: 2024-03-22T09:00:00+08:00
 description: "A clear, example-driven guide to Markdown: headings, paragraphs, emphasis, blockquotes, lists, code blocks, links, images, escaping and inline HTML. Written for beginners and handy as a reference while you write."
 keywords: "Markdown, basic syntax, writing"
 draft: false
-hide_toc: false
-enable_toc: true
-enable_toc_content: false
 series: "markdown"
 featured: true
 author: "Hollson"

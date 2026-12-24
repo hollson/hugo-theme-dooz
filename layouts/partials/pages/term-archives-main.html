@@ -9,6 +9,7 @@
 {{- $dated := where $posts "Date" "ge" $cutoff -}}
 {{- $undated := where $posts "Date" "lt" $cutoff -}}
 {{- $groups := $dated.GroupByDate "2006" -}}
+{{- $shortFmt := site.Params.timeOfMonth | default "01-02" -}}
 
 <div class="archive-page box">
     <div class="tag-intro">
@@ -27,7 +28,7 @@
                 {{ range $g.Pages }}
                 <li>
                     <a class="tl-item" href="{{ .RelPermalink }}">
-                        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+                        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format $shortFmt }}</time>
                         <span class="tl-title">{{ .LinkTitle }}</span>
                         {{ with .Params.categories }}{{ $cat := . }}{{ if reflect.IsSlice . }}{{ $cat = index . 0 }}{{ end }}<span class="tl-cat">{{ $cat }}</span>{{ end }}
                     </a>

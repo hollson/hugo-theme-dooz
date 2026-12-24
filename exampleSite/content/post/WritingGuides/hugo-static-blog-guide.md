@@ -5,9 +5,6 @@ date: 2024-08-18T00:00:00+08:00
 description: "A hands-on guide to building a static blog with Hugo: installation and configuration, creating posts and themes, local preview and publishing, a complete GitHub Pages deployment workflow, plus other free hosting options worth considering."
 keywords: "Hugo, static blog, Markdown, GitHub Pages"
 draft: false
-hide_toc: false
-enable_toc: true
-enable_toc_content: false
 author: "Hollson"
 featured: true
 weight: 10
