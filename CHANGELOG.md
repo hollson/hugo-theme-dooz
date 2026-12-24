@@ -6,6 +6,10 @@ All notable changes to Dooz are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Drawer swipe**: on phones and tablets a right swipe opens the left drawer and a left swipe steps back inside it (sub-level, then category layer, then the drawer). Opening starts 24-80px from the left so the system back gesture keeps the screen edge, and horizontal scrollers keep their own swipe.
+
 ### Changed
 
 - **Mobile drawer sizing**: the drawer now keeps a single width (`--drawer-w`: `min(84vw, 320px)` on phones, `min(60vw, 380px)` on tablet portrait) instead of widening from 63vw to 92vw when categories open. The two category columns are one CSS grid with an equal `1fr / 1fr` split and a single-column fallback; a panel with no sub-categories drops the second column entirely instead of leaving an empty strip.
@@ -14,6 +18,7 @@ All notable changes to Dooz are documented here. The format follows
 
 - **Mermaid on phones**: diagrams keep their natural size and scroll inside the figure instead of being squeezed to the viewport, which turned wide or dark-themed diagrams into an unreadable blob. Desktop keeps the previous fit-to-width behaviour.
 - **Display math**: `.katex-display` scrolls horizontally, so a long formula no longer widens the page on narrow screens.
+- **Mermaid canvas**: a diagram that sets its own `background` in an init directive now gets that canvas painted. Mermaid drops the value, so a dark-theme diagram used to draw light labels over the theme's light card and read as a blur.
 
 ### Added
 

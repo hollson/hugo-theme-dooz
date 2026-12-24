@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var container = document.createElement('div');
         container.className = 'mermaid';
         container.textContent = mermaidSource(code);
+        applyCanvas(container);
         block.replaceWith(container);
     });
 
@@ -26,8 +27,19 @@ document.addEventListener('DOMContentLoaded', function () {
         var container = document.createElement('div');
         container.className = 'mermaid';
         container.textContent = code.textContent;
+        applyCanvas(container);
         code.parentElement.replaceWith(container);
     });
+
+    // A diagram may ask for its own canvas ("background" in an init directive). Mermaid ignores that
+    // value, so it is painted here; without it a dark-theme diagram sits on the light card and the
+    // labels wash out.
+    function applyCanvas(container) {
+        var match = /"background"\s*:\s*"([^"]+)"/.exec(container.textContent);
+        if (!match) return;
+        container.dataset.bg = match[1];
+        container.style.backgroundColor = match[1];
+    }
 
     // Fallback: strip a line-number column, if any, before reading the text so mermaid does not parse it
     function mermaidSource(code) {

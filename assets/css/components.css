@@ -2318,6 +2318,11 @@ article.post-list-item:hover {
     height: auto;
 }
 
+/* A diagram that paints its own canvas (from an init directive) also sets the frame: no light seam */
+.content .mermaid[data-bg] {
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
 /* Narrow screens: keep the diagram at its natural size and scroll it.
    Shrinking a wide or dark-themed diagram to the phone width turns the labels into mush. */
 @media screen and (max-width: 768px) {

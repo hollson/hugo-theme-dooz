@@ -222,6 +222,58 @@
 
     if (scrim) scrim.addEventListener('click', function () { setOpen(false); });
 
+    /* Touch gestures: a right swipe opens the drawer, a left swipe steps back inside it.
+       The screen edge belongs to the system back gesture, so opening starts a little inwards,
+       and horizontal scrollers keep their own swipe. */
+    var swipe = null;
+
+    function drawerWidth() {
+        return window.matchMedia('(max-width: 1023px)').matches;
+    }
+
+    function inScroller(node) {
+        return !!(node.closest && node.closest(
+            '.highlight, .mermaid, .katex-display, table, input, textarea, select'
+        ));
+    }
+
+    document.addEventListener('touchstart', function (e) {
+        if (!drawerWidth() || e.touches.length !== 1) return;
+        var touch = e.touches[0];
+        if (menu.classList.contains('is-active')) {
+            if (menu.contains(e.target)) {
+                swipe = { x: touch.clientX, y: touch.clientY, mode: 'close' };
+            }
+            return;
+        }
+        /* 24-80px from the left: clear of the system edge, still easy to reach with a thumb */
+        if (touch.clientX < 24 || touch.clientX > 80 || inScroller(e.target)) return;
+        swipe = { x: touch.clientX, y: touch.clientY, mode: 'open' };
+    }, { passive: true });
+
+    document.addEventListener('touchmove', function (e) {
+        if (!swipe) return;
+        var touch = e.touches[0];
+        var dx = touch.clientX - swipe.x;
+        if (Math.abs(touch.clientY - swipe.y) > Math.abs(dx)) { swipe = null; return; }
+        if (swipe.mode === 'open' && dx > 60) {
+            swipe = null;
+            burger.click();
+            return;
+        }
+        if (swipe.mode === 'close' && dx < -60) {
+            swipe = null;
+            var back = menu.querySelector('.nav-catmenu-back');
+            /* Sub-level first, then the category layer, then the drawer itself */
+            if (menu.classList.contains('is-cat') && back) back.click();
+            else setOpen(false);
+        }
+    }, { passive: true });
+
+    ['touchend', 'touchcancel'].forEach(function (ev) {
+        document.addEventListener(ev, function () { swipe = null; }, { passive: true });
+    });
+
     var closeBtn = menu.querySelector('.nav-drawer-close');
     if (closeBtn) {
         closeBtn.addEventListener('click', function (e) {
