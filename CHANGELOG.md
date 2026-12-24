@@ -6,6 +6,11 @@ All notable changes to Dooz are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- **Mermaid on phones**: diagrams keep their natural size and scroll inside the figure instead of being squeezed to the viewport, which turned wide or dark-themed diagrams into an unreadable blob. Desktop keeps the previous fit-to-width behaviour.
+- **Display math**: `.katex-display` scrolls horizontally, so a long formula no longer widens the page on narrow screens.
+
 ### Added
 
 - **Spacing scale**: `--space-1`…`--space-8` (4px base) in `tokens.css`. New components can use it; existing hard-coded values are untouched.

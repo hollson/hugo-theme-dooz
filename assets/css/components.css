@@ -2318,6 +2318,30 @@ article.post-list-item:hover {
     height: auto;
 }
 
+/* Narrow screens: keep the diagram at its natural size and scroll it.
+   Shrinking a wide or dark-themed diagram to the phone width turns the labels into mush. */
+@media screen and (max-width: 768px) {
+    .content .mermaid {
+        padding: 0.75rem;
+    }
+
+    .content .mermaid svg {
+        max-width: none;
+        height: auto;
+    }
+
+    .content .mermaid.mermaid-scroll {
+        text-align: left;
+    }
+}
+
+/* Display math: a long formula scrolls inside the body instead of widening the page */
+.content .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.15em 0;
+}
+
 
 /* Comments: breathing room from the body */
 .comments {

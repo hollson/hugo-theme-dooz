@@ -42,12 +42,26 @@ document.addEventListener('DOMContentLoaded', function () {
     var diagrams = Array.prototype.slice.call(document.querySelectorAll('.mermaid'));
     if (!diagrams.length) return;
 
+    // Phones: render at the diagram's own size and let the container scroll.
+    // Fitting a wide or dark-themed diagram to the viewport shrinks the labels into a blob.
+    function unlockDiagramSize(node) {
+        var svg = node.querySelector('svg');
+        if (!svg || !svg.viewBox || !svg.viewBox.baseVal || !svg.viewBox.baseVal.width) return;
+        var box = svg.viewBox.baseVal;
+        svg.style.maxWidth = 'none';
+        svg.setAttribute('width', Math.round(box.width));
+        svg.setAttribute('height', Math.round(box.height));
+        node.classList.add('mermaid-scroll');
+    }
+
     window.mermaid.initialize({
         startOnLoad: false,
         theme: {{ .Site.Params.mermaidTheme | default "default" | jsonify | safeJS }},
         securityLevel: 'loose'
     });
-    window.mermaid.run({ nodes: diagrams }).catch(function (error) {
+    window.mermaid.run({ nodes: diagrams }).then(function () {
+        if (window.matchMedia('(max-width: 768px)').matches) diagrams.forEach(unlockDiagramSize);
+    }).catch(function (error) {
         console.error('Failed to render Mermaid diagrams.', error);
     });
 });
