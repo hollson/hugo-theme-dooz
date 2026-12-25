@@ -167,7 +167,7 @@ categories: ["Tech"]                      # first-level category
 tags: ["Hugo", "Tutorial"]                # tags
 series: "Getting Started with Hugo"       # posts in one series become related reading
 cover_image: "/post/cover.jpg"            # list thumbnail, optional
-hero_image: "/assets/blog.jpg"            # post hero image, optional
+hero_image: "/assets/blog.jpg"            # page hero; empty = section hero, then theme hero
 mdTheme: "essay-songyan"                  # typography for this post, optional
 pinned: false                             # pin to top
 weight: 100                               # lower value ranks higher

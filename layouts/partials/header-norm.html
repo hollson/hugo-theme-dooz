@@ -1,9 +1,32 @@
 {{- $themeSlim := false -}}
 {{- if isset .Site.Params "themeslim" -}}{{- $themeSlim = .Site.Params.themeSlim -}}{{- end -}}
+{{- /* Hero image: page hero_image > (posts) nearest section hero_image > (other pages) heroByTheme > params.hero */ -}}
+{{- $heroImage := "" -}}
+{{- $heroByTheme := false -}}
+{{- with .Params.hero_image -}}
+    {{- $heroImage = . | relURL -}}
+{{- else -}}
+    {{- if eq $.Type "post" -}}
+        {{- with .CurrentSection -}}
+            {{- with .Params.hero_image -}}{{- $heroImage = . | relURL -}}{{- end -}}
+        {{- end -}}
+    {{- else -}}
+        {{- $heroByTheme = true -}}
+    {{- end -}}
+{{- end -}}
+{{- if not $heroImage -}}{{- with .Site.Params.Hero -}}{{- $heroImage = . | relURL -}}{{- end -}}{{- end -}}
 <header id="header" class="site-header header-norm">
     {{ partial "nav" . }}
     {{ if not $themeSlim }}
-    <section id="hero" class="hero is-info is-medium hero-gradient site-hero" style="--hero-image: url('{{ if .Params.hero_image }}{{ .Params.hero_image|relURL}}{{ else if eq .Type "post" }}{{ "/assets/blog.jpg" | relURL }}{{ else }}{{ .Site.Params.Hero|relURL}}{{ end }}');">
+    {{- if and $heroByTheme .Site.Params.heroByTheme }}
+    <style>
+        /* Theme presets swap the image at runtime; !important overrides the inline variable on #hero */
+        {{- range $key, $img := .Site.Params.heroByTheme }}
+        :root[data-color-theme="{{ $key }}"] #hero.hero-gradient{--hero-image:url('{{ $img | relURL }}')!important}
+        {{- end }}
+    </style>
+    {{- end }}
+    <section id="hero" class="hero is-info is-medium hero-gradient site-hero" style="--hero-image: url('{{ $heroImage }}');">
         <div class="container has-text-centered">
             <div class='container{{if eq .Type "post"}} has-text-left{{end}} column is-7'>
                 <h1 id="hero_title" class="title" style="margin-bottom:0.2rem;">

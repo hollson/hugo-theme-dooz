@@ -26,6 +26,8 @@ Reading and navigation on small screens, plus a leaner asset pipeline.
   site itself and the profile page covers the person.
 - **About page**: one panel of prose with a larger opening line and hairline
   section rules, no avatar; the email sits on its own line under the links.
+- **Hero images**: list pages follow `heroByTheme` at runtime, and a post without
+  `hero_image` falls back to its own section's image before the site default.
 
 ## [0.3.0] - 2026-12-20
 

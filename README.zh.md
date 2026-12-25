@@ -169,7 +169,7 @@ categories: ["技术"]              # 一级分类
 tags: ["Hugo", "教程"]            # 标签
 series: "Hugo 入门"               # 系列，同系列文章互为相关阅读
 cover_image: "/post/cover.jpg"    # 列表缩略图，可省略
-hero_image: "/assets/blog.jpg"    # 文章头图，可省略
+hero_image: "/assets/blog.jpg"    # 页面头图；留空则用分组头图，再退回主题头图
 mdTheme: "essay-songyan"          # 本篇正文样式，可省略
 pinned: false                     # 置顶
 weight: 100                       # 数值越小越靠前
